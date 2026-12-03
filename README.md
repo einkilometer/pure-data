@@ -4,14 +4,6 @@ In this repository you find in the folder "doc" pd files from the Pure-Data docu
 
 The PDF files are base on postscript print-outs saved with the help of canvas.top from the ceammc°° library.
 
-The pd to ps conversion process is inited by inserting the subpatch, that is contained in the file "paste the subpatch to print as ps.pd".
-
-After pressing CMD+V a message to the patch is send that closes the patch. 
-
-Beside the PDF there are additional .txt and .json or .md files, named like the source of the copy or conversion process.
-
-JSON files contain information about pd-object interconnections inside the pd patches.
-
 _______________________________________________________________________________________________________________
 
 ° Pd the free real-time computer music system. https://puredata.info
@@ -21,6 +13,14 @@ ________________________________________________________________________________
 °°° Pure-Data documentation https://github.com/pure-data/pure-data/tree/master/doc
 
 _______________________________________________________________________________________________________________
+
+The pd to ps conversion process is inited by inserting the subpatch, that is contained in the file "paste the subpatch to print as ps.pd".
+
+After pressing CMD+V a message to the patch is send that closes the patch. 
+
+Beside the PDF there are additional .txt and .json or .md files, named like the source of the copy or conversion process.
+
+JSON files contain information about pd-object interconnections inside the pd patches.
 
 "paste the subpatch to print as ps.pd" I used to create postscript files.
 <img src="paste the subpatch to print as ps.pd.png" />
