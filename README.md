@@ -4,9 +4,9 @@ Here you find:
 
 Paste_SourceCode.pd + Pd -> PS2PDF batch conversion results + JSON files for pd-object interconnections.
 
-The folder "doc" has PDF print-outs of Pure-Data° Help-Patches from the Pure-Data documentation°°°.
+The folder "doc" contains PDF print-outs of Pure-Data° Help-Patches from the Pure-Data documentation°°°.
 
-The folder "ps" contains all postscript print-outs saved with the help of canvas.top from the ceammc°° library.
+The PDF files are base on postscript print-outs saved with the help of canvas.top from the ceammc°° library.
 
 _______________________________________________________________________________________________________________
 
