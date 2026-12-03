@@ -25,7 +25,7 @@ After pressing CMD+V a message to the patch is send that closes the patch.
 
 The "paste_SourceCode.pd" patch is there for to insert .pd source-code inside pure-data. 
 
-On pressing CMD+S after pasting sourcecode into the text window the resulting patch is opened by messages to be view and copied.
+On pressing CMD+S after pasting sourcecode into the text window the resulting patch is opened by a pd-messages.
 
 _______________________________________________________________________________________________________________
 
