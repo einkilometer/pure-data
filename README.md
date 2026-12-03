@@ -22,9 +22,8 @@ Beside the PDF there are additional .txt and .json or .md files, named like the 
 
 JSON files contain information about pd-object interconnections inside the pd patches.
 
-"paste the subpatch to print as ps.pd" I used to create postscript files.
 <img src="paste the subpatch to print as ps.pd.png" />
-The patch is tested with pd-0.56.2 and the ceammc library from deken. You can install "ceammc" by "Find Externals online" from the repository. 
+"paste the subpatch to print as ps.pd" I used to create postscript files. The patch is tested with pd-0.56.2 and the ceammc library from deken. You can install "ceammc" by "Find Externals online" from the repository. 
 
 Why:
 
