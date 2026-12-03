@@ -24,9 +24,11 @@ It is tested with pd-0.56.2 and the ceammc library from deken. You can install "
 
 Why:
 
-During research it is sometime good link patches to a database.
+Sometime you need to reference patch views in pdf-format form a database.
 But databases results are mostly text.
-Pd -> PS -> PDF 
+
+Pd -> PS -> PDF pipeline allows to reference pd files as pdf-view.
+
 To use pd-source code and to have later visual references handy I use the "paste the subpatch to print as ps.pd" patch.
 To easy paste database results inside Pure-Data i have here the "paste_SourceCode.pd" patch.
 
