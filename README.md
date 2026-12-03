@@ -4,7 +4,7 @@ In this repository you find in the folder "doc" pd files from the Pure-Data docu
 
 The PDF files are base on postscript print-outs saved with the help of canvas.top from the ceammc°° library.
 
-The pd to ps conversion process is inited by inserting the subpatch that is contained in the file "paste the subpatch to print as ps.pd".
+The pd to ps conversion process is inited by inserting the subpatch, that is contained in the file "paste the subpatch to print as ps.pd".
 
 After pressing CMD+V a message to the patch is send that closes the patch. 
 
