@@ -1,8 +1,8 @@
 # Pure Data 
 
-In this repository you find in the folder "doc" pd files from the Pure-Data documentation°°° and PDF print-outs of the Pure-Data° patches.
+Within this repository you find the "doc" folder from the Pure-Data documentation°°° with additional files. 
 
-The PDF files are base on postscript print-outs saved with the help of canvas.top from the ceammc°° library.
+First PDF print-outs of the Pure-Data° patches base on postscript print-outs saved with the help of canvas.top from the ceammc°° library.
 
 _______________________________________________________________________________________________________________
 
