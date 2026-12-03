@@ -8,11 +8,15 @@ The folder "doc" has PDF print-outs of Pure-Data° Help-Patches from the Pure-Da
 
 The folder "ps" contains all postscript print-outs saved with the help of canvas.top from the ceammc°° library.
 
+_______________________________________________________________________________________________________________
+
 ° Pd the free real-time computer music system. https://puredata.info
 
 °° There is also the https://github.com/uliss/pd-ceammc/releases distribution forked from pure-data.
 
 °°° Pure-Data documentation https://github.com/pure-data/pure-data/tree/master/doc
+
+_______________________________________________________________________________________________________________
 
 "paste the subpatch to print as ps.pd" I used to create postscript files.
 <img src="paste the subpatch to print as ps.pd.png" />
