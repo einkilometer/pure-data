@@ -18,14 +18,8 @@ The pd to ps conversion process is inited by inserting the subpatch, that is con
 
 After pressing CMD+V a message to the patch is send that closes the patch. 
 
-Beside the PDF there are additional .txt and .json or .md files, named like the source of the copy or conversion process.
-
-JSON files contain information about pd-object interconnections inside the pd patches.
-
 <img src="paste the subpatch to print as ps.pd.png" />
 "paste the subpatch to print as ps.pd" I used to create postscript files. The patch is tested with pd-0.56.2 and the ceammc library from deken. You can install "ceammc" by "Find Externals online" from the repository. 
-
-Why:
 
 Sometime I need a reference a view from a puredata patch in pdf-format form a database.
 But databases results are mostly text.
@@ -41,6 +35,12 @@ To easy paste database results inside Pure-Data i have added here also the "past
 The "paste_SourceCode.pd" patch is there for to insert .pd source-code inside pure-data. 
 
 On pressing CMD+S after pasting sourcecode into the text window the resulting patch is opened by messages to be view and copied.
+
+_______________________________________________________________________________________________________________
+
+Beside the PDF there are additional .txt and .json or .md files, named like the source of the copy or conversion process.
+
+JSON files contain information about pd-object interconnections inside the pd patches.
 
 The JSON-files can be used to describe pd-object interconnections inside Ai Retrieval-Augmented Generation processes.
 
