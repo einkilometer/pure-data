@@ -19,7 +19,7 @@ The pd to ps conversion process is inited by inserting the subpatch, that is con
 After pressing CMD+V a message to the patch is send that closes the patch. 
 
 <img src="paste the subpatch to print as ps.pd.png" />
-"paste the subpatch to print as ps.pd" I used to create postscript files. The patch is tested with pd-0.56.2 and the ceammc library from deken. You can install "ceammc" by "Find Externals online" from the repository. Explenation: *Sometime I need a reference url for a display of a puredata patch in pdf-format form a database, but databases results are mostly text.* The Pd -> PS -> PDF pipeline results, allow to reference pd files as pdf-view. To easy paste database results inside Pure-Data I added here also the "paste_SourceCode.pd" patch.
+"paste the subpatch to print as ps.pd" I used to create postscript files. The patch is tested with pd-0.56.2 and the ceammc library from deken. You can install "ceammc" by "Find Externals online" from the repository. Explenation: * Sometime I need a reference url for a display of a puredata patch in pdf-format form a database, but databases results are mostly text. * The Pd -> PS -> PDF pipeline results, allow to reference pd files as pdf-view. To easy paste database results inside Pure-Data I added here also the "paste_SourceCode.pd" patch.
 
 <img src="paste_SourceCode.png" />
 
