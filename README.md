@@ -31,7 +31,7 @@ ________________________________________________________________________________
 
 Beside the PDF there are additional .txt and .json or .md files, named like the source of the copy/conversion process.
 
-JSON files contain information about pd-object interconnections inside the pd patches.
+JSON files contain information about pd-object interconnections inside the related pd patches.
 
 The JSON-files can be used to describe pd-object interconnections inside Ai Retrieval-Augmented Generation processes.
 
