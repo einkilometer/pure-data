@@ -29,7 +29,7 @@ On pressing CMD+S after pasting sourcecode into the text window the resulting pa
 
 _______________________________________________________________________________________________________________
 
-Beside the PDF there are additional .txt and .json or .md files, named like the source of the copy or conversion process.
+Beside the PDF there are additional .txt and .json or .md files, named like the source of the copy/conversion process.
 
 JSON files contain information about pd-object interconnections inside the pd patches.
 
