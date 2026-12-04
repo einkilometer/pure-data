@@ -6,7 +6,14 @@ If you are looking for source code of Pure Data 'The free real-time computer mus
 
 https://github.com/pure-data/pure-data/
 
+_______________________________________________________________________________________________________________
+
 In the https://github.com/einkilometer/pure-data/ repository you find PDF conversions of Pure-Data° patches base on postscript conversions saved with the help of canvas.top from the ceammc°° library.
+There are .txt files that are identical to the corresponding file.pd and .json or .md files, named like the source of the copy/conversion process.
+
+JSON files contain information about pd-object interconnections inside the name related pd patches.
+
+The JSON-files are used to describe pd-object interconnections inside Ai Retrieval-Augmented Generation processes. The PDF files are linked in the retrival generation as visual reference.
 
 _______________________________________________________________________________________________________________
 
@@ -30,12 +37,6 @@ The "paste_SourceCode.pd" patch is there for to insert .pd source-code inside pu
 On pressing CMD+S after pasting sourcecode into the text window, the 'save_this_as.pd' patch is opened by a pd-messages.
 
 _______________________________________________________________________________________________________________
-
-Beside the PDF there are additional .txt and .json or .md files, named like the source of the copy/conversion process.
-
-JSON files contain information about pd-object interconnections inside the related pd patches.
-
-The JSON-files can be used to describe pd-object interconnections inside Ai Retrieval-Augmented Generation processes.
 
 
 This file https://github.com/einkilometer/pure-data/tree/main
