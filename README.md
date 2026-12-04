@@ -12,7 +12,7 @@ ________________________________________________________________________________
 
 In the https://github.com/einkilometer/pure-data/ repository are PDF conversions of Pure-Data° patches base on postscript conversions saved with the help of canvas.top from the ceammc°° library.
 
-Json or .md files, named like the source,- they are results of copy/conversion processes.
+Json or .md files, named like the source,- are results of copy/conversion processes.
 
 JSON files contain information about pd-object interconnections inside the name related pd patches.
 
