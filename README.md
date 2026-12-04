@@ -14,7 +14,9 @@ Json or .md files, named like the source,- they are results of copy/conversion p
 
 JSON files contain information about pd-object interconnections inside the name related pd patches.
 
-The JSON-files are used to describe pd-object interconnections inside Ai Retrieval-Augmented Generation processes. The PDF files are linked in the retrival generation as visual reference.
+The JSON-files are used to describe pd-object interconnections inside Ai Retrieval-Augmented Generation processes. 
+
+The PDF files are linked in the retrival generation as visual reference.
 
 TXT files are identical to files .pd. 
 
