@@ -12,11 +12,11 @@ ________________________________________________________________________________
 
 In the https://github.com/einkilometer/pure-data/ repository are PDF conversions of Pure-Data° patches base on postscript conversions saved with the help of canvas.top from the ceammc°° library.
 
-Json or .md files, named like the source,- are results of copy/conversion processes.
+The .json or .md files are results of copy/conversion processes.
 
-JSON files contain information about pd-object interconnections inside the name related pd patches.
+The .json files contain information about pd-object interconnections inside the name related pd patches.
 
-The JSON-files are used to describe pd-object interconnections inside Ai Retrieval-Augmented Generation processes. 
+They are used to describe pd-object interconnections inside Ai Retrieval-Augmented Generation processes. 
 
 The PDF files are linked in the retrival generation as visual reference.
 
