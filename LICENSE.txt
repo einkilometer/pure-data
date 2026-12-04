@@ -1,4 +1,4 @@
-This software in doc folder is copyrighted by Miller Puckette and others.  The following
+The software in doc folder is copyrighted by Miller Puckette and others.  The following
 terms (the "Standard Improved BSD License") apply to all files associated with
 the software unless explicitly disclaimed in individual files:
 
