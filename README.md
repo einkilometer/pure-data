@@ -23,7 +23,7 @@ TXT files are identical to files .pd.
 _______________________________________________________________________________________________________________
 
 <img src="paste the subpatch to print as ps.pd.png" />
-"paste the subpatch to print as ps.pd" I used to create postscript files. The pd to ps conversion process is inited by inserting the subpatch, that is contained in the file "paste the subpatch to print as ps.pd". After pressing CMD+V a message to the patch is send that closes the patch. The patch is tested with pd-0.56.2 and the ceammc library from deken. You can install "ceammc" by "Find Externals online" from the repository. Explenation: 'Sometime I need a reference url for a display of a pd patch in pdf-format form a database, but databases results are mostly text.' The Pd -> PS -> PDF pipeline results, allow to reference pd files as pdf-view. To easy paste database results inside Pure-Data I added here also the "paste_SourceCode.pd" patch.
+"paste the subpatch to print as ps.pd" I used to create postscript files. The pd to ps conversion process is inited by inserting the subpatch, that is contained in the file "paste the subpatch to print as ps.pd". After pressing CMD+V a message to the patch is send that closes the patch. The patch is tested with pd-0.56.2 and the ceammc library from deken. You can install "ceammc" by "Find Externals online" from the repository. Explenation: 'Sometime I need a reference url for a display of a pd patch in pdf-format form a database, but databases results are mostly text.' The Pd -> PS -> PDF pipeline results, allow to reference pd files as pdf-view. 
 
 _______________________________________________________________________________________________________________
 
