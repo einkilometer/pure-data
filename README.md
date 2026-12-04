@@ -6,7 +6,7 @@ If you are looking for source code of Pure Data 'The free real-time computer mus
 
 https://github.com/pure-data/pure-data/
 
-In the einkilometer/pure-data repository you find PDF conversions of Pure-Data° patches base on postscript conversions saved with the help of canvas.top from the ceammc°° library.
+In the https://github.com/einkilometer/pure-data/ repository you find PDF conversions of Pure-Data° patches base on postscript conversions saved with the help of canvas.top from the ceammc°° library.
 
 _______________________________________________________________________________________________________________
 
