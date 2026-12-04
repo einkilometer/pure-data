@@ -1,14 +1,15 @@
 # Pure Data 
 
-Within this repository you find the "doc" folder from the Pure-Data documentation°°° with some additional files. 
+Within this repository you find the "doc" folder from the Pure-Data documentation°°° with some extra files. 
 
-If you are looking for source code of Pure Data 'The free real-time computer music system', than please visit:
+If you are looking for source code of Pure Data 'The free real-time computer music system',- than please visit:
 
 https://github.com/pure-data/pure-data/
 
 _______________________________________________________________________________________________________________
 
 In the https://github.com/einkilometer/pure-data/ repository you find PDF conversions of Pure-Data° patches base on postscript conversions saved with the help of canvas.top from the ceammc°° library.
+
 Txt files that are identical to files .pd. Json or .md files, named like the source are results of copy/conversion processes.
 
 JSON files contain information about pd-object interconnections inside the name related pd patches.
