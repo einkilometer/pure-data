@@ -1,6 +1,8 @@
 # Pure Data 
 
-Within this repository you find the "doc" folder from the Pure-Data documentation°°° with some extra files. 
+Within this repository you find the "doc" folder from the Pure-Data documentation°°° together with some extra files. 
+
+_______________________________________________________________________________________________________________
 
 If you are looking for source code of Pure Data 'The free real-time computer music system',- than please visit:
 
