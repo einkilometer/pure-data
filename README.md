@@ -9,7 +9,7 @@ https://github.com/pure-data/pure-data/
 _______________________________________________________________________________________________________________
 
 In the https://github.com/einkilometer/pure-data/ repository you find PDF conversions of Pure-Data° patches base on postscript conversions saved with the help of canvas.top from the ceammc°° library.
-There are .txt files that are identical to the corresponding file.pd and .json or .md files, named like the source of the copy/conversion process.
+Txt files that are identical to files .pd. Json or .md files, named like the source are results of copy/conversion processes.
 
 JSON files contain information about pd-object interconnections inside the name related pd patches.
 
