@@ -10,11 +10,13 @@ ________________________________________________________________________________
 
 In the https://github.com/einkilometer/pure-data/ repository you find PDF conversions of Pure-Data° patches base on postscript conversions saved with the help of canvas.top from the ceammc°° library.
 
-Txt files that are identical to files .pd. Json or .md files, named like the source are results of copy/conversion processes.
+Json or .md files, named like the source,- they are results of copy/conversion processes.
 
 JSON files contain information about pd-object interconnections inside the name related pd patches.
 
 The JSON-files are used to describe pd-object interconnections inside Ai Retrieval-Augmented Generation processes. The PDF files are linked in the retrival generation as visual reference.
+
+TXT files are identical to files .pd. 
 
 _______________________________________________________________________________________________________________
 
