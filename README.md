@@ -1,9 +1,11 @@
 # Pure Data 
 
 Within this repository you find the "doc" folder from the Pure-Data documentation°°° with additional files. 
-This is not the https://github.com/pure-data/pure-data/ where you can find the source code of Pure Data - a free real-time computer music system
 
-PDF conversions of the Pure-Data° patches base on postscript conversions saved with the help of canvas.top from the ceammc°° library.
+If you are looking for source code of Pure Data, the free real-time computer music system, than please visit:
+https://github.com/pure-data/pure-data/
+
+Here you find PDF conversions of Pure-Data° patches base on postscript conversions saved with the help of canvas.top from the ceammc°° library.
 
 _______________________________________________________________________________________________________________
 
