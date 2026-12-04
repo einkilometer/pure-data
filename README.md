@@ -8,7 +8,7 @@ https://github.com/pure-data/pure-data/
 
 _______________________________________________________________________________________________________________
 
-In the https://github.com/einkilometer/pure-data/ repository you find PDF conversions of Pure-Data° patches base on postscript conversions saved with the help of canvas.top from the ceammc°° library.
+In the https://github.com/einkilometer/pure-data/ repository are PDF conversions of Pure-Data° patches base on postscript conversions saved with the help of canvas.top from the ceammc°° library.
 
 Json or .md files, named like the source,- they are results of copy/conversion processes.
 
