@@ -1,0 +1,131 @@
+{"online_pdf":"https://github.com/einkilometer/pure-data/tree/main/externals/lct/Examples/midi-melodic-function.pdf#L1","online_patch":"https://github.com/einkilometer/pure-data/tree/main/externals/lct/Examples/midi-melodic-function.pd#L1","source_file":"https://github.com/einkilometer/pure-data/tree/main/externals/lct/Examples/midi-melodic-function.pd.txt#L1","objects":[{
+  "index": 0,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 6,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 42 47 tempo 114 0.25;"
+    }
+  ]
+}
+,{
+  "index": 1,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 3,
+      "src_outlet": 0,
+      "src_text": "#X obj 42 182 quant 0 2 4 5 7 9 11;"
+    },
+    {
+      "src": 7,
+      "src_outlet": 1,
+      "src_text": "#X obj 42 102 cycle 0 100 1;"
+    }
+  ],
+  "outlets": []
+}
+,{
+  "index": 2,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 3,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 4,
+      "src_outlet": 0,
+      "src_text": "#X obj 42 155 periodic 16 60 4;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 1,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 42 208 midi, f 6;"
+    }
+  ]
+}
+,{
+  "index": 4,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 5,
+      "src_outlet": 0,
+      "src_text": "#X obj 42 131 periodic 32 60 12;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 3,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 42 182 quant 0 2 4 5 7 9 11;"
+    }
+  ]
+}
+,{
+  "index": 5,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 7,
+      "src_outlet": 4,
+      "src_text": "#X obj 42 102 cycle 0 100 1;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 4,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 42 155 periodic 16 60 4;"
+    }
+  ]
+}
+,{
+  "index": 6,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 0,
+      "src_outlet": 0,
+      "src_text": "#X obj 42 18 tgl 15 0 empty empty empty 17 7 0 10 #c4fcc4 #000000 #000000 0 1;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 7,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 42 102 cycle 0 100 1;"
+    }
+  ]
+}
+,{
+  "index": 7,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 6,
+      "src_outlet": 0,
+      "src_text": "#X obj 42 47 tempo 114 0.25;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 1,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 42 208 midi, f 6;"
+    },
+    {
+      "dst": 5,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 42 131 periodic 32 60 12;"
+    }
+  ]
+}
+]}

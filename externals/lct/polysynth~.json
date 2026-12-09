@@ -1,0 +1,961 @@
+{"online_pdf":"https://github.com/einkilometer/pure-data/tree/main/externals/lct/polysynth~.pdf#L1","online_patch":"https://github.com/einkilometer/pure-data/tree/main/externals/lct/polysynth~.pd#L1","source_file":"https://github.com/einkilometer/pure-data/tree/main/externals/lct/polysynth~.pd.txt#L1","objects":[{
+  "index": 0,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 39,
+      "src_outlet": 0,
+      "src_text": "#X obj 71 205 poly 8 1;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 7,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 55 268 - 1;"
+    }
+  ]
+}
+,{
+  "index": 1,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 39,
+      "src_outlet": 1,
+      "src_text": "#X obj 71 205 poly 8 1;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 8,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 99 269 stripnote;"
+    }
+  ]
+}
+,{
+  "index": 2,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 39,
+      "src_outlet": 2,
+      "src_text": "#X obj 71 205 poly 8 1;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 8,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 99 269 stripnote;"
+    },
+    {
+      "dst": 9,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 55 305 spigot 0;"
+    }
+  ]
+}
+,{
+  "index": 3,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 45,
+      "src_outlet": 0,
+      "src_text": "#X obj 55 354 pack f f f 500 10 500;"
+    }
+  ],
+  "outlets": []
+}
+,{
+  "index": 4,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 39,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 71 205 poly 8 1;"
+    }
+  ]
+}
+,{
+  "index": 5,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 15,
+      "src_outlet": 0,
+      "src_text": "#X obj 152 20 inlet vel;"
+    },
+    {
+      "src": 40,
+      "src_outlet": 0,
+      "src_text": "#X msg 153 82 100;"
+    },
+    {
+      "src": 42,
+      "src_outlet": 1,
+      "src_text": "#X obj 16 172 sel 0;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 39,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 71 205 poly 8 1;"
+    }
+  ]
+}
+,{
+  "index": 6,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 39,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 71 205 poly 8 1;"
+    }
+  ]
+}
+,{
+  "index": 7,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 0,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 55 239 5 0 0 0 - - - 0;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 9,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 55 305 spigot 0;"
+    }
+  ]
+}
+,{
+  "index": 8,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 1,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 101 240 5 0 0 0 - - - 0;"
+    },
+    {
+      "src": 2,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 148 239 5 0 0 0 - - - 0;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 45,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 55 354 pack f f f 500 10 500;"
+    },
+    {
+      "dst": 45,
+      "dst_inlet": 2,
+      "dst_text": "#X obj 55 354 pack f f f 500 10 500;"
+    }
+  ]
+}
+,{
+  "index": 9,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 2,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 148 239 5 0 0 0 - - - 0;"
+    },
+    {
+      "src": 7,
+      "src_outlet": 0,
+      "src_text": "#X obj 55 268 - 1;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 45,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 55 354 pack f f f 500 10 500;"
+    }
+  ]
+}
+,{
+  "index": 10,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 16,
+      "src_outlet": 0,
+      "src_text": "#X obj 234 20 inlet cutoff;"
+    },
+    {
+      "src": 24,
+      "src_outlet": 0,
+      "src_text": "#X msg 292 111 2000;"
+    },
+    {
+      "src": 28,
+      "src_outlet": 1,
+      "src_text": "#X obj 237 130 sel 0;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 45,
+      "dst_inlet": 3,
+      "dst_text": "#X obj 55 354 pack f f f 500 10 500;"
+    }
+  ]
+}
+,{
+  "index": 11,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 17,
+      "src_outlet": 0,
+      "src_text": "#X obj 340 20 inlet attack;"
+    },
+    {
+      "src": 31,
+      "src_outlet": 1,
+      "src_text": "#X obj 342 135 sel 0;"
+    },
+    {
+      "src": 32,
+      "src_outlet": 0,
+      "src_text": "#X msg 397 116 12;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 45,
+      "dst_inlet": 4,
+      "dst_text": "#X obj 55 354 pack f f f 500 10 500;"
+    }
+  ]
+}
+,{
+  "index": 12,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 18,
+      "src_outlet": 0,
+      "src_text": "#X obj 445 20 inlet release;"
+    },
+    {
+      "src": 35,
+      "src_outlet": 1,
+      "src_text": "#X obj 454 135 sel 0;"
+    },
+    {
+      "src": 36,
+      "src_outlet": 0,
+      "src_text": "#X msg 510 113 350;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 45,
+      "dst_inlet": 5,
+      "dst_text": "#X obj 55 354 pack f f f 500 10 500;"
+    }
+  ]
+}
+,{
+  "index": 13,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 22,
+      "src_outlet": 0,
+      "src_text": "#X obj 31 419 clone synth-wrapper 8;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 19,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 31 488 outlet~;"
+    }
+  ]
+}
+,{
+  "index": 14,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 23,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 65 52 bng 15 250 50 0 empty empty empty 17 7 0 10 #fcfcfc #000000\n#000000;"
+    },
+    {
+      "dst": 43,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 14 109 unpack 0 0 0 0 0 0 0 0;"
+    },
+    {
+      "dst": 46,
+      "dst_inlet": 0,
+      "dst_text": "#X floatatom 55 82 5 0 0 0 - - - 0;"
+    }
+  ]
+}
+,{
+  "index": 15,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 5,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 72 169 pack;"
+    }
+  ]
+}
+,{
+  "index": 16,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 10,
+      "dst_inlet": 0,
+      "dst_text": "#X floatatom 292 161 5 0 10000 2 Cutoff - - 0;"
+    }
+  ]
+}
+,{
+  "index": 17,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 11,
+      "dst_inlet": 0,
+      "dst_text": "#X floatatom 397 161 5 0 2000 2 Attack - - 0;"
+    }
+  ]
+}
+,{
+  "index": 18,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 12,
+      "dst_inlet": 0,
+      "dst_text": "#X floatatom 510 163 5 0 2000 2 Release - - 0;"
+    }
+  ]
+}
+,{
+  "index": 19,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 13,
+      "src_outlet": 0,
+      "src_text": "#X obj 31 455 /~ 4;"
+    }
+  ],
+  "outlets": []
+}
+,{
+  "index": 20,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 22,
+      "src_outlet": 1,
+      "src_text": "#X obj 31 419 clone synth-wrapper 8;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 21,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 175 483 outlet~;"
+    }
+  ]
+}
+,{
+  "index": 21,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 20,
+      "src_outlet": 0,
+      "src_text": "#X obj 175 450 /~ 4;"
+    }
+  ],
+  "outlets": []
+}
+,{
+  "index": 22,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 45,
+      "src_outlet": 0,
+      "src_text": "#X obj 55 354 pack f f f 500 10 500;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 13,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 31 455 /~ 4;"
+    },
+    {
+      "dst": 20,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 175 450 /~ 4;"
+    }
+  ]
+}
+,{
+  "index": 23,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 14,
+      "src_outlet": 0,
+      "src_text": "#X obj 57 19 inlet pitch;"
+    }
+  ],
+  "outlets": []
+}
+,{
+  "index": 24,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 27,
+      "src_outlet": 1,
+      "src_text": "#X obj 237 80 t b b;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 10,
+      "dst_inlet": 0,
+      "dst_text": "#X floatatom 292 161 5 0 10000 2 Cutoff - - 0;"
+    }
+  ]
+}
+,{
+  "index": 25,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 27,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 237 80 t b b;"
+    }
+  ]
+}
+,{
+  "index": 26,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 27,
+      "src_outlet": 0,
+      "src_text": "#X obj 237 80 t b b;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 28,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 237 130 sel 0;"
+    }
+  ]
+}
+,{
+  "index": 27,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 25,
+      "src_outlet": 0,
+      "src_text": "#X obj 237 56 loadbang;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 26,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 237 105 f \\$1;"
+    },
+    {
+      "dst": 24,
+      "dst_inlet": 0,
+      "dst_text": "#X msg 292 111 2000;"
+    }
+  ]
+}
+,{
+  "index": 28,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 26,
+      "src_outlet": 0,
+      "src_text": "#X obj 237 105 f \\$1;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 10,
+      "dst_inlet": 0,
+      "dst_text": "#X floatatom 292 161 5 0 10000 2 Cutoff - - 0;"
+    }
+  ]
+}
+,{
+  "index": 29,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 30,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 342 85 t b b;"
+    }
+  ]
+}
+,{
+  "index": 30,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 29,
+      "src_outlet": 0,
+      "src_text": "#X obj 342 61 loadbang;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 37,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 342 110 f \\$2;"
+    },
+    {
+      "dst": 32,
+      "dst_inlet": 0,
+      "dst_text": "#X msg 397 116 12;"
+    }
+  ]
+}
+,{
+  "index": 31,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 37,
+      "src_outlet": 0,
+      "src_text": "#X obj 342 110 f \\$2;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 11,
+      "dst_inlet": 0,
+      "dst_text": "#X floatatom 397 161 5 0 2000 2 Attack - - 0;"
+    }
+  ]
+}
+,{
+  "index": 32,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 30,
+      "src_outlet": 1,
+      "src_text": "#X obj 342 85 t b b;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 11,
+      "dst_inlet": 0,
+      "dst_text": "#X floatatom 397 161 5 0 2000 2 Attack - - 0;"
+    }
+  ]
+}
+,{
+  "index": 33,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 34,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 454 85 t b b;"
+    }
+  ]
+}
+,{
+  "index": 34,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 33,
+      "src_outlet": 0,
+      "src_text": "#X obj 454 61 loadbang;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 38,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 454 110 f \\$3;"
+    },
+    {
+      "dst": 36,
+      "dst_inlet": 0,
+      "dst_text": "#X msg 510 113 350;"
+    }
+  ]
+}
+,{
+  "index": 35,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 38,
+      "src_outlet": 0,
+      "src_text": "#X obj 454 110 f \\$3;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 12,
+      "dst_inlet": 0,
+      "dst_text": "#X floatatom 510 163 5 0 2000 2 Release - - 0;"
+    }
+  ]
+}
+,{
+  "index": 36,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 34,
+      "src_outlet": 1,
+      "src_text": "#X obj 454 85 t b b;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 12,
+      "dst_inlet": 0,
+      "dst_text": "#X floatatom 510 163 5 0 2000 2 Release - - 0;"
+    }
+  ]
+}
+,{
+  "index": 37,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 30,
+      "src_outlet": 0,
+      "src_text": "#X obj 342 85 t b b;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 31,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 342 135 sel 0;"
+    }
+  ]
+}
+,{
+  "index": 38,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 34,
+      "src_outlet": 0,
+      "src_text": "#X obj 454 85 t b b;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 35,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 454 135 sel 0;"
+    }
+  ]
+}
+,{
+  "index": 39,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 4,
+      "src_outlet": 0,
+      "src_text": "#X msg 137 168 clear;"
+    },
+    {
+      "src": 5,
+      "src_outlet": 0,
+      "src_text": "#X obj 72 169 pack;"
+    },
+    {
+      "src": 6,
+      "src_outlet": 0,
+      "src_text": "#X msg 203 169 stop;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 0,
+      "dst_inlet": 0,
+      "dst_text": "#X floatatom 55 239 5 0 0 0 - - - 0;"
+    },
+    {
+      "dst": 1,
+      "dst_inlet": 0,
+      "dst_text": "#X floatatom 101 240 5 0 0 0 - - - 0;"
+    },
+    {
+      "dst": 2,
+      "dst_inlet": 0,
+      "dst_text": "#X floatatom 148 239 5 0 0 0 - - - 0;"
+    }
+  ]
+}
+,{
+  "index": 40,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 41,
+      "src_outlet": 0,
+      "src_text": "#X obj 155 54 loadbang;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 5,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 72 169 pack;"
+    }
+  ]
+}
+,{
+  "index": 41,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 40,
+      "dst_inlet": 0,
+      "dst_text": "#X msg 153 82 100;"
+    }
+  ]
+}
+,{
+  "index": 42,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 44,
+      "src_outlet": 0,
+      "src_text": "#X obj 13 144 clip 0 127;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 5,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 72 169 pack;"
+    }
+  ]
+}
+,{
+  "index": 43,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 14,
+      "src_outlet": 0,
+      "src_text": "#X obj 57 19 inlet pitch;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 44,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 13 144 clip 0 127;"
+    },
+    {
+      "dst": 44,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 13 144 clip 0 127;"
+    },
+    {
+      "dst": 44,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 13 144 clip 0 127;"
+    },
+    {
+      "dst": 44,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 13 144 clip 0 127;"
+    },
+    {
+      "dst": 44,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 13 144 clip 0 127;"
+    },
+    {
+      "dst": 44,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 13 144 clip 0 127;"
+    },
+    {
+      "dst": 44,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 13 144 clip 0 127;"
+    },
+    {
+      "dst": 44,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 13 144 clip 0 127;"
+    }
+  ]
+}
+,{
+  "index": 44,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 43,
+      "src_outlet": 0,
+      "src_text": "#X obj 14 109 unpack 0 0 0 0 0 0 0 0;"
+    },
+    {
+      "src": 43,
+      "src_outlet": 1,
+      "src_text": "#X obj 14 109 unpack 0 0 0 0 0 0 0 0;"
+    },
+    {
+      "src": 43,
+      "src_outlet": 2,
+      "src_text": "#X obj 14 109 unpack 0 0 0 0 0 0 0 0;"
+    },
+    {
+      "src": 43,
+      "src_outlet": 3,
+      "src_text": "#X obj 14 109 unpack 0 0 0 0 0 0 0 0;"
+    },
+    {
+      "src": 43,
+      "src_outlet": 4,
+      "src_text": "#X obj 14 109 unpack 0 0 0 0 0 0 0 0;"
+    },
+    {
+      "src": 43,
+      "src_outlet": 5,
+      "src_text": "#X obj 14 109 unpack 0 0 0 0 0 0 0 0;"
+    },
+    {
+      "src": 43,
+      "src_outlet": 6,
+      "src_text": "#X obj 14 109 unpack 0 0 0 0 0 0 0 0;"
+    },
+    {
+      "src": 43,
+      "src_outlet": 7,
+      "src_text": "#X obj 14 109 unpack 0 0 0 0 0 0 0 0;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 42,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 16 172 sel 0;"
+    }
+  ]
+}
+,{
+  "index": 45,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 8,
+      "src_outlet": 0,
+      "src_text": "#X obj 99 269 stripnote;"
+    },
+    {
+      "src": 8,
+      "src_outlet": 1,
+      "src_text": "#X obj 99 269 stripnote;"
+    },
+    {
+      "src": 9,
+      "src_outlet": 0,
+      "src_text": "#X obj 55 305 spigot 0;"
+    },
+    {
+      "src": 10,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 292 161 5 0 10000 2 Cutoff - - 0;"
+    },
+    {
+      "src": 11,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 397 161 5 0 2000 2 Attack - - 0;"
+    },
+    {
+      "src": 12,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 510 163 5 0 2000 2 Release - - 0;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 3,
+      "dst_inlet": 0,
+      "dst_text": "#X listbox 55 385 20 0 0 0 - - - 0;"
+    },
+    {
+      "dst": 22,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 31 419 clone synth-wrapper 8;"
+    }
+  ]
+}
+,{
+  "index": 46,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 14,
+      "src_outlet": 0,
+      "src_text": "#X obj 57 19 inlet pitch;"
+    }
+  ],
+  "outlets": []
+}
+]}

@@ -1,0 +1,397 @@
+{"online_pdf":"https://github.com/einkilometer/pure-data/tree/main/externals/lct/polysample~-help.pdf#L1","online_patch":"https://github.com/einkilometer/pure-data/tree/main/externals/lct/polysample~-help.pd#L1","source_file":"https://github.com/einkilometer/pure-data/tree/main/externals/lct/polysample~-help.pd.txt#L1","objects":[{
+  "index": 0,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 22,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 92 277 polysample~ samples/hello.wav;"
+    }
+  ]
+}
+,{
+  "index": 1,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 22,
+      "src_outlet": 0,
+      "src_text": "#X obj 92 277 polysample~ samples/hello.wav;"
+    },
+    {
+      "src": 22,
+      "src_outlet": 1,
+      "src_text": "#X obj 92 277 polysample~ samples/hello.wav;"
+    }
+  ],
+  "outlets": []
+}
+,{
+  "index": 2,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 22,
+      "dst_inlet": 2,
+      "dst_text": "#X obj 92 277 polysample~ samples/hello.wav;"
+    }
+  ]
+}
+,{
+  "index": 3,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 22,
+      "dst_inlet": 2,
+      "dst_text": "#X obj 92 277 polysample~ samples/hello.wav;"
+    }
+  ]
+}
+,{
+  "index": 4,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 22,
+      "dst_inlet": 3,
+      "dst_text": "#X obj 92 277 polysample~ samples/hello.wav;"
+    }
+  ]
+}
+,{
+  "index": 5,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 22,
+      "dst_inlet": 4,
+      "dst_text": "#X obj 92 277 polysample~ samples/hello.wav;"
+    }
+  ]
+}
+,{
+  "index": 6,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 22,
+      "dst_inlet": 5,
+      "dst_text": "#X obj 92 277 polysample~ samples/hello.wav;"
+    }
+  ]
+}
+,{
+  "index": 7,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 22,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 92 277 polysample~ samples/hello.wav;"
+    }
+  ]
+}
+,{
+  "index": 8,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 9,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 19,
+      "src_outlet": 0,
+      "src_text": "#X obj 39 34 tempo 120 1;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 10,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 38 87 until;"
+    }
+  ]
+}
+,{
+  "index": 10,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 9,
+      "src_outlet": 0,
+      "src_text": "#X msg 38 63 4;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 11,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 38 111 t b b;"
+    }
+  ]
+}
+,{
+  "index": 11,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 10,
+      "src_outlet": 0,
+      "src_text": "#X obj 38 87 until;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 12,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 38 135 random 36;"
+    },
+    {
+      "dst": 15,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 116 135 random 50;"
+    }
+  ]
+}
+,{
+  "index": 12,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 11,
+      "src_outlet": 0,
+      "src_text": "#X obj 38 111 t b b;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 14,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 38 159 + 36;"
+    }
+  ]
+}
+,{
+  "index": 13,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 14,
+      "src_outlet": 0,
+      "src_text": "#X obj 38 159 + 36;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 22,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 92 277 polysample~ samples/hello.wav;"
+    }
+  ]
+}
+,{
+  "index": 14,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 12,
+      "src_outlet": 0,
+      "src_text": "#X obj 38 135 random 36;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 13,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 38 183 quant 0 2 4 7 9;"
+    }
+  ]
+}
+,{
+  "index": 15,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 11,
+      "src_outlet": 1,
+      "src_text": "#X obj 38 111 t b b;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 16,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 116 159 + 60;"
+    }
+  ]
+}
+,{
+  "index": 16,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 15,
+      "src_outlet": 0,
+      "src_text": "#X obj 116 135 random 50;"
+    }
+  ],
+  "outlets": []
+}
+,{
+  "index": 17,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 18,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 19,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 39 34 tempo 120 1;"
+    }
+  ]
+}
+,{
+  "index": 19,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 18,
+      "src_outlet": 0,
+      "src_text": "#X obj 39 11 tgl 15 0 empty empty empty 17 7 0 10 #fcfcfc #000000 #000000\n0 1;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 9,
+      "dst_inlet": 0,
+      "dst_text": "#X msg 38 63 4;"
+    }
+  ]
+}
+,{
+  "index": 20,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 21,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 22,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 0,
+      "src_outlet": 0,
+      "src_text": "#X obj 94 237 bng 15 250 50 0 empty empty empty 17 7 0 10 #c6ffc7 #000000\n#000000;"
+    },
+    {
+      "src": 2,
+      "src_outlet": 0,
+      "src_text": "#X msg 194 110 samples/hello.wav;"
+    },
+    {
+      "src": 3,
+      "src_outlet": 0,
+      "src_text": "#X msg 214 84 samples/C4EP.wav;"
+    },
+    {
+      "src": 4,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 221 164 5 0 127 2 Speed\\ (0.1-11.9\\ &\\ 12\\ -\\ 127) - -\n0;"
+    },
+    {
+      "src": 5,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 255 202 5 0 1 2 Start\\ Pos\\ (0-1) - - 0;"
+    },
+    {
+      "src": 6,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 292 245 5 0 1 2 End\\ Pos\\ (0-1) - - 0;"
+    },
+    {
+      "src": 7,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 135 239 5 0 127 2 Vel\\ (0-127) - - 0;"
+    },
+    {
+      "src": 13,
+      "src_outlet": 0,
+      "src_text": "#X obj 38 183 quant 0 2 4 7 9;"
+    },
+    {
+      "src": 23,
+      "src_outlet": 0,
+      "src_text": "#X msg 17 232 60 64 67;"
+    },
+    {
+      "src": 25,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 13 279 5 0 0 3 Pitch\\ as\\ speed - - 0;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 1,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 92 340 out~ 0.1;"
+    },
+    {
+      "dst": 1,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 92 340 out~ 0.1;"
+    }
+  ]
+}
+,{
+  "index": 23,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 22,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 92 277 polysample~ samples/hello.wav;"
+    }
+  ]
+}
+,{
+  "index": 24,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 25,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 22,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 92 277 polysample~ samples/hello.wav;"
+    }
+  ]
+}
+]}

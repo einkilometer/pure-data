@@ -1,0 +1,321 @@
+{"online_pdf":"https://github.com/einkilometer/pure-data/tree/main/externals/lct/randchord-help.pdf#L1","online_patch":"https://github.com/einkilometer/pure-data/tree/main/externals/lct/randchord-help.pd#L1","source_file":"https://github.com/einkilometer/pure-data/tree/main/externals/lct/randchord-help.pd.txt#L1","objects":[{
+  "index": 0,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 8,
+      "src_outlet": 0,
+      "src_text": "#X obj 27 124 sel 0;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 16,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 27 292 randchord 4 60 12 0 2 4 5 7 9;"
+    }
+  ]
+}
+,{
+  "index": 1,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 4,
+      "src_outlet": 2,
+      "src_text": "#X obj 75 94 cycle, f 10;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 16,
+      "dst_inlet": 5,
+      "dst_text": "#X obj 27 292 randchord 4 60 12 0 2 4 5 7 9;"
+    }
+  ]
+}
+,{
+  "index": 2,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 11,
+      "src_outlet": 0,
+      "src_text": "#X obj 170 36 loadbang;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 16,
+      "dst_inlet": 4,
+      "dst_text": "#X obj 27 292 randchord 4 60 12 0 2 4 5 7 9;"
+    }
+  ]
+}
+,{
+  "index": 3,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 6,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 39 33 tempo 141.6 0.25;"
+    }
+  ]
+}
+,{
+  "index": 4,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 5,
+      "src_outlet": 0,
+      "src_text": "#X msg 125 64 1 1 2 4 2 2 4;"
+    },
+    {
+      "src": 6,
+      "src_outlet": 1,
+      "src_text": "#X obj 39 33 tempo 141.6 0.25;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 1,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 227 263 bng 15 250 50 0 empty empty Send 8 -10 0 12 #fcfcfc\n#000000 #000000;"
+    }
+  ]
+}
+,{
+  "index": 5,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 11,
+      "src_outlet": 0,
+      "src_text": "#X obj 170 36 loadbang;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 4,
+      "dst_inlet": 3,
+      "dst_text": "#X obj 75 94 cycle, f 10;"
+    }
+  ]
+}
+,{
+  "index": 6,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 3,
+      "src_outlet": 0,
+      "src_text": "#X obj 30 11 tgl 15 0 empty empty empty 17 7 0 10 #fcfcfc #000000 #000000\n0 1;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 4,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 75 94 cycle, f 10;"
+    },
+    {
+      "dst": 7,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 27 100 % 16;"
+    }
+  ]
+}
+,{
+  "index": 7,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 6,
+      "src_outlet": 1,
+      "src_text": "#X obj 39 33 tempo 141.6 0.25;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 8,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 27 124 sel 0;"
+    }
+  ]
+}
+,{
+  "index": 8,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 7,
+      "src_outlet": 0,
+      "src_text": "#X obj 27 100 % 16;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 0,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 27 269 bng 15 250 50 0 empty empty Gen 5 -10 0 12 #fcfcfc #000000\n#000000;"
+    }
+  ]
+}
+,{
+  "index": 9,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 16,
+      "src_outlet": 0,
+      "src_text": "#X obj 27 292 randchord 4 60 12 0 2 4 5 7 9;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 10,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 27 380 out~ 0.5;"
+    },
+    {
+      "dst": 10,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 27 380 out~ 0.5;"
+    }
+  ]
+}
+,{
+  "index": 10,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 9,
+      "src_outlet": 0,
+      "src_text": "#X obj 27 348 polysynth~;"
+    },
+    {
+      "src": 9,
+      "src_outlet": 1,
+      "src_text": "#X obj 27 348 polysynth~;"
+    }
+  ],
+  "outlets": []
+}
+,{
+  "index": 11,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 5,
+      "dst_inlet": 0,
+      "dst_text": "#X msg 125 64 1 1 2 4 2 2 4;"
+    },
+    {
+      "dst": 2,
+      "dst_inlet": 0,
+      "dst_text": "#X msg 75 124 0 2 4 7 9;"
+    }
+  ]
+}
+,{
+  "index": 12,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 13,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 16,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 27 292 randchord 4 60 12 0 2 4 5 7 9;"
+    }
+  ]
+}
+,{
+  "index": 14,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 16,
+      "dst_inlet": 2,
+      "dst_text": "#X obj 27 292 randchord 4 60 12 0 2 4 5 7 9;"
+    }
+  ]
+}
+,{
+  "index": 15,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 16,
+      "dst_inlet": 3,
+      "dst_text": "#X obj 27 292 randchord 4 60 12 0 2 4 5 7 9;"
+    }
+  ]
+}
+,{
+  "index": 16,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 0,
+      "src_outlet": 0,
+      "src_text": "#X obj 27 269 bng 15 250 50 0 empty empty Gen 5 -10 0 12 #fcfcfc #000000\n#000000;"
+    },
+    {
+      "src": 1,
+      "src_outlet": 0,
+      "src_text": "#X obj 227 263 bng 15 250 50 0 empty empty Send 8 -10 0 12 #fcfcfc\n#000000 #000000;"
+    },
+    {
+      "src": 2,
+      "src_outlet": 0,
+      "src_text": "#X msg 75 124 0 2 4 7 9;"
+    },
+    {
+      "src": 13,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 67 163 5 0 0 2 Note\\ Numb - - 0;"
+    },
+    {
+      "src": 14,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 107 199 5 12 110 2 Central\\ pitch - - 0;"
+    },
+    {
+      "src": 15,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 147 243 5 12 127 2 Pitch\\ range - - 0;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 9,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 27 348 polysynth~;"
+    }
+  ]
+}
+,{
+  "index": 17,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 18,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+]}

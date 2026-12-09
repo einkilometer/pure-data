@@ -18,7 +18,7 @@ find ./doc -name "*.pd" -print0 | while IFS= read -r -d '' file; do
         printf '{"online_pdf":%s,"online_patch":%s,"source_file":%s,"objects":[' \
             "$(jq -Rn --arg u "$base_url/$rel_base.pdf#L1" '$u')" \
             "$(jq -Rn --arg u "$base_url/$rel_path#L1" '$u')" \
-            "$(jq -Rn --arg f "$base_url/$rel_base.txt#L1" '$f')"
+            "$(jq -Rn --arg f "$base_url/$rel_base.pd.txt#L1" '$f')"
 
         first=1
         for i in $(seq 0 $((objects - 1))); do

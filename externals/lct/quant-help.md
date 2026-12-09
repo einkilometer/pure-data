@@ -1,0 +1,58 @@
+# quant-help
+
+Live Coding Toolkit for Pure Data (lct) · `Help-Patch`
+
+**PDF:** <https://github.com/einkilometer/pure-data/tree/main/externals/lct/quant-help.pdf#L1>
+**Patch:** <https://github.com/einkilometer/pure-data/tree/main/externals/lct/quant-help.pd#L1>
+**Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/externals/lct/quant-help.pd.txt#L1>
+
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 9 |
+| Verbindungen | 6 |
+| Verschachtelungstiefe | 0 |
+| Canvas-Ebenen | 1 |
+
+## Beschreibung
+
+pitch class list
+Pitch Quantise
+
+## Ablauf
+
+Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
+
+```text
+
+tgl
+└─▶ metro 400  (inlet 0: Start/Stopp (ungleich 0 startet))
+    └─▶ random 127  (inlet 0: Bang (heiß))
+        └─▶ floatatom #2  (inlet 0: Wert)
+            └─▶ quant 0 2 3 7 9  (inlet 0: Pitch)
+                └─▶ floatatom #4  (inlet 0: Wert)
+
+msg „0 2 4 5 7 9 11“
+└─▶ quant 0 2 3 7 9  (inlet 1: Tonklassenliste)
+    └─▶ floatatom #4  (inlet 0: Wert)  … bereits oben
+```
+
+**Beteiligte Klassen**
+
+- `floatatom` — Zahlenfeld (Eingabe/Anzeige) · Inlets: 0: Wert
+- `metro` — sendet regelmäßig Bangs · Inlets: 0: Start/Stopp (ungleich 0 startet) · 1: Intervall in ms (kalt)
+- `msg` — Message-Box: sendet ihren Text als Nachricht bei Bang · Inlets: 0: Bang löst Ausgabe aus
+- `quant` — quantisiert Pitches auf eine Tonklassenliste · Inlets: 0: Pitch · 1: Tonklassenliste
+- `random` — Zufallszahl 0..N-1 · Inlets: 0: Bang (heiß) · 1: Bereich N (kalt)
+- `tgl` — Toggle-Schalter (UI, 0/1) · Inlets: 0: 0/1
+
+## Objekte
+
+- `quant 0 2 3 7 9`
+- `random 127`
+- `5 0 0 0 - - -` ×2
+- `tgl 15 0 empty empty empty 17 7 0 10 -262144 -1 -1 1 1`
+- `metro 400`
+- `0 2 4 5 7 9 11`
+

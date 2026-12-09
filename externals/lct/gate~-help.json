@@ -1,0 +1,214 @@
+{"online_pdf":"https://github.com/einkilometer/pure-data/tree/main/externals/lct/gate~-help.pdf#L1","online_patch":"https://github.com/einkilometer/pure-data/tree/main/externals/lct/gate~-help.pd#L1","source_file":"https://github.com/einkilometer/pure-data/tree/main/externals/lct/gate~-help.pd.txt#L1","objects":[{
+  "index": 0,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 12,
+      "src_outlet": 0,
+      "src_text": "#X obj 48 67 gate 0;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 4,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 48 204 gate~ 0.5;"
+    },
+    {
+      "dst": 6,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 48 131 sample~ samples/hello.wav;"
+    }
+  ]
+}
+,{
+  "index": 1,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 12,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 48 67 gate 0;"
+    }
+  ]
+}
+,{
+  "index": 2,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 3,
+      "src_outlet": 0,
+      "src_text": "#X obj 81 240 hsl 50 15 0 1 0 0 empty empty Vol -2 -8 0 10 #fcfcfc\n#000000 #000000 0 1;"
+    },
+    {
+      "src": 4,
+      "src_outlet": 0,
+      "src_text": "#X obj 48 204 gate~ 0.5;"
+    },
+    {
+      "src": 4,
+      "src_outlet": 0,
+      "src_text": "#X obj 48 204 gate~ 0.5;"
+    }
+  ],
+  "outlets": []
+}
+,{
+  "index": 3,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 2,
+      "dst_inlet": 2,
+      "dst_text": "#X obj 43 264 out~ 0.2;"
+    }
+  ]
+}
+,{
+  "index": 4,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 0,
+      "src_outlet": 0,
+      "src_text": "#X obj 48 102 bng 15 250 50 0 empty empty Start 17 7 0 10 #c4fcc4 #000000\n#000000;"
+    },
+    {
+      "src": 5,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 141 175 5 0 1 2 Probability_(0-1) - - 0;"
+    },
+    {
+      "src": 6,
+      "src_outlet": 0,
+      "src_text": "#X obj 48 131 sample~ samples/hello.wav;"
+    },
+    {
+      "src": 8,
+      "src_outlet": 0,
+      "src_text": "#X obj 90 176 tgl 15 0 empty empty Toggle 0 -10 0 12 #c4fcc4 #000000\n#000000 0 1;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 2,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 43 264 out~ 0.2;"
+    },
+    {
+      "dst": 2,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 43 264 out~ 0.2;"
+    }
+  ]
+}
+,{
+  "index": 5,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 4,
+      "dst_inlet": 2,
+      "dst_text": "#X obj 48 204 gate~ 0.5;"
+    }
+  ]
+}
+,{
+  "index": 6,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 0,
+      "src_outlet": 0,
+      "src_text": "#X obj 48 102 bng 15 250 50 0 empty empty Start 17 7 0 10 #c4fcc4 #000000\n#000000;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 4,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 48 204 gate~ 0.5;"
+    },
+    {
+      "dst": 12,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 48 67 gate 0;"
+    }
+  ]
+}
+,{
+  "index": 7,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 8,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 4,
+      "dst_inlet": 2,
+      "dst_text": "#X obj 48 204 gate~ 0.5;"
+    }
+  ]
+}
+,{
+  "index": 9,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 10,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 11,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 12,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 1,
+      "src_outlet": 0,
+      "src_text": "#X obj 87 42 tgl 15 0 empty empty Repeat_on-off 17 7 0 10 #fcfcfc #000000\n#000000 0 1;"
+    },
+    {
+      "src": 6,
+      "src_outlet": 1,
+      "src_text": "#X obj 48 131 sample~ samples/hello.wav;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 0,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 48 102 bng 15 250 50 0 empty empty Start 17 7 0 10 #c4fcc4 #000000\n#000000;"
+    }
+  ]
+}
+,{
+  "index": 13,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 14,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+]}

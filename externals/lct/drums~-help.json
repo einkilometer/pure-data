@@ -1,0 +1,162 @@
+{"online_pdf":"https://github.com/einkilometer/pure-data/tree/main/externals/lct/drums~-help.pdf#L1","online_patch":"https://github.com/einkilometer/pure-data/tree/main/externals/lct/drums~-help.pd#L1","source_file":"https://github.com/einkilometer/pure-data/tree/main/externals/lct/drums~-help.pd.txt#L1","objects":[{
+  "index": 0,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 8,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 62 167 drums~, f 9;"
+    }
+  ]
+}
+,{
+  "index": 1,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 8,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 62 167 drums~, f 9;"
+    }
+  ]
+}
+,{
+  "index": 2,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 8,
+      "dst_inlet": 2,
+      "dst_text": "#X obj 62 167 drums~, f 9;"
+    }
+  ]
+}
+,{
+  "index": 3,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 8,
+      "dst_inlet": 3,
+      "dst_text": "#X obj 62 167 drums~, f 9;"
+    }
+  ]
+}
+,{
+  "index": 4,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 8,
+      "dst_inlet": 4,
+      "dst_text": "#X obj 62 167 drums~, f 9;"
+    }
+  ]
+}
+,{
+  "index": 5,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 8,
+      "dst_inlet": 5,
+      "dst_text": "#X obj 62 167 drums~, f 9;"
+    }
+  ]
+}
+,{
+  "index": 6,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 7,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 8,
+      "src_outlet": 0,
+      "src_text": "#X obj 62 167 drums~, f 9;"
+    },
+    {
+      "src": 8,
+      "src_outlet": 0,
+      "src_text": "#X obj 62 167 drums~, f 9;"
+    }
+  ],
+  "outlets": []
+}
+,{
+  "index": 8,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 0,
+      "src_outlet": 0,
+      "src_text": "#X obj 62 32 bng 15 250 50 0 empty empty Kick 17 7 0 10 #fcfcfc #000000\n#000000;"
+    },
+    {
+      "src": 1,
+      "src_outlet": 0,
+      "src_text": "#X obj 74 54 bng 15 250 50 0 empty empty Snare 17 7 0 10 #fcfcfc #000000\n#000000;"
+    },
+    {
+      "src": 2,
+      "src_outlet": 0,
+      "src_text": "#X obj 86 76 bng 15 250 50 0 empty empty Hats 17 7 0 10 #fcfcfc #000000\n#000000;"
+    },
+    {
+      "src": 3,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 98 97 5 0 127 1 Kick_vol_(0-127) - - 0;"
+    },
+    {
+      "src": 4,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 110 119 5 0 127 1 Snare_vol_(0-127) - - 0;"
+    },
+    {
+      "src": 5,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 122 141 5 0 127 1 Hats_vol_(0-127) - - 0;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 7,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 63 210 out~ 0.1;"
+    },
+    {
+      "dst": 7,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 63 210 out~ 0.1;"
+    }
+  ]
+}
+,{
+  "index": 9,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 10,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 11,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+]}

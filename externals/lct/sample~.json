@@ -1,0 +1,1942 @@
+{"online_pdf":"https://github.com/einkilometer/pure-data/tree/main/externals/lct/sample~.pdf#L1","online_patch":"https://github.com/einkilometer/pure-data/tree/main/externals/lct/sample~.pd#L1","source_file":"https://github.com/einkilometer/pure-data/tree/main/externals/lct/sample~.pd.txt#L1","objects":[{
+  "index": 0,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 82,
+      "src_outlet": 0,
+      "src_text": "#X msg 254 137 read -resize \\$1 \\$2-sampleDataL \\$2-sampleDataR;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 1,
+      "dst_inlet": 0,
+      "dst_text": "#X floatatom 284 203 8 0 0 2 \\ Samples - - 0;"
+    },
+    {
+      "dst": 4,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 303 278 / 44.1;"
+    },
+    {
+      "dst": 90,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 374 191 unpack f f f;"
+    }
+  ]
+}
+,{
+  "index": 1,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 0,
+      "src_outlet": 0,
+      "src_text": "#X obj 254 160 soundfiler;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 41,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 708 67 t b f;"
+    },
+    {
+      "dst": 36,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 909 108 *;"
+    },
+    {
+      "dst": 26,
+      "dst_inlet": 0,
+      "dst_text": "#X floatatom 800 121 5 0 1 1 samples - - 0;"
+    }
+  ]
+}
+,{
+  "index": 2,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 4,
+      "src_outlet": 0,
+      "src_text": "#X obj 303 278 / 44.1;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 13,
+      "dst_inlet": 0,
+      "dst_text": "#X floatatom 149 399 8 0 0 0 - - - 0;"
+    }
+  ]
+}
+,{
+  "index": 3,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 90,
+      "src_outlet": 0,
+      "src_text": "#X obj 374 191 unpack f f f;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 10,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 375 246 * 0.001;"
+    }
+  ]
+}
+,{
+  "index": 4,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 0,
+      "src_outlet": 0,
+      "src_text": "#X obj 254 160 soundfiler;"
+    },
+    {
+      "src": 10,
+      "src_outlet": 0,
+      "src_text": "#X obj 375 246 * 0.001;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 2,
+      "dst_inlet": 0,
+      "dst_text": "#X floatatom 301 315 8 0 0 2 \\ Millis - - 0;"
+    }
+  ]
+}
+,{
+  "index": 5,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 70,
+      "src_outlet": 1,
+      "src_text": "#X obj 450 61 t b b;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 7,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 254 111 pack s f;"
+    }
+  ]
+}
+,{
+  "index": 6,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 7,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 5,
+      "src_outlet": 0,
+      "src_text": "#X obj 450 86 f \\$0;"
+    },
+    {
+      "src": 8,
+      "src_outlet": 0,
+      "src_text": "#X msg 266 40 samples/hello.wav;"
+    },
+    {
+      "src": 11,
+      "src_outlet": 0,
+      "src_text": "#X obj 254 16 inlet name;"
+    },
+    {
+      "src": 69,
+      "src_outlet": 0,
+      "src_text": "#X restore 282 72 pd parseName;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 82,
+      "dst_inlet": 0,
+      "dst_text": "#X msg 254 137 read -resize \\$1 \\$2-sampleDataL \\$2-sampleDataR;"
+    }
+  ]
+}
+,{
+  "index": 8,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 7,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 254 111 pack s f;"
+    }
+  ]
+}
+,{
+  "index": 9,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 70,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 450 61 t b b;"
+    }
+  ]
+}
+,{
+  "index": 10,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 3,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 375 225 5 0 0 2 samplerate - - 0;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 4,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 303 278 / 44.1;"
+    },
+    {
+      "dst": 44,
+      "dst_inlet": 2,
+      "dst_text": "#X obj 85 338 expr (max($f1 \\, $f2) - min($f1 \\, $f2)) / $f3;"
+    }
+  ]
+}
+,{
+  "index": 11,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 7,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 254 111 pack s f;"
+    }
+  ]
+}
+,{
+  "index": 12,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 15,
+      "src_outlet": 0,
+      "src_text": "#X msg 132 456 stop;"
+    },
+    {
+      "src": 16,
+      "src_outlet": 0,
+      "src_text": "#X msg 177 480 \\$1 100;"
+    },
+    {
+      "src": 53,
+      "src_outlet": 0,
+      "src_text": "#X msg 49 480 \\$1 \\, \\$2 \\$3;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 86,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 49 549 tabread4~ \\$0-sampleDataL;"
+    },
+    {
+      "dst": 87,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 243 547 tabread4~ \\$0-sampleDataR;"
+    }
+  ]
+}
+,{
+  "index": 13,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 2,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 301 315 8 0 0 2 \\ Millis - - 0;"
+    },
+    {
+      "src": 34,
+      "src_outlet": 0,
+      "src_text": "#X obj 152 365 t b f;"
+    },
+    {
+      "src": 44,
+      "src_outlet": 0,
+      "src_text": "#X obj 85 338 expr (max($f1 \\, $f2) - min($f1 \\, $f2)) / $f3;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 17,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 149 428 / 1;"
+    }
+  ]
+}
+,{
+  "index": 14,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 25,
+      "src_outlet": 0,
+      "src_text": "#X obj 79 281 r \\$0-start;"
+    },
+    {
+      "src": 57,
+      "src_outlet": 0,
+      "src_text": "#X obj 11 290 delay 3;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 51,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 49 453 pack 0 f f;"
+    }
+  ]
+}
+,{
+  "index": 15,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 72,
+      "src_outlet": 0,
+      "src_text": "#X obj 143 175 sel 0;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 12,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 49 517 vline~;"
+    }
+  ]
+}
+,{
+  "index": 16,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 40,
+      "src_outlet": 0,
+      "src_text": "#X obj 177 455 r \\$0-scrub;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 12,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 49 517 vline~;"
+    }
+  ]
+}
+,{
+  "index": 17,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 13,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 149 399 8 0 0 0 - - - 0;"
+    },
+    {
+      "src": 18,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 184 428 5 0.5 2 0 - - - 0;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 51,
+      "dst_inlet": 2,
+      "dst_text": "#X obj 49 453 pack 0 f f;"
+    },
+    {
+      "dst": 73,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 555 532 delay 0;"
+    }
+  ]
+}
+,{
+  "index": 18,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 34,
+      "src_outlet": 1,
+      "src_text": "#X obj 152 365 t b f;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 17,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 149 428 / 1;"
+    }
+  ]
+}
+,{
+  "index": 19,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 34,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 152 365 t b f;"
+    }
+  ]
+}
+,{
+  "index": 20,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 79,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 687 43 clip 0 1;"
+    }
+  ]
+}
+,{
+  "index": 21,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 22,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 687 92 5 0 1 1 0-1 - - 0;"
+    },
+    {
+      "src": 41,
+      "src_outlet": 1,
+      "src_text": "#X obj 708 67 t b f;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 23,
+      "dst_inlet": 0,
+      "dst_text": "#X floatatom 687 150 8 0 0 0 - - - 0;"
+    }
+  ]
+}
+,{
+  "index": 22,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 41,
+      "src_outlet": 0,
+      "src_text": "#X obj 708 67 t b f;"
+    },
+    {
+      "src": 79,
+      "src_outlet": 0,
+      "src_text": "#X obj 687 43 clip 0 1;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 21,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 687 118 *;"
+    }
+  ]
+}
+,{
+  "index": 23,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 21,
+      "src_outlet": 0,
+      "src_text": "#X obj 687 118 *;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 24,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 687 177 s \\$0-start;"
+    }
+  ]
+}
+,{
+  "index": 24,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 23,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 687 150 8 0 0 0 - - - 0;"
+    }
+  ],
+  "outlets": []
+}
+,{
+  "index": 25,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 14,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 49 361 f;"
+    },
+    {
+      "dst": 44,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 85 338 expr (max($f1 \\, $f2) - min($f1 \\, $f2)) / $f3;"
+    }
+  ]
+}
+,{
+  "index": 26,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 1,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 284 203 8 0 0 2 \\ Samples - - 0;"
+    },
+    {
+      "src": 42,
+      "src_outlet": 0,
+      "src_text": "#X obj 800 92 t b f;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 49,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 800 155 * 1;"
+    }
+  ]
+}
+,{
+  "index": 27,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 49,
+      "src_outlet": 0,
+      "src_text": "#X obj 800 155 * 1;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 29,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 800 213 s \\$0-end;"
+    }
+  ]
+}
+,{
+  "index": 28,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 52,
+      "dst_inlet": 0,
+      "dst_text": "#X floatatom 800 39 5 0 1 0 - - - 0;"
+    }
+  ]
+}
+,{
+  "index": 29,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 27,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 800 186 8 0 0 0 - - - 0;"
+    }
+  ],
+  "outlets": []
+}
+,{
+  "index": 30,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 77,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 199 306 t b f;"
+    }
+  ]
+}
+,{
+  "index": 31,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 51,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 49 453 pack 0 f f;"
+    }
+  ]
+}
+,{
+  "index": 32,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 33,
+      "dst_inlet": 0,
+      "dst_text": "#X floatatom 578 42 5 0 10 0 - - - 0;"
+    }
+  ]
+}
+,{
+  "index": 33,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 32,
+      "src_outlet": 0,
+      "src_text": "#X obj 578 17 inlet speed;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 65,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 578 85 clip 0.1 127;"
+    }
+  ]
+}
+,{
+  "index": 34,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 19,
+      "src_outlet": 0,
+      "src_text": "#X obj 242 379 hsl 50 15 0.1 2 0 0 empty empty Speed -2 -8 0 10 #fcfcc4\n#000000 #000000 0 1;"
+    },
+    {
+      "src": 58,
+      "src_outlet": 0,
+      "src_text": "#X restore 156 257 pd midi-p-shift;"
+    },
+    {
+      "src": 64,
+      "src_outlet": 0,
+      "src_text": "#X obj 578 111 moses 12;"
+    },
+    {
+      "src": 68,
+      "src_outlet": 0,
+      "src_text": "#X obj 103 226 moses 12;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 13,
+      "dst_inlet": 0,
+      "dst_text": "#X floatatom 149 399 8 0 0 0 - - - 0;"
+    },
+    {
+      "dst": 18,
+      "dst_inlet": 0,
+      "dst_text": "#X floatatom 184 428 5 0.5 2 0 - - - 0;"
+    }
+  ]
+}
+,{
+  "index": 35,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 80,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 909 49 clip 0 1;"
+    }
+  ]
+}
+,{
+  "index": 36,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 1,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 284 203 8 0 0 2 \\ Samples - - 0;"
+    },
+    {
+      "src": 37,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 909 81 5 0 1 1 0-1 - - 0;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 38,
+      "dst_inlet": 0,
+      "dst_text": "#X floatatom 909 139 8 0 0 0 - - - 0;"
+    }
+  ]
+}
+,{
+  "index": 37,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 80,
+      "src_outlet": 0,
+      "src_text": "#X obj 909 49 clip 0 1;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 36,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 909 108 *;"
+    }
+  ]
+}
+,{
+  "index": 38,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 36,
+      "src_outlet": 0,
+      "src_text": "#X obj 909 108 *;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 39,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 909 166 s \\$0-scrub;"
+    }
+  ]
+}
+,{
+  "index": 39,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 38,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 909 139 8 0 0 0 - - - 0;"
+    }
+  ],
+  "outlets": []
+}
+,{
+  "index": 40,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 16,
+      "dst_inlet": 0,
+      "dst_text": "#X msg 177 480 \\$1 100;"
+    }
+  ]
+}
+,{
+  "index": 41,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 1,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 284 203 8 0 0 2 \\ Samples - - 0;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 22,
+      "dst_inlet": 0,
+      "dst_text": "#X floatatom 687 92 5 0 1 1 0-1 - - 0;"
+    },
+    {
+      "dst": 21,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 687 118 *;"
+    }
+  ]
+}
+,{
+  "index": 42,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 78,
+      "src_outlet": 0,
+      "src_text": "#X obj 800 65 clip 0 1;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 26,
+      "dst_inlet": 0,
+      "dst_text": "#X floatatom 800 121 5 0 1 1 samples - - 0;"
+    },
+    {
+      "dst": 49,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 800 155 * 1;"
+    }
+  ]
+}
+,{
+  "index": 43,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 77,
+      "src_outlet": 0,
+      "src_text": "#X obj 199 306 t b f;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 44,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 85 338 expr (max($f1 \\, $f2) - min($f1 \\, $f2)) / $f3;"
+    }
+  ]
+}
+,{
+  "index": 44,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 10,
+      "src_outlet": 0,
+      "src_text": "#X obj 375 246 * 0.001;"
+    },
+    {
+      "src": 25,
+      "src_outlet": 0,
+      "src_text": "#X obj 79 281 r \\$0-start;"
+    },
+    {
+      "src": 43,
+      "src_outlet": 0,
+      "src_text": "#X obj 95 317 bng 15 250 50 0 empty empty empty 17 7 0 10 #fcfcfc #000000\n#000000;"
+    },
+    {
+      "src": 77,
+      "src_outlet": 1,
+      "src_text": "#X obj 199 306 t b f;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 13,
+      "dst_inlet": 0,
+      "dst_text": "#X floatatom 149 399 8 0 0 0 - - - 0;"
+    }
+  ]
+}
+,{
+  "index": 45,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 50,
+      "src_outlet": 0,
+      "src_text": "#X obj 49 659 *~ 0.8;"
+    }
+  ],
+  "outlets": []
+}
+,{
+  "index": 46,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 48,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 139 44 clip 0 127;"
+    }
+  ]
+}
+,{
+  "index": 47,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 48,
+      "src_outlet": 0,
+      "src_text": "#X obj 139 44 clip 0 127;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 71,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 137 98 pow 1.3;"
+    }
+  ]
+}
+,{
+  "index": 48,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 46,
+      "src_outlet": 0,
+      "src_text": "#X obj 139 17 inlet velocity;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 47,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 139 70 / 127;"
+    },
+    {
+      "dst": 72,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 143 175 sel 0;"
+    }
+  ]
+}
+,{
+  "index": 49,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 26,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 800 121 5 0 1 1 samples - - 0;"
+    },
+    {
+      "src": 42,
+      "src_outlet": 1,
+      "src_text": "#X obj 800 92 t b f;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 27,
+      "dst_inlet": 0,
+      "dst_text": "#X floatatom 800 186 8 0 0 0 - - - 0;"
+    }
+  ]
+}
+,{
+  "index": 50,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 55,
+      "src_outlet": 0,
+      "src_text": "#X obj 49 626 *~;"
+    },
+    {
+      "src": 71,
+      "src_outlet": 0,
+      "src_text": "#X obj 137 98 pow 1.3;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 45,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 49 688 outlet~;"
+    },
+    {
+      "dst": 92,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 155 691 *~ 0;"
+    }
+  ]
+}
+,{
+  "index": 51,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 14,
+      "src_outlet": 0,
+      "src_text": "#X obj 49 361 f;"
+    },
+    {
+      "src": 17,
+      "src_outlet": 0,
+      "src_text": "#X obj 149 428 / 1;"
+    },
+    {
+      "src": 31,
+      "src_outlet": 0,
+      "src_text": "#X obj 82 413 r \\$0-end;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 53,
+      "dst_inlet": 0,
+      "dst_text": "#X msg 49 480 \\$1 \\, \\$2 \\$3;"
+    }
+  ]
+}
+,{
+  "index": 52,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 28,
+      "src_outlet": 0,
+      "src_text": "#X obj 799 17 inlet end%;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 78,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 800 65 clip 0 1;"
+    }
+  ]
+}
+,{
+  "index": 53,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 51,
+      "src_outlet": 0,
+      "src_text": "#X obj 49 453 pack 0 f f;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 12,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 49 517 vline~;"
+    }
+  ]
+}
+,{
+  "index": 54,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 56,
+      "src_outlet": 0,
+      "src_text": "#X msg 79 574 0 3 \\, 1 0 3;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 55,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 49 626 *~;"
+    },
+    {
+      "dst": 85,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 243 639 *~;"
+    }
+  ]
+}
+,{
+  "index": 55,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 54,
+      "src_outlet": 0,
+      "src_text": "#X obj 67 601 vline~;"
+    },
+    {
+      "src": 86,
+      "src_outlet": 0,
+      "src_text": "#X obj 49 549 tabread4~ \\$0-sampleDataL;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 50,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 49 659 *~ 0.8;"
+    }
+  ]
+}
+,{
+  "index": 56,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 59,
+      "src_outlet": 1,
+      "src_text": "#X obj 46 200 t b b f;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 54,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 67 601 vline~;"
+    }
+  ]
+}
+,{
+  "index": 57,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 59,
+      "src_outlet": 0,
+      "src_text": "#X obj 46 200 t b b f;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 14,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 49 361 f;"
+    }
+  ]
+}
+,{
+  "index": 58,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 64,
+      "src_outlet": 1,
+      "src_text": "#X obj 578 111 moses 12;"
+    },
+    {
+      "src": 68,
+      "src_outlet": 1,
+      "src_text": "#X obj 103 226 moses 12;"
+    },
+    {
+      "src": 81,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 191 210 5 0 127 0 - - - 0;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 34,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 152 365 t b f;"
+    }
+  ]
+}
+,{
+  "index": 59,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 60,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 46 167 5 0 0 0 - - - 0;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 57,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 11 290 delay 3;"
+    },
+    {
+      "dst": 73,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 555 532 delay 0;"
+    },
+    {
+      "dst": 56,
+      "dst_inlet": 0,
+      "dst_text": "#X msg 79 574 0 3 \\, 1 0 3;"
+    },
+    {
+      "dst": 68,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 103 226 moses 12;"
+    }
+  ]
+}
+,{
+  "index": 60,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 67,
+      "src_outlet": 0,
+      "src_text": "#X obj 46 135 f;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 59,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 46 200 t b b f;"
+    }
+  ]
+}
+,{
+  "index": 61,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 62,
+      "src_outlet": 0,
+      "src_text": "#X obj 64 76 loadbang;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 67,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 46 135 f;"
+    }
+  ]
+}
+,{
+  "index": 62,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 61,
+      "dst_inlet": 0,
+      "dst_text": "#X msg 64 103 60;"
+    }
+  ]
+}
+,{
+  "index": 63,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 67,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 46 135 f;"
+    }
+  ]
+}
+,{
+  "index": 64,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 65,
+      "src_outlet": 0,
+      "src_text": "#X obj 578 85 clip 0.1 127;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 34,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 152 365 t b f;"
+    },
+    {
+      "dst": 66,
+      "dst_inlet": 0,
+      "dst_text": "#X floatatom 581 203 5 0 0 0 - - - 0;"
+    },
+    {
+      "dst": 58,
+      "dst_inlet": 0,
+      "dst_text": "#X restore 156 257 pd midi-p-shift;"
+    }
+  ]
+}
+,{
+  "index": 65,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 33,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 578 42 5 0 10 0 - - - 0;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 64,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 578 111 moses 12;"
+    },
+    {
+      "dst": 67,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 46 135 f;"
+    }
+  ]
+}
+,{
+  "index": 66,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 64,
+      "src_outlet": 0,
+      "src_text": "#X obj 578 111 moses 12;"
+    }
+  ],
+  "outlets": []
+}
+,{
+  "index": 67,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 61,
+      "src_outlet": 0,
+      "src_text": "#X msg 64 103 60;"
+    },
+    {
+      "src": 63,
+      "src_outlet": 0,
+      "src_text": "#X obj 47 16 inlet pitch;"
+    },
+    {
+      "src": 65,
+      "src_outlet": 0,
+      "src_text": "#X obj 578 85 clip 0.1 127;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 60,
+      "dst_inlet": 0,
+      "dst_text": "#X floatatom 46 167 5 0 0 0 - - - 0;"
+    }
+  ]
+}
+,{
+  "index": 68,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 59,
+      "src_outlet": 2,
+      "src_text": "#X obj 46 200 t b b f;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 34,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 152 365 t b f;"
+    },
+    {
+      "dst": 58,
+      "dst_inlet": 0,
+      "dst_text": "#X restore 156 257 pd midi-p-shift;"
+    }
+  ]
+}
+,{
+  "index": 69,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 70,
+      "src_outlet": 0,
+      "src_text": "#X obj 450 61 t b b;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 7,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 254 111 pack s f;"
+    }
+  ]
+}
+,{
+  "index": 70,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 9,
+      "src_outlet": 0,
+      "src_text": "#X obj 449 37 loadbang;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 69,
+      "dst_inlet": 0,
+      "dst_text": "#X restore 282 72 pd parseName;"
+    },
+    {
+      "dst": 5,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 450 86 f \\$0;"
+    }
+  ]
+}
+,{
+  "index": 71,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 47,
+      "src_outlet": 0,
+      "src_text": "#X obj 139 70 / 127;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 50,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 49 659 *~ 0.8;"
+    }
+  ]
+}
+,{
+  "index": 72,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 48,
+      "src_outlet": 0,
+      "src_text": "#X obj 139 44 clip 0 127;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 15,
+      "dst_inlet": 0,
+      "dst_text": "#X msg 132 456 stop;"
+    }
+  ]
+}
+,{
+  "index": 73,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 17,
+      "src_outlet": 0,
+      "src_text": "#X obj 149 428 / 1;"
+    },
+    {
+      "src": 59,
+      "src_outlet": 0,
+      "src_text": "#X obj 46 200 t b b f;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 74,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 555 563 bng 15 250 50 0 empty empty empty 17 7 0 10 #fcfcfc\n#000000 #000000;"
+    }
+  ]
+}
+,{
+  "index": 74,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 73,
+      "src_outlet": 0,
+      "src_text": "#X obj 555 532 delay 0;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 75,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 555 690 outlet;"
+    }
+  ]
+}
+,{
+  "index": 75,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 74,
+      "src_outlet": 0,
+      "src_text": "#X obj 555 563 bng 15 250 50 0 empty empty empty 17 7 0 10 #fcfcfc\n#000000 #000000;"
+    }
+  ],
+  "outlets": []
+}
+,{
+  "index": 76,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 77,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 30,
+      "src_outlet": 0,
+      "src_text": "#X obj 201 282 r \\$0-end;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 43,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 95 317 bng 15 250 50 0 empty empty empty 17 7 0 10 #fcfcfc #000000\n#000000;"
+    },
+    {
+      "dst": 44,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 85 338 expr (max($f1 \\, $f2) - min($f1 \\, $f2)) / $f3;"
+    }
+  ]
+}
+,{
+  "index": 78,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 52,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 800 39 5 0 1 0 - - - 0;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 42,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 800 92 t b f;"
+    }
+  ]
+}
+,{
+  "index": 79,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 20,
+      "src_outlet": 0,
+      "src_text": "#X obj 687 15 inlet start%;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 22,
+      "dst_inlet": 0,
+      "dst_text": "#X floatatom 687 92 5 0 1 1 0-1 - - 0;"
+    }
+  ]
+}
+,{
+  "index": 80,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 35,
+      "src_outlet": 0,
+      "src_text": "#X obj 909 17 inlet scrub;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 37,
+      "dst_inlet": 0,
+      "dst_text": "#X floatatom 909 81 5 0 1 1 0-1 - - 0;"
+    }
+  ]
+}
+,{
+  "index": 81,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 58,
+      "dst_inlet": 0,
+      "dst_text": "#X restore 156 257 pd midi-p-shift;"
+    }
+  ]
+}
+,{
+  "index": 82,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 7,
+      "src_outlet": 0,
+      "src_text": "#X obj 254 111 pack s f;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 0,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 254 160 soundfiler;"
+    }
+  ]
+}
+,{
+  "index": 83,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 84,
+      "src_outlet": 0,
+      "src_text": "#X obj 243 664 *~ 0.8;"
+    },
+    {
+      "src": 92,
+      "src_outlet": 0,
+      "src_text": "#X obj 155 691 *~ 0;"
+    }
+  ],
+  "outlets": []
+}
+,{
+  "index": 84,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 85,
+      "src_outlet": 0,
+      "src_text": "#X obj 243 639 *~;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 83,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 243 727 outlet~;"
+    }
+  ]
+}
+,{
+  "index": 85,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 54,
+      "src_outlet": 0,
+      "src_text": "#X obj 67 601 vline~;"
+    },
+    {
+      "src": 87,
+      "src_outlet": 0,
+      "src_text": "#X obj 243 547 tabread4~ \\$0-sampleDataR;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 84,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 243 664 *~ 0.8;"
+    }
+  ]
+}
+,{
+  "index": 86,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 12,
+      "src_outlet": 0,
+      "src_text": "#X obj 49 517 vline~;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 55,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 49 626 *~;"
+    }
+  ]
+}
+,{
+  "index": 87,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 12,
+      "src_outlet": 0,
+      "src_text": "#X obj 49 517 vline~;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 85,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 243 639 *~;"
+    }
+  ]
+}
+,{
+  "index": 88,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 89,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 90,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 0,
+      "src_outlet": 1,
+      "src_text": "#X obj 254 160 soundfiler;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 3,
+      "dst_inlet": 0,
+      "dst_text": "#X floatatom 375 225 5 0 0 2 samplerate - - 0;"
+    },
+    {
+      "dst": 91,
+      "dst_inlet": 0,
+      "dst_text": "#X floatatom 455 218 5 0 0 0 - - - 0;"
+    }
+  ]
+}
+,{
+  "index": 91,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 90,
+      "src_outlet": 2,
+      "src_text": "#X obj 374 191 unpack f f f;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 93,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 454 245 expr if ($f1 == 1 \\, 1 \\, 0);"
+    }
+  ]
+}
+,{
+  "index": 92,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 50,
+      "src_outlet": 0,
+      "src_text": "#X obj 49 659 *~ 0.8;"
+    },
+    {
+      "src": 93,
+      "src_outlet": 0,
+      "src_text": "#X obj 454 245 expr if ($f1 == 1 \\, 1 \\, 0);"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 83,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 243 727 outlet~;"
+    }
+  ]
+}
+,{
+  "index": 93,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 91,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 455 218 5 0 0 0 - - - 0;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 92,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 155 691 *~ 0;"
+    }
+  ]
+}
+,{
+  "index": 94,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 95,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 96,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 97,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 98,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 99,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 100,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 101,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 102,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 103,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 104,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 105,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 106,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 107,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 108,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 109,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 110,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 111,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 112,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 113,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 114,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 115,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 116,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 117,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 118,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+]}

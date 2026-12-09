@@ -1,0 +1,122 @@
+{"online_pdf":"https://github.com/einkilometer/pure-data/tree/main/externals/lct/Examples/arp-101.pdf#L1","online_patch":"https://github.com/einkilometer/pure-data/tree/main/externals/lct/Examples/arp-101.pd#L1","source_file":"https://github.com/einkilometer/pure-data/tree/main/externals/lct/Examples/arp-101.pd.txt#L1","objects":[{
+  "index": 0,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 1,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 25 40 metro 0.25 120 permin;"
+    }
+  ]
+}
+,{
+  "index": 1,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 0,
+      "src_outlet": 0,
+      "src_text": "#X obj 25 20 tgl 15 0 empty empty empty 17 7 0 10 #fcfcfc #000000 #000000\n0 1;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 4,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 25 64 cycle 60 100 1;"
+    }
+  ]
+}
+,{
+  "index": 2,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 4,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 25 64 cycle 60 100 1;"
+    }
+  ]
+}
+,{
+  "index": 3,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 4,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 1,
+      "src_outlet": 0,
+      "src_text": "#X obj 25 40 metro 0.25 120 permin;"
+    },
+    {
+      "src": 2,
+      "src_outlet": 0,
+      "src_text": "#X msg 47 14 60 64 67 62;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 5,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 25 88 synth~ 1500;"
+    },
+    {
+      "dst": 5,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 25 88 synth~ 1500;"
+    }
+  ]
+}
+,{
+  "index": 5,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 4,
+      "src_outlet": 0,
+      "src_text": "#X obj 25 64 cycle 60 100 1;"
+    },
+    {
+      "src": 4,
+      "src_outlet": 1,
+      "src_text": "#X obj 25 64 cycle 60 100 1;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 6,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 25 112 out~ 0.1;"
+    },
+    {
+      "dst": 6,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 25 112 out~ 0.1;"
+    }
+  ]
+}
+,{
+  "index": 6,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 5,
+      "src_outlet": 0,
+      "src_text": "#X obj 25 88 synth~ 1500;"
+    },
+    {
+      "src": 5,
+      "src_outlet": 0,
+      "src_text": "#X obj 25 88 synth~ 1500;"
+    }
+  ],
+  "outlets": []
+}
+]}

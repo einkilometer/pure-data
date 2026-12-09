@@ -1,0 +1,217 @@
+{"online_pdf":"https://github.com/einkilometer/pure-data/tree/main/externals/lct/fm-wrapper.pdf#L1","online_patch":"https://github.com/einkilometer/pure-data/tree/main/externals/lct/fm-wrapper.pd#L1","source_file":"https://github.com/einkilometer/pure-data/tree/main/externals/lct/fm-wrapper.pd.txt#L1","objects":[{
+  "index": 0,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 7,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 33 67 unpack f f f f f f;"
+    }
+  ]
+}
+,{
+  "index": 1,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 8,
+      "src_outlet": 0,
+      "src_text": "#X obj 33 179 panner~;"
+    }
+  ],
+  "outlets": []
+}
+,{
+  "index": 2,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 3,
+      "src_outlet": 0,
+      "src_text": "#X obj 179 74 random 6;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 4,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 179 131 / 10;"
+    }
+  ]
+}
+,{
+  "index": 3,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 5,
+      "src_outlet": 0,
+      "src_text": "#X msg 179 44 loadbang;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 2,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 179 103 + 2;"
+    }
+  ]
+}
+,{
+  "index": 4,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 2,
+      "src_outlet": 0,
+      "src_text": "#X obj 179 103 + 2;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 8,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 33 179 panner~;"
+    }
+  ]
+}
+,{
+  "index": 5,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 3,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 179 74 random 6;"
+    }
+  ]
+}
+,{
+  "index": 6,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 8,
+      "src_outlet": 1,
+      "src_text": "#X obj 33 179 panner~;"
+    }
+  ],
+  "outlets": []
+}
+,{
+  "index": 7,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 0,
+      "src_outlet": 0,
+      "src_text": "#X obj 33 27 inlet;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 9,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 36 128 fm~ 20 1 12 350;"
+    },
+    {
+      "dst": 9,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 36 128 fm~ 20 1 12 350;"
+    },
+    {
+      "dst": 9,
+      "dst_inlet": 2,
+      "dst_text": "#X obj 36 128 fm~ 20 1 12 350;"
+    },
+    {
+      "dst": 9,
+      "dst_inlet": 3,
+      "dst_text": "#X obj 36 128 fm~ 20 1 12 350;"
+    },
+    {
+      "dst": 9,
+      "dst_inlet": 4,
+      "dst_text": "#X obj 36 128 fm~ 20 1 12 350;"
+    },
+    {
+      "dst": 9,
+      "dst_inlet": 5,
+      "dst_text": "#X obj 36 128 fm~ 20 1 12 350;"
+    }
+  ]
+}
+,{
+  "index": 8,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 4,
+      "src_outlet": 0,
+      "src_text": "#X obj 179 131 / 10;"
+    },
+    {
+      "src": 9,
+      "src_outlet": 0,
+      "src_text": "#X obj 36 128 fm~ 20 1 12 350;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 1,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 33 230 outlet~;"
+    },
+    {
+      "dst": 6,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 91 230 outlet~;"
+    }
+  ]
+}
+,{
+  "index": 9,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 7,
+      "src_outlet": 0,
+      "src_text": "#X obj 33 67 unpack f f f f f f;"
+    },
+    {
+      "src": 7,
+      "src_outlet": 1,
+      "src_text": "#X obj 33 67 unpack f f f f f f;"
+    },
+    {
+      "src": 7,
+      "src_outlet": 2,
+      "src_text": "#X obj 33 67 unpack f f f f f f;"
+    },
+    {
+      "src": 7,
+      "src_outlet": 3,
+      "src_text": "#X obj 33 67 unpack f f f f f f;"
+    },
+    {
+      "src": 7,
+      "src_outlet": 4,
+      "src_text": "#X obj 33 67 unpack f f f f f f;"
+    },
+    {
+      "src": 7,
+      "src_outlet": 5,
+      "src_text": "#X obj 33 67 unpack f f f f f f;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 8,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 33 179 panner~;"
+    }
+  ]
+}
+]}

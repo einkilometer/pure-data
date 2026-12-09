@@ -1,0 +1,151 @@
+{"online_pdf":"https://github.com/einkilometer/pure-data/tree/main/externals/lct/stairs-help.pdf#L1","online_patch":"https://github.com/einkilometer/pure-data/tree/main/externals/lct/stairs-help.pd#L1","source_file":"https://github.com/einkilometer/pure-data/tree/main/externals/lct/stairs-help.pd.txt#L1","objects":[{
+  "index": 0,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 4,
+      "dst_inlet": 2,
+      "dst_text": "#X obj 55 252 ramp 16 0 10;"
+    }
+  ]
+}
+,{
+  "index": 1,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 4,
+      "dst_inlet": 3,
+      "dst_text": "#X obj 55 252 ramp 16 0 10;"
+    }
+  ]
+}
+,{
+  "index": 2,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 4,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 55 252 ramp 16 0 10;"
+    }
+  ]
+}
+,{
+  "index": 3,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 4,
+      "dst_inlet": 5,
+      "dst_text": "#X obj 55 252 ramp 16 0 10;"
+    }
+  ]
+}
+,{
+  "index": 4,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 0,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 87 113 5 0 0 2 start_val - - 0;"
+    },
+    {
+      "src": 1,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 103 152 5 0 0 2 end_val - - 0;"
+    },
+    {
+      "src": 2,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 55 24 5 0 0 2 Step - - 0;"
+    },
+    {
+      "src": 3,
+      "src_outlet": 0,
+      "src_text": "#X obj 136 228 bng 15 250 50 0 empty empty Reset 0 -10 0 12 #fcfcfc\n#000000 #000000;"
+    },
+    {
+      "src": 6,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 71 75 5 0 100 2 Number_of_Steps - - 0;"
+    },
+    {
+      "src": 7,
+      "src_outlet": 0,
+      "src_text": "#X obj 11 24 bng 15 250 50 0 empty empty Inc 0 -10 0 12 #fcfcfc #000000\n#000000;"
+    },
+    {
+      "src": 9,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 119 188 5 0 0 2 power - - 0;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 5,
+      "dst_inlet": 0,
+      "dst_text": "#X floatatom 55 285 5 0 0 0 - - - 0;"
+    }
+  ]
+}
+,{
+  "index": 5,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 4,
+      "src_outlet": 0,
+      "src_text": "#X obj 55 252 ramp 16 0 10;"
+    }
+  ],
+  "outlets": []
+}
+,{
+  "index": 6,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 4,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 55 252 ramp 16 0 10;"
+    }
+  ]
+}
+,{
+  "index": 7,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 4,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 55 252 ramp 16 0 10;"
+    }
+  ]
+}
+,{
+  "index": 8,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 9,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 4,
+      "dst_inlet": 4,
+      "dst_text": "#X obj 55 252 ramp 16 0 10;"
+    }
+  ]
+}
+]}

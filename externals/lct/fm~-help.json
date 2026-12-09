@@ -1,0 +1,167 @@
+{"online_pdf":"https://github.com/einkilometer/pure-data/tree/main/externals/lct/fm~-help.pdf#L1","online_patch":"https://github.com/einkilometer/pure-data/tree/main/externals/lct/fm~-help.pd#L1","source_file":"https://github.com/einkilometer/pure-data/tree/main/externals/lct/fm~-help.pd.txt#L1","objects":[{
+  "index": 0,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 9,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 46 320 fm~ 20 1, f 11;"
+    }
+  ]
+}
+,{
+  "index": 1,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 9,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 46 320 fm~ 20 1, f 11;"
+    }
+  ]
+}
+,{
+  "index": 2,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 9,
+      "dst_inlet": 2,
+      "dst_text": "#X obj 46 320 fm~ 20 1, f 11;"
+    }
+  ]
+}
+,{
+  "index": 3,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 9,
+      "dst_inlet": 4,
+      "dst_text": "#X obj 46 320 fm~ 20 1, f 11;"
+    }
+  ]
+}
+,{
+  "index": 4,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 9,
+      "dst_inlet": 5,
+      "dst_text": "#X obj 46 320 fm~ 20 1, f 11;"
+    }
+  ]
+}
+,{
+  "index": 5,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 6,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 9,
+      "dst_inlet": 3,
+      "dst_text": "#X obj 46 320 fm~ 20 1, f 11;"
+    }
+  ]
+}
+,{
+  "index": 7,
+  "depth": 0,
+  "inlets": [],
+  "outlets": []
+}
+,{
+  "index": 8,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 9,
+      "src_outlet": 0,
+      "src_text": "#X obj 46 320 fm~ 20 1, f 11;"
+    },
+    {
+      "src": 9,
+      "src_outlet": 0,
+      "src_text": "#X obj 46 320 fm~ 20 1, f 11;"
+    }
+  ],
+  "outlets": []
+}
+,{
+  "index": 9,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 0,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 46 52 5 0 127 2 MIDI_Pitch_(0-127) - - 0;"
+    },
+    {
+      "src": 1,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 58 89 5 0 127 2 MIDI_Velocity_(0-127) - - 0;"
+    },
+    {
+      "src": 2,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 70 127 5 0 1000 2 Modulation_Index_(0-100+) - - 0;"
+    },
+    {
+      "src": 3,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 95 205 5 0 1000 2 Attack_(ms) - - 0;"
+    },
+    {
+      "src": 4,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 107 245 5 0 2000 2 Release_(ms) - - 0;"
+    },
+    {
+      "src": 6,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 83 166 5 0 1000 2 Modulator_Frequency_Ratio_(0-20+) -\n- 0;"
+    },
+    {
+      "src": 10,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 120 284 5 0 2000 2 Glide_(ms) - - 0;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 8,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 46 358 out~ 0.1;"
+    },
+    {
+      "dst": 8,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 46 358 out~ 0.1;"
+    }
+  ]
+}
+,{
+  "index": 10,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 9,
+      "dst_inlet": 6,
+      "dst_text": "#X obj 46 320 fm~ 20 1, f 11;"
+    }
+  ]
+}
+]}

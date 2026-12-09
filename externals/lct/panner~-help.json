@@ -1,0 +1,87 @@
+{"online_pdf":"https://github.com/einkilometer/pure-data/tree/main/externals/lct/panner~-help.pdf#L1","online_patch":"https://github.com/einkilometer/pure-data/tree/main/externals/lct/panner~-help.pd#L1","source_file":"https://github.com/einkilometer/pure-data/tree/main/externals/lct/panner~-help.pd.txt#L1","objects":[{
+  "index": 0,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 4,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 37 88 panner~ 0.5;"
+    }
+  ]
+}
+,{
+  "index": 1,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 4,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 37 88 panner~ 0.5;"
+    }
+  ]
+}
+,{
+  "index": 2,
+  "depth": 0,
+  "inlets": [],
+  "outlets": [
+    {
+      "dst": 3,
+      "dst_inlet": 2,
+      "dst_text": "#X obj 37 218 out~ 0.1;"
+    }
+  ]
+}
+,{
+  "index": 3,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 2,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 86 184 5 0 1 2 Volume_(0.0_-_1.0) - - 0;"
+    },
+    {
+      "src": 4,
+      "src_outlet": 0,
+      "src_text": "#X obj 37 88 panner~ 0.5;"
+    },
+    {
+      "src": 4,
+      "src_outlet": 1,
+      "src_text": "#X obj 37 88 panner~ 0.5;"
+    }
+  ],
+  "outlets": []
+}
+,{
+  "index": 4,
+  "depth": 0,
+  "inlets": [
+    {
+      "src": 0,
+      "src_outlet": 0,
+      "src_text": "#X obj 37 19 osc~ 220;"
+    },
+    {
+      "src": 1,
+      "src_outlet": 0,
+      "src_text": "#X floatatom 111 58 5 0 1 2 Pan_position_(0.0_-_1.0) - - 0;"
+    }
+  ],
+  "outlets": [
+    {
+      "dst": 3,
+      "dst_inlet": 0,
+      "dst_text": "#X obj 37 218 out~ 0.1;"
+    },
+    {
+      "dst": 3,
+      "dst_inlet": 1,
+      "dst_text": "#X obj 37 218 out~ 0.1;"
+    }
+  ]
+}
+]}
