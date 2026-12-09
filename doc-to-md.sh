@@ -19,14 +19,12 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 DOC_DIR="${DOC_DIR:-doc}"
 WITH_CLASSES="${WITH_CLASSES:-0}"
 
-# von der Repo-Wurzel aus arbeiten, damit der URL-Pfad (doc/…) korrekt abgeleitet wird
-cd "$SCRIPT_DIR/.." || exit 1
+# Skripte liegen in der Repo-Wurzel; DOC_DIR ist relativ dazu
 case "$DOC_DIR" in
     /*) export SRC_DIR="$DOC_DIR" ;;
-    pure-data/*) export SRC_DIR="$DOC_DIR" ;;
-    *)  export SRC_DIR="pure-data/$DOC_DIR" ;;
+    *)  export SRC_DIR="$DOC_DIR" ;;
 esac
 export TITLE="${TITLE:-Pure Data documentation (doc)}"
 export WITH_CLASSES
 
-exec "$SCRIPT_DIR/../pd-externals-to-md.sh"
+exec "$SCRIPT_DIR/pd-externals-to-md.sh"
