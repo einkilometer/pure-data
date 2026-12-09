@@ -1,5 +1,33 @@
-The software and documentation in doc folder is copyrighted by Miller Puckette and others.  
-The following terms (the "Standard Improved BSD License") apply to all files associated 
+This repository (github.com/einkilometer/pure-data) collects material from
+different sources.  The following overview says which license applies where;
+the full text of the Standard Improved BSD License follows below.
+
+1. Software and documentation in the doc folder
+   Copyrighted by Miller Puckette and others.  The Standard Improved BSD
+   License below applies to these files unless explicitly disclaimed in
+   individual files.  The documentation license is repeated in
+   doc/LICENSE.txt.
+
+2. externals/
+   Third-party Pure Data libraries, each in its own subfolder.  These are NOT
+   covered by the BSD license below: every library keeps its own license file
+   in its subfolder, and that file applies to everything inside that folder.
+   Examples:
+     externals/lct/LICENSE   MIT License, Copyright (c) 2021 Andrew Brown
+   If a library has other authors or a different license, the file in its
+   subfolder takes precedence over this overview.
+
+3. Files added by the maintainer of this repository
+   The generated documentation next to the patches (.pd.txt, .json, .md and
+   the PDFs rendered from Pure Data print output), the shell and Python
+   scripts in the root folder, and the per-patch markdown documentation are
+   provided under the Standard Improved BSD License below unless noted
+   otherwise.
+
+------------------------------------------------------------------------------
+
+The software and documentation in doc folder is copyrighted by Miller Puckette and others.
+The following terms (the "Standard Improved BSD License") apply to all files associated
 with the software unless explicitly disclaimed in individual files:
 
 Redistribution and use in source and binary forms, with or without
