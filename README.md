@@ -1,5 +1,9 @@
 # Pure Data 
 
+**License:** see [LICENSE.txt](LICENSE.txt). The files in the `doc` folder are
+BSD-licensed by Miller Puckette and others; every library in `externals/` keeps
+its own license in its subfolder (e.g. [externals/lct/LICENSE](externals/lct/LICENSE)).
+
 Within this repository you find the "doc" folder from the Pure-Data documentation°°° together with some extra files. 
 
 _______________________________________________________________________________________________________________
@@ -50,3 +54,76 @@ ________________________________________________________________________________
 
 °°° Pure-Data documentation https://github.com/pure-data/pure-data/tree/master/doc
 
+_______________________________________________________________________________________________________________
+
+## Using the scripts
+
+The scripts build the machine-readable side of this repository: for every
+patch a `.pd.txt` (the patch as text), a `.json` (object interconnections), a
+`.pdf` (the patch as printed image) and a `.md` (description plus flow trace).
+All four sit next to the `.pd`, so each one has the same URL as the patch.
+
+### Requirements
+
+| Tool | Why | Check |
+|---|---|---|
+| `bash`, `jq` | all scripts | `jq --version` |
+| `python3` | markdown/trace generation | `python3 -V` |
+| `pdtk` | parses patch structure and connections | `pdtk --version` |
+| Ghostscript (`gs` or `ps2pdf`) | `.ps` → `.pdf` | `gs --version` |
+| `rsvg-convert` | only for the fallback renderer | `rsvg-convert --version` |
+
+Ghostscript is not part of macOS any more. Point the scripts at a build with
+`GS=/path/to/gs`; for local setups they also look at
+`../../tools/gs-env/bin/gs` (outside the repository).
+
+### One external, four files per patch
+
+```bash
+# everything for every external under externals/
+./pd-externals-build-all.sh
+
+# only one external (the folder name is the slug)
+EXTERNAL=lct ./pd-externals-build-all.sh
+
+# stage the result instead of writing next to the patches
+OUT_DIR=staging ./pd-externals-build-all.sh
+```
+
+A new external is just a folder:
+
+1. `externals/<slug>/` with the patches and a `README.md` (its first heading
+   becomes the title in the generated markdown).
+2. Print the patches in Pure Data ("paste the subpatch to print as ps.pd") –
+   the `.ps` files land next to the patches as `<patch>.pd.ps`.
+3. `./pd-externals-build-all.sh` – it converts the `.ps` to `.pdf`, writes
+   `.pd.txt`, `.json` and `.md`, and prints a summary per external.
+
+### The individual steps
+
+| Script | Task | Notes |
+|---|---|---|
+| `pd-externals-build-all.sh` | runs all steps for all externals | `EXTERNAL`, `OUT_DIR`, `FORCE_PDF=1`, `PDF_FALLBACK=1` |
+| `pd-externals-to-txt.sh` | `<patch>.pd` → `<patch>.pd.txt` | byte identical, `TXT_EXT` changes the suffix |
+| `pd-externals-to-json.sh` | object graph as JSON | needs `pdtk`; keeps `online_pdf` first for link rendering |
+| `pd-externals-to-md.sh` | markdown per patch | header links, numbers, comments, `## Ablauf`, object list |
+| `pd-externals-ps2pdf.sh` | `<patch>.pd.ps` → `<patch>.pdf` | Ghostscript with `-dEPSCrop`; `SKIP_EXISTING=1` keeps old PDFs |
+| `pd-externals-to-pdf.sh` | fallback: schematic PDF from the `.pd` | needs `pd-render-svg.py` and `rsvg-convert`; only with `PDF_FALLBACK=1` |
+| `pd-trace.py` | flow trace text for one patch | `--no-classes` omits the class table |
+| `pd_class_semantics.py` | role and port semantics per class | data file, 319 classes |
+
+### The doc folder
+
+| Script | Task |
+|---|---|
+| `doc-to-pdtxt.sh` | renames patch text copies to `<patch>.pd.txt` and updates the `.json` links (`--dry-run` available) |
+| `doc-to-md.sh` | one markdown per patch, same layout as above |
+| `doc-classes-md.sh` | writes `doc/pd-klassen.md`, the class reference used by the markdown files |
+| `doc-fill-pdfs.sh` | fills missing doc PDFs from a `ps/` folder (not part of the repository at the moment) |
+| `pd2json.sh`, `html2md.sh` | older generators used for the first version of the doc folder |
+
+### Output is reproducible
+
+Running `./pd-externals-build-all.sh` and `./doc-to-md.sh` twice produces no
+changes to the working tree. The exception are PDFs: Ghostscript embeds
+timestamps, so existing PDFs are kept unless `FORCE_PDF=1` is set.
