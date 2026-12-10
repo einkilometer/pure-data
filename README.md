@@ -58,7 +58,7 @@ ________________________________________________________________________________
 
 _______________________________________________________________________________________________________________
 
-## Using the scripts
+## Using the scripts to build markdown, pdf and JSON files 
 
 A step-by-step command list is in [RUNBOOK.md](RUNBOOK.md); after every run
 `./check-corpus.py` verifies the whole corpus (missing files, changed
