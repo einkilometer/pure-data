@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 6.externs · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/6.externs/test-dspobj~.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/6.externs/test-dspobj~.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 6 |
-| Verbindungen | 4 |
-| Verschachtelungstiefe | 0 |
-| Canvas-Ebenen | 1 |
+_6 Objekte · 4 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -33,13 +26,4 @@ floatatom
     └─▶ dspobj~  (inlet 0: Signal)
         └─▶ print~  (inlet 0: Signal)
 ```
-
-## Objekte
-
-- `dspobj~`
-- `sig~ 0`
-- `bang`
-- `print~`
-- `0 0 0 0 - - -`
-- `\; pd dsp 1`
 

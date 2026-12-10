@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/timer-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/timer-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 51 |
-| Verbindungen | 13 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 2 |
+_51 Objekte · 13 Verbindungen · Tiefe 1 · 2 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -58,45 +51,14 @@ tgl
     └─▶ sel 1  (inlet 0: Wert)
         └─▶ bng #34  (inlet 0: beliebige Nachricht → Bang)
             └─▶ timer 90 permin  (inlet 0: Bang (Start))
-                └─▶ floatatom #9  (inlet 0: Wert)  … bereits oben
 
 msg „tempo 1 sec“
 └─▶ timer #1  (inlet 0: Bang (Start))
-    └─▶ floatatom #4  (inlet 0: Wert)  … bereits oben
 
 msg „tempo 1 msec“
 └─▶ timer #1  (inlet 0: Bang (Start))
-    └─▶ floatatom #4  (inlet 0: Wert)  … bereits oben
 
 bng #33
 └─▶ timer #1  (inlet 0: Bang (Start))
-    └─▶ floatatom #4  (inlet 0: Wert)  … bereits oben
 ```
-
-## Objekte
-
-- `bang`
-- `timer` ×3
-- `7 0 0 0 - - - 0`
-- `tgl 19 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000 0 1`
-- `delay`
-- `sel 1`
-- `5 0 0 0 - - - 0`
-- `t f f`
-- `metro`
-- `metro 1 90 permin`
-- `timer 90 permin`
-- `realtime`
-- `cputime`
-- `tempo 1 sec`
-- `tempo 1 msec`
-- `text sequence`
-- `cnv 5 450 5 empty empty INLET: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 450 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 450 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 2 450 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 1 450 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0`
-- `cnv 1 450 1 empty empty 1st: 8 12 0 13 #7c7c7c #000000 0`
-- `cnv 1 600 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000` ×3
 

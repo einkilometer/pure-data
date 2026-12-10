@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/bag-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/bag-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 180 |
-| Verbindungen | 112 |
-| Verschachtelungstiefe | 2 |
-| Canvas-Ebenen | 6 |
+_180 Objekte · 112 Verbindungen · Tiefe 2 · 6 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -91,125 +84,27 @@ msg „60 0“
 
 msg „62 0“
 └─▶ listbox  (inlet 0: Liste)
-    └─▶ bag #14  (inlet 0: Wert)  … bereits oben
 
 bng
 └─▶ bag #14  (inlet 0: Wert)
-    ├─▶ print bag  (inlet 0: beliebige Nachricht)  … bereits oben
-    └─▶ print bag-outlet2  (inlet 0: beliebige Nachricht)  … bereits oben
 
 msg „60 127“
 └─▶ listbox  (inlet 0: Liste)
-    └─▶ bag #14  (inlet 0: Wert)  … bereits oben
 
 msg „62 127“
 └─▶ listbox  (inlet 0: Liste)
-    └─▶ bag #14  (inlet 0: Wert)  … bereits oben
 
 msg „clear“
 └─▶ bag #14  (inlet 0: Wert)
-    ├─▶ print bag  (inlet 0: beliebige Nachricht)  … bereits oben
-    └─▶ print bag-outlet2  (inlet 0: beliebige Nachricht)  … bereits oben
 
 msg „flush“
 └─▶ bag #14  (inlet 0: Wert)
-    ├─▶ print bag  (inlet 0: beliebige Nachricht)  … bereits oben
-    └─▶ print bag-outlet2  (inlet 0: beliebige Nachricht)  … bereits oben
 
 msg „count 60“
 └─▶ bag #14  (inlet 0: Wert)
-    ├─▶ print bag  (inlet 0: beliebige Nachricht)  … bereits oben
-    └─▶ print bag-outlet2  (inlet 0: beliebige Nachricht)  … bereits oben
 
 tgl
 └─▶ msg „unique \$1“  (inlet 0: Bang löst Ausgabe aus)
     └─▶ bag #14  (inlet 0: Wert)
-        ├─▶ print bag  (inlet 0: beliebige Nachricht)  … bereits oben
-        └─▶ print bag-outlet2  (inlet 0: beliebige Nachricht)  … bereits oben
 ```
-
-## Objekte
-
-- `60 0`
-- `62 0`
-- `print bag`
-- `makenote`
-- `bag` ×4
-- `poly`
-- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
-- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #9f9f9f #000000 0` ×2
-- `cnv 2 550 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 550 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0` ×2
-- `cnv 1 550 1 empty empty flags: 8 12 0 13 #9f9f9f #000000 0`
-- `cnv 1 550 1 empty empty args: 8 12 0 13 #7c7c7c #000000 0`
-- `cnv 1 535 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `print bag-outlet2`
-- `bng 20 250 50 0 empty empty empty 0 -10 0 12 #dfdfdf #000000 #000000`
-- `7 0 0 0 - - - 0` ×2
-- `60 127`
-- `62 127`
-- `clear` ×2
-- `flush` ×2
-- `count 60`
-- `unique \$1`
-- `tgl 19 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000 0 64` ×5
-- `stripnote`
-- `route 0 1`
-- `sel 0`
-- `pack`
-- `f` ×2
-- `t l l f`
-- `\$1 0`
-- `list prepend 0`
-- `pack f f`
-- `tgl 23 0 empty empty empty 0 -10 0 12 #dfdfdf #000000 #000000 0 1`
-- `loadbang` ×2
-- `bag -u` ×2
-- `makenote 127 250`
-- `60`
-- `5 0 0 0 - - - 0` ×4
-- `+ 60`
-- `random 12`
-- `bng 21 250 50 0 empty empty empty 0 -10 0 12 #dfdfdf #000000 #000000`
-- `10 0 0 0 - - - 0` ×2
-- `unique 0`
-- `unique 1`
-- `print Sustain`
-- `text define notes`
-- `t b b l b`
-- `text insert notes`
-- `sort`
-- `text get notes`
-- `text size notes`
-- `mod`
-- `+ 1` ×2
-- `> 0`
-- `change`
-- `tgl 19 0 empty metro empty 0 -10 0 12 #dfdfdf #000000 #000000 0 1`
-- `line~`
-- `\$1 10`
-- `mtof`
-- `*~`
-- `tempo \$1 permin`
-- `5 0 0 0 - bpm - 0`
-- `expr 1/$f1`
-- `4 0 0 0 - mul - 0`
-- `metro`
-- `expr 60000/$f1`
-- `*` ×2
-- `t b f` ×2
-- `hsl 162 19 0.25 1 0 0 empty dur empty -2 -10 0 12 #dfdfdf #000000 #000000 0 1`
-- `makenote 1`
-- `output~`
-- `tabosc4~ wave, f 8`
-- `route float`
-- `40 127 \, 45 127 \, 49 127 \, 52 127`
-- `40 0 \, 45 0 \, 49 0 \, 52 0`
-- `array define wave 2051`
-- `\; bpm 120 \; mul 4 \; dur 0.75 \; wave sinesum 2048 1 0.5 0.33333 0.25 0.2 0.166667 \, normalize, f 26`
-- `3 0 0 0 - - - 0`
-
-_… 12 weitere Objekt-Typen (siehe Rohtext/txt)_
 

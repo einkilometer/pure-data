@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/noise~-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/noise~-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 53 |
-| Verbindungen | 24 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 3 |
+_53 Objekte · 24 Verbindungen · Tiefe 1 · 3 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -48,32 +41,4 @@ msg „seed 123“
 └─▶ bng  (inlet 0: beliebige Nachricht → Bang)
     └─▶ print~  (inlet 0: Signal)
 ```
-
-## Objekte
-
-- `noise~` ×5
-- `print~`
-- `seed 123`
-- `output~`
-- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000`
-- `declare -stdpath ./`
-- `cnv 5 550 5 empty empty INLET: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 520 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `random`
-- `expr~`
-- `array random`
-- `seed 1.54312e+07`
-- `phasor~ 1`
-- `samphold~` ×3
-- `snapshot~` ×2
-- `10 0 0 0 - - - 0` ×2
-- `metro 100`
-- `loadbang`
-- `0`
-- `seed 7.31594e+08`
-- `\; pd dsp \$1`
-- `set-dsp-tgl`
 

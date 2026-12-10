@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/clone-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/clone-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 131 |
-| Verbindungen | 51 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 4 |
+_131 Objekte · 51 Verbindungen · Tiefe 1 · 4 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -93,106 +86,29 @@ floatatom [57–83] #0
     │       └─▶ + 1  (inlet 0: Wert (heiß))
     │           └─▶ f  (inlet 1: nur setzen, ohne Ausgabe (kalt))
     └─▶ pack f f  (inlet 1: Wert 2 (kalt))
-        └─▶ listbox #12  (inlet 0: Liste)  … bereits oben
 
 floatatom [0–3] #26
 └─▶ msg „set \$1“  (inlet 0: Bang löst Ausgabe aus)
     └─▶ clone clone-abs-a 4  (inlet 0: je nach Inhalt)
-        ├─▶ output~  (inlet 0: Signal)  … bereits oben
-        └─▶ listbox #42  (inlet 0: Liste)  … bereits oben
 
 msg „vis 2 0“
 └─▶ clone clone-abs-a 4  (inlet 0: je nach Inhalt)
-    ├─▶ output~  (inlet 0: Signal)  … bereits oben
-    └─▶ listbox #42  (inlet 0: Liste)  … bereits oben
 
 msg „vis 2 1“
 └─▶ clone clone-abs-a 4  (inlet 0: je nach Inhalt)
-    ├─▶ output~  (inlet 0: Signal)  … bereits oben
-    └─▶ listbox #42  (inlet 0: Liste)  … bereits oben
 
 floatatom [57–83] #31
 └─▶ msg „all \$1“  (inlet 0: Bang löst Ausgabe aus)
     └─▶ clone clone-abs-a 4  (inlet 0: je nach Inhalt)
-        ├─▶ output~  (inlet 0: Signal)  … bereits oben
-        └─▶ listbox #42  (inlet 0: Liste)  … bereits oben
 
 floatatom [0–3] #32
 └─▶ msg „this \$1“  (inlet 0: Bang löst Ausgabe aus)
     └─▶ clone clone-abs-a 4  (inlet 0: je nach Inhalt)
-        ├─▶ output~  (inlet 0: Signal)  … bereits oben
-        └─▶ listbox #42  (inlet 0: Liste)  … bereits oben
 
 floatatom [0–3] #33
 └─▶ msg „next \$1“  (inlet 0: Bang löst Ausgabe aus)
     └─▶ clone clone-abs-a 4  (inlet 0: je nach Inhalt)
-        ├─▶ output~  (inlet 0: Signal)  … bereits oben
-        └─▶ listbox #42  (inlet 0: Liste)  … bereits oben
-
-floatatom
-├─▶ msg „resize \$1“  (inlet 0: Bang löst Ausgabe aus)
-│   └─▶ clone clone-abs-a 4  (inlet 0: je nach Inhalt)
-│       ├─▶ output~  (inlet 0: Signal)  … bereits oben
-│       └─▶ listbox #42  (inlet 0: Liste)  … bereits oben
-└─▶ mod 4  (inlet 1: Teiler (kalt))
-    ├─▶ pack f f  (inlet 0: Wert 1 (heiß, löst Ausgabe aus))  … bereits oben
-    └─▶ + 1  (inlet 0: Wert (heiß))  … bereits oben
-
-floatatom [0–3] #47
-└─▶ clone clone-abs-a 4  (inlet 0: je nach Inhalt)
-    ├─▶ output~  (inlet 0: Signal)  … bereits oben
-    └─▶ listbox #42  (inlet 0: Liste)  … bereits oben
 ```
 
-## Objekte
-
-- `5 57 83 0 - - - 0` ×2
-- `t b f, f 9`
-- `f`
-- `next \$1` ×2
-- `this \$1`
-- `set \$1`
-- `all \$1`
-- `output~` ×4
-- `clone` ×2
-- `pack f f`
-- `5 0 0 0 - - - 0` ×7
-- `declare -stdpath ./`
-- `cnv 1 775 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `+ 1`
-- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
-- `cnv 1 550 1 empty empty 'n': 8 12 0 13 #9f9f9f #000000 0` ×2
-- `cnv 2 550 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
-- `cnv 1 550 1 empty empty flags: 8 12 0 13 #7c7c7c #000000 0`
-- `cnv 1 550 1 empty empty args: 8 12 0 13 #7c7c7c #000000 0`
-- `inlet`
-- `snake~`
-- `5 0 3 0 - - - 0` ×4
-- `snake~ out` ×2
-- `snake~ in` ×2
-- `osc~ 444` ×2
-- `osc~ 666` ×2
-- `clone -do clone-abs-a 2`
-- `clone -di clone-abs-b 2`
-- `clone -d clone-abs-b 0`
-- `mod 4`
-- `vis 2 0`
-- `vis 2 1`
-- `4 57 83 0 - - - 0`
-- `clone clone-abs-a 4`
-- `resize \$1`
-- `7 0 0 0 - - - 0`
-- `poly` ×2
-- `notein`
-- `clone clone-abs-d 4`
-- `0 0 \, 1 10 \, 2 20 \, 3 30`
-- `bng 19 250 50 0 empty empty empty 0 -10 0 12 #dfdfdf #000000 #000000`
-- `snapshot~`
-- `loadbang`
-- `0 0 \, 1 11 \, 2 22 \, 3 33`
-- `\; pd dsp \$1`
-- `set-dsp-tgl`
-- `savestate`
+_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
 

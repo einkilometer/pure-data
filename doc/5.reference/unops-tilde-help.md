@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/unops-tilde-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/unops-tilde-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 111 |
-| Verbindungen | 41 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 4 |
+_111 Objekte · 41 Verbindungen · Tiefe 1 · 4 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -73,7 +66,6 @@ loadbang
 
 r bang #25
 └─▶ snapshot~ #8  (inlet 0: Signal)
-    └─▶ floatatom #10  (inlet 0: Wert)  … bereits oben
 
 floatatom #28
 └─▶ sig~ 0.25  (inlet 0: Zahl)
@@ -88,69 +80,7 @@ floatatom #33
             └─▶ floatatom #34  (inlet 0: Wert)
 
 r bang #39
-└─▶ snapshot~ #35  (inlet 0: Signal)
-    └─▶ floatatom #34  (inlet 0: Wert)  … bereits oben
-
-floatatom #41
-└─▶ sig~ 1  (inlet 0: Zahl)
-    └─▶ exp~ #43  (inlet 0: Signal)
-        └─▶ snapshot~ #40  (inlet 0: Signal)
-            └─▶ floatatom #42  (inlet 0: Wert)
-
-r bang #46
-└─▶ snapshot~ #40  (inlet 0: Signal)
-    └─▶ floatatom #42  (inlet 0: Wert)  … bereits oben
-
-r bang #47
-├─▶ snapshot~ #30  (inlet 0: Signal)
-│   └─▶ floatatom #29  (inlet 0: Wert)  … bereits oben
-└─▶ snapshot~ #16  (inlet 0: Signal)
-    └─▶ floatatom #14  (inlet 0: Wert)  … bereits oben
 ```
 
-## Objekte
-
-- `cnv 5 550 5 empty empty INLET: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `abs~` ×4
-- `exp~` ×3
-- `sqrt~` ×4
-- `wrap~` ×4
-- `cnv 1 675 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `snapshot~` ×7
-- `5 0 0 0 - - - 0` ×6
-- `7 0 0 0 - - - 0` ×3
-- `sig~ -10`
-- `9 0 0 0 - - - 0` ×2
-- `q8_sqrt~`
-- `sig~ 4`
-- `\; pd dsp \$1` ×3
-- `set-dsp-tgl` ×3
-- `metro 100`
-- `loadbang` ×2
-- `s bang`
-- `r bang` ×5
-- `rsqrt~` ×3
-- `q8_rsqrt~`
-- `sig~ 0.25`
-- `sig~`
-- `6 0 0 0 - - - 0`
-- `8 0 0 0 - - - 0`
-- `sig~ 1`
-- `\; pd compatibility 0.47`
-- `metro 250`
-- `sig~ 0`
-- `\; pd compatibility 0.48`
-- `\; pd compatibility 0.54`
-- `\; pd compatibility 0.55`
-- `12 0 0 0 - - - 0`
-- `sig~ -2 -5`
-- `abs`
-- `+~`
-- `expr~`
-- `cos~`
-- `clip~`
-- `expr~ fmod($v1 \, $v2)`
+_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
 

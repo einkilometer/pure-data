@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/realtime-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/realtime-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 30 |
-| Verbindungen | 3 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 2 |
+_30 Objekte · 3 Verbindungen · Tiefe 1 · 2 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -43,21 +36,5 @@ bng #15
 
 bng #17
 └─▶ realtime #3  (inlet 1)
-    └─▶ floatatom  (inlet 0: Wert)  … bereits oben
 ```
-
-## Objekte
-
-- `8 0 0 0 - - - 0`
-- `realtime` ×3
-- `cputime`
-- `timer`
-- `cnv 1 450 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `cnv 5 450 5 empty empty INLET: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 450 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 450 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 2 450 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 1 450 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0`
-- `cnv 1 450 1 empty empty 1st: 8 12 0 13 #7c7c7c #000000 0`
-- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000` ×2
 

@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/osc-format-parse-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/osc-format-parse-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 109 |
-| Verbindungen | 41 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 4 |
+_109 Objekte · 41 Verbindungen · Tiefe 1 · 4 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -87,8 +80,6 @@ netreceive -u -b 5000
 │   │   └─▶ listbox #32  (inlet 0: Liste)
 │   └─▶ floatatom  (inlet 0: Wert)
 │       └─▶ list split, f 29  (inlet 1)
-│           ├─▶ listbox #15  (inlet 0: Liste)  … bereits oben
-│           └─▶ listbox #32  (inlet 0: Liste)  … bereits oben
 └─▶ print OSC-packet-2  (inlet 0: beliebige Nachricht)
 
 loadbang
@@ -97,95 +88,9 @@ loadbang
 
 msg „format b“
 └─▶ oscformat -f b dog cat  (inlet 0: Nachricht)
-    ├─▶ oscparse #2  (inlet 0: OSC-Bytes)  … bereits oben
-    └─▶ print OSC-packet-1  (inlet 0: beliebige Nachricht)  … bereits oben
 
 msg „format fib“
-└─▶ oscformat -f b dog cat  (inlet 0: Nachricht)
-    ├─▶ oscparse #2  (inlet 0: OSC-Bytes)  … bereits oben
-    └─▶ print OSC-packet-1  (inlet 0: beliebige Nachricht)  … bereits oben
-
-msg „5.5 6 7 squirrel“
-└─▶ oscformat -f b dog cat  (inlet 0: Nachricht)
-    ├─▶ oscparse #2  (inlet 0: OSC-Bytes)  … bereits oben
-    └─▶ print OSC-packet-1  (inlet 0: beliebige Nachricht)  … bereits oben
-
-msg „format iiisii“
-└─▶ oscformat -f b dog cat  (inlet 0: Nachricht)
-    ├─▶ oscparse #2  (inlet 0: OSC-Bytes)  … bereits oben
-    └─▶ print OSC-packet-1  (inlet 0: beliebige Nachricht)  … bereits oben
-
-msg „list weasel 6 7 rat“
-└─▶ oscformat pig mule  (inlet 0: Nachricht)
-    └─▶ netsend -u -b  (inlet 0: Nachricht)  … bereits oben
-
-msg „set mouse ferret“
-└─▶ oscformat pig mule  (inlet 0: Nachricht)
-    └─▶ netsend -u -b  (inlet 0: Nachricht)  … bereits oben
-
-msg „set wombat horse“
-└─▶ oscformat pig mule  (inlet 0: Nachricht)
-    └─▶ netsend -u -b  (inlet 0: Nachricht)  … bereits oben
-
-msg „-1.1 1 2 donkey 4 5“
-└─▶ oscformat -f b dog cat  (inlet 0: Nachricht)
-    ├─▶ oscparse #2  (inlet 0: OSC-Bytes)  … bereits oben
-    └─▶ print OSC-packet-1  (inlet 0: beliebige Nachricht)  … bereits oben
 ```
 
-## Objekte
-
-- `1 2 3` ×2
-- `oscparse` ×4
-- `disconnect` ×2
-- `netsend -u -b` ×2
-- `connect localhost 5000`
-- `list`
-- `netsend`
-- `format`
-- `oscformat` ×2
-- `13 0 0 0 - - - 0`
-- `28 0 0 0 - - - 0`
-- `fudiformat`
-- `cnv 5 500 5 empty empty INLET: 8 18 0 13 #202020 #000000 0` ×2
-- `cnv 2 500 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 500 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0` ×2
-- `cnv 5 500 5 empty empty empty 8 18 0 13 #202020 #000000 0` ×2
-- `cnv 1 500 1 empty empty flag: 8 12 0 13 #7c7c7c #000000 0` ×2
-- `cnv 1 500 1 empty empty args: 8 12 0 13 #7c7c7c #000000 0`
-- `cnv 1 500 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0`
-- `cnv 1 500 1 empty empty 1st: 8 12 0 13 #7c7c7c #000000 0`
-- `cnv 2 500 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0`
-- `cnv 1 880 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `netreceive -u -b 5000`
-- `loadbang` ×2
-- `format b`
-- `format fib`
-- `4 0 0 0 - - - 0`
-- `list split, f 29`
-- `15 0 0 0 - - - 0`
-- `netreceive -u -b 5005`
-- `connect localhost 5005`
-- `oscformat 1`
-- `oscparse -n`
-- `route 1 2`
-- `12 0 0 0 - - - 0` ×2
-- `set 2`
-- `set 1`
-- `4 5 horse 6`
-- `3 0 0 0 - - - 0`
-- `list trim`
-- `18 0 0 0 - - - 0`
-- `route cat`
-- `5.5 6 7 squirrel`
-- `format iiisii`
-- `list weasel 6 7 rat`
-- `print OSC-packet-1`
-- `print OSC-packet-2`
-- `oscformat -f b dog cat`
-- `route dog`
-- `set mouse ferret`
-- `set wombat horse`
-- `oscformat pig mule`
-- `-1.1 1 2 donkey 4 5`
+_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
 

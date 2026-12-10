@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 7.stuff/synth · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/7.stuff/synth/numset.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/7.stuff/synth/numset.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 17 |
-| Verbindungen | 16 |
-| Verschachtelungstiefe | 0 |
-| Canvas-Ebenen | 1 |
+_17 Objekte · 16 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -36,7 +29,6 @@ r \$2-in
 
 r \$1-out #10
 ├─▶ pack s f  (inlet 1: Wert 2 (kalt))
-│   └─▶ msg „add list \$1 \$2“  (inlet 0: Bang löst Ausgabe aus)  … bereits oben
 └─▶ outlet  (inlet 0: Wert)
 
 r \$1-out #14
@@ -49,23 +41,5 @@ r \$1-out #14
 
 loadbang
 └─▶ f #16  (inlet 0: setzen und ausgeben (heiß))
-    └─▶ outlet  (inlet 0: Wert)  … bereits oben
 ```
-
-## Objekte
-
-- `outlet`
-- `r \$2-in`
-- `route \$1 -record-`
-- `b`
-- `s \$2-out`
-- `add list \$1 \$2`
-- `symbol \$1-in`
-- `pack s f`
-- `7 0 0 0 - \$1-in \$1-out 16`
-- `s \$1-in` ×2
-- `r \$1-out` ×2
-- `savestate`
-- `f` ×2
-- `loadbang`
 

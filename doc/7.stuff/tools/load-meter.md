@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 7.stuff/tools · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/7.stuff/tools/load-meter.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/7.stuff/tools/load-meter.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 10 |
-| Verbindungen | 8 |
-| Verschachtelungstiefe | 0 |
-| Canvas-Ebenen | 1 |
+_10 Objekte · 8 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -35,17 +28,5 @@ loadbang
             │       └─▶ * 0.1  (inlet 0: Wert (heiß))
             │           └─▶ floatatom  (inlet 0: Wert)
             └─▶ cputime  (inlet 1)
-                └─▶ int  (inlet 0: setzen und ausgeben (heiß))  … bereits oben
 ```
-
-## Objekte
-
-- `5 0 0 0 - - - 0`
-- `cputime`
-- `loadbang`
-- `metro 1000`
-- `t b b`
-- `* 0.1`
-- `int`
-- `tgl 19 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000 0 1`
 

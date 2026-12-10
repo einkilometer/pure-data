@@ -6,14 +6,7 @@ Live Coding Toolkit for Pure Data (lct) · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/externals/lct/polyfm~-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/externals/lct/polyfm~-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 18 |
-| Verbindungen | 15 |
-| Verschachtelungstiefe | 0 |
-| Canvas-Ebenen | 1 |
+_18 Objekte · 15 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -40,56 +33,17 @@ msg „4“
         └─▶ random 50  (inlet 0: Bang (heiß))
             └─▶ + 60  (inlet 0: Wert (heiß))
                 └─▶ polyfm~ 20 1 12 350  (inlet 1: Velocity)
-                    ├─▶ out~ 0.1  (inlet 0: Audiosignal)  … bereits oben
-                    └─▶ out~ 0.1  (inlet 1: Volume)  … bereits oben
 
 floatatom „Mod“ [0–10000]
 └─▶ polyfm~ 20 1 12 350  (inlet 2: Trigger)
-    ├─▶ out~ 0.1  (inlet 0: Audiosignal)  … bereits oben
-    └─▶ out~ 0.1  (inlet 1: Volume)  … bereits oben
 
 floatatom „CM“ [0–2000]
 └─▶ polyfm~ 20 1 12 350  (inlet 3)
-    ├─▶ out~ 0.1  (inlet 0: Audiosignal)  … bereits oben
-    └─▶ out~ 0.1  (inlet 1: Volume)  … bereits oben
 
 floatatom „Attack“ [0–2000]
 └─▶ polyfm~ 20 1 12 350  (inlet 4)
-    ├─▶ out~ 0.1  (inlet 0: Audiosignal)  … bereits oben
-    └─▶ out~ 0.1  (inlet 1: Volume)  … bereits oben
 
 floatatom „Release“ [0–2000]
 └─▶ polyfm~ 20 1 12 350  (inlet 5)
-    ├─▶ out~ 0.1  (inlet 0: Audiosignal)  … bereits oben
-    └─▶ out~ 0.1  (inlet 1: Volume)  … bereits oben
 ```
-
-**Beteiligte Klassen**
-
-- `+` — Addition · Inlets: 0: Wert (heiß) · 1: Summand (kalt)
-- `floatatom` — Zahlenfeld (Eingabe/Anzeige) · Inlets: 0: Wert
-- `msg` — Message-Box: sendet ihren Text als Nachricht bei Bang · Inlets: 0: Bang löst Ausgabe aus
-- `out~` — Audioausgang des Toolkits (Argument = Volume, intern auf dac~) · Inlets: 0: Audiosignal · 1: Volume
-- `polyfm~` — 4-stimmiger polyphoner FM-Synth · Inlets: 0: Pitch (Inlet 1) · 1: Velocity · 2: Trigger
-- `quant` — quantisiert Pitches auf eine Tonklassenliste · Inlets: 0: Pitch · 1: Tonklassenliste
-- `random` — Zufallszahl 0..N-1 · Inlets: 0: Bang (heiß) · 1: Bereich N (kalt)
-- `t` — verteilt die Eingabe auf mehrere Outlets · Inlets: 0: Wert
-- `until` — wiederholt einen Bang N-mal · Inlets: 0: Anzahl · 1: Start-Bang
-
-## Objekte
-
-- `4`
-- `until`
-- `t b b`
-- `random 36`
-- `quant 0 2 4 7 9`
-- `+ 36`
-- `5 0 10000 2 Mod\ Index - - 0`
-- `5 0 2000 2 CM\ Ratio - - 0`
-- `5 0 2000 2 Attack - - 0`
-- `random 50`
-- `+ 60`
-- `out~ 0.1`
-- `5 0 2000 2 Release - - 0`
-- `polyfm~ 20 1 12 350`
 

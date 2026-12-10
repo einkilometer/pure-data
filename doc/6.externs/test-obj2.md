@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 6.externs · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/6.externs/test-obj2.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/6.externs/test-obj2.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 4 |
-| Verbindungen | 3 |
-| Verschachtelungstiefe | 0 |
-| Canvas-Ebenen | 1 |
+_4 Objekte · 3 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -34,11 +27,4 @@ msg „7“
 msg „4“
 └─▶ obj2  (inlet 0: Wert)
 ```
-
-## Objekte
-
-- `rats`
-- `7`
-- `4`
-- `obj2`
 

@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 3.audio.examples · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/3.audio.examples/shepvoice.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/3.audio.examples/shepvoice.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 29 |
-| Verbindungen | 20 |
-| Verschachtelungstiefe | 0 |
-| Canvas-Ebenen | 1 |
+_29 Objekte · 20 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -44,7 +37,6 @@ inlet #12
 └─▶ +  (inlet 0: Wert (heiß))
     └─▶ expr fmod($f1 , 10000) * 0.0002 - 1  (inlet 0: variabler Eingang 1)
         ├─▶ expr exp(-$f1 * $f1 * $f2), f 32  (inlet 0: variabler Eingang 1)
-        │   └─▶ pack f 50 #6  (inlet 0: Wert 1 (heiß, löst Ausgabe aus))  … bereits oben
         └─▶ expr $f3 + $f2 * $f1  (inlet 0: variabler Eingang 1)
             └─▶ mtof  (inlet 0: MIDI-Note)
                 └─▶ pack f 50 #7  (inlet 0: Wert 1 (heiß, löst Ausgabe aus))
@@ -54,35 +46,14 @@ inlet #12
 
 inlet #13
 └─▶ expr $f3 + $f2 * $f1  (inlet 2)
-    └─▶ mtof  (inlet 0: MIDI-Note)  … bereits oben
 
 inlet #14
 └─▶ / 10  (inlet 0: Wert (heiß))
     └─▶ expr $f3 + $f2 * $f1  (inlet 1: variabler Eingang 2)
-        └─▶ mtof  (inlet 0: MIDI-Note)  … bereits oben
 
 loadbang
 └─▶ expr \$1 * 500  (inlet 0: variabler Eingang 1)
     └─▶ floatatom  (inlet 0: Wert)
         └─▶ +  (inlet 1: Summand (kalt))
-            └─▶ expr fmod($f1 , 10000) * 0.0002 - 1  (inlet 0: variabler Eingang 1)  … bereits oben
 ```
-
-## Objekte
-
-- `line~` ×2
-- `*~`
-- `outlet~`
-- `mtof`
-- `osc~`
-- `pack f 50` ×2
-- `inlet` ×4
-- `expr exp(-$f1 * $f1 * $f2), f 32`
-- `/ 10`
-- `5 0 0 0 - - - 0`
-- `expr \$1 * 500`
-- `loadbang`
-- `+`
-- `expr fmod($f1 \, 10000) * 0.0002 - 1`
-- `expr $f3 + $f2 * $f1`
 

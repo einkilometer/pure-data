@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 3.audio.examples · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/3.audio.examples/adsr.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/3.audio.examples/adsr.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 56 |
-| Verbindungen | 29 |
-| Verschachtelungstiefe | 0 |
-| Canvas-Ebenen | 1 |
+_56 Objekte · 29 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -72,61 +65,23 @@ inlet #0
         │   │   │   └─▶ pack f \$2  (inlet 0: Wert 1 (heiß, löst Ausgabe aus))
         │   │   │       └─▶ s \$0-line #49  (inlet 0: Nachricht)
         │   │   └─▶ del \$2  (inlet 0: Wert)
-        │   │       └─▶ f \$4  (inlet 0: setzen und ausgeben (heiß))  … bereits oben
         │   └─▶ msg „0“  (inlet 0: Bang löst Ausgabe aus)
         │       └─▶ s \$0-line #49  (inlet 0: Nachricht)
         └─▶ b  (inlet 0: beliebige Nachricht → Bang)
-            ├─▶ f \$1  (inlet 0: setzen und ausgeben (heiß))  … bereits oben
-            └─▶ del \$2  (inlet 0: Wert)  … bereits oben
 
 inlet #1
 ├─▶ f \$1  (inlet 1: nur setzen, ohne Ausgabe (kalt))
-│   └─▶ pack f \$2  (inlet 0: Wert 1 (heiß, löst Ausgabe aus))  … bereits oben
 └─▶ * \$1  (inlet 1: Faktor (kalt))
-    └─▶ pack f \$3  (inlet 0: Wert 1 (heiß, löst Ausgabe aus))  … bereits oben
 
 inlet #5
 ├─▶ del \$2  (inlet 1: Verzögerung in ms)
-│   └─▶ f \$4  (inlet 0: setzen und ausgeben (heiß))  … bereits oben
 └─▶ pack f \$2  (inlet 1: Wert 2 (kalt))
-    └─▶ s \$0-line #49  (inlet 0: Nachricht)  … bereits oben
 
 inlet #9
 └─▶ pack f \$3  (inlet 1: Wert 2 (kalt))
-    └─▶ s \$0-line #46  (inlet 0: Nachricht)  … bereits oben
 
 inlet #10
-└─▶ f \$4  (inlet 1: nur setzen, ohne Ausgabe (kalt))
-    └─▶ * 0.01  (inlet 0: Wert (heiß))  … bereits oben
-
-inlet #11
-└─▶ pack 0 \$5  (inlet 1: Wert 2 (kalt))
-    └─▶ s \$0-line #45  (inlet 0: Nachricht)  … bereits oben
-
-r \$0-line
-└─▶ line~  (inlet 0: Zielwert)
-    └─▶ outlet~  (inlet 0: Audiosignal)
 ```
 
-## Objekte
-
-- `inlet` ×6
-- `sel 0`
-- `f \$1`
-- `del \$2`
-- `line~`
-- `f \$4`
-- `stop`
-- `pack 0 \$5`
-- `* \$1`
-- `outlet~`
-- `* 0.01`
-- `moses`
-- `t b b`
-- `0`
-- `b`
-- `pack f \$2`
-- `pack f \$3`
-- `s \$0-line` ×3
-- `r \$0-line`
+_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
 

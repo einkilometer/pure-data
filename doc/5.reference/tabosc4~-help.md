@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/tabosc4~-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/tabosc4~-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 80 |
-| Verbindungen | 23 |
-| Verschachtelungstiefe | 2 |
-| Canvas-Ebenen | 5 |
+_80 Objekte · 23 Verbindungen · Tiefe 2 · 5 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -62,63 +55,14 @@ loadbang
 
 msg „0“
 └─▶ tabosc4~ wave1  (inlet 1: Tabellenname)
-    └─▶ output~  (inlet 0: Signal)  … bereits oben
 
 msg „0.5“
 └─▶ tabosc4~ wave1  (inlet 1: Tabellenname)
-    └─▶ output~  (inlet 0: Signal)  … bereits oben
 
 msg „set wave1“
 └─▶ tabosc4~ wave1  (inlet 0: Frequenz)
-    └─▶ output~  (inlet 0: Signal)  … bereits oben
 
 msg „set wave2“
 └─▶ tabosc4~ wave1  (inlet 0: Frequenz)
-    └─▶ output~  (inlet 0: Signal)  … bereits oben
 ```
-
-## Objekte
-
-- `5 0 0 0 - - - 0`
-- `sig~ 100`
-- `tabosc4~` ×3
-- `loadbang` ×3
-- `output~` ×2
-- `osc~`
-- `0`
-- `0.5`
-- `phasor~`
-- `tabread4~`
-- `\; wave1 sinesum 512 1 1 1 1 \, normalize \; wave2 cosinesum 512 0 1`
-- `tabosc4~ wave1`
-- `set wave1`
-- `set wave2`
-- `declare -stdpath ./`
-- `array define \$0-x`
-- `f \$0`
-- `\; \$1-x sinesum 512 1 1 1 1 \, normalize`
-- `set \$1`
-- `symbol \$0-x`
-- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000`
-- `sig~ 440`
-- `array define wave1`
-- `array define wave2`
-- `array`
-- `tabwrite~`
-- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENT: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 550 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0`
-- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #7c7c7c #000000 0`
-- `cnv 1 650 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `inlet`
-- `pdcontrol`
-- `dir`
-- `pack s s`
-- `\; pd open \$1 \$2`
-- `makefilename %s/../2.control.examples`
-- `15.array.pd`
-- `16.more.arrays.pd`
-- `soundfiler`
 

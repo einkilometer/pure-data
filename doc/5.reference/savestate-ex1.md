@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/savestate-ex1.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/savestate-ex1.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 28 |
-| Verbindungen | 23 |
-| Verschachtelungstiefe | 0 |
-| Canvas-Ebenen | 1 |
+_28 Objekte · 23 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -54,41 +47,12 @@ r \$0-freq #24
 └─▶ * 0.5  (inlet 0: Wert (heiß))
     ├─▶ osc~  (inlet 0: Frequenz)
     │   └─▶ *~  (inlet 0: Signal)
-    │       └─▶ expr~ exp(-$v1*$v1)  (inlet 0: Signal 1)  … bereits oben
     └─▶ max 1  (inlet 0: Wert (heiß))
         └─▶ t b f  (inlet 0: Wert)
             ├─▶ / 1  (inlet 0: Wert (heiß))
-            │   └─▶ *~  (inlet 1: Faktor)  … bereits oben
             └─▶ / 1  (inlet 1: Divisor (kalt))
-                └─▶ *~  (inlet 1: Faktor)  … bereits oben
 
 r \$0-freq #25
 └─▶ f  (inlet 1: nur setzen, ohne Ausgabe (kalt))
-    └─▶ pack  (inlet 0: Wert 1 (heiß, löst Ausgabe aus))  … bereits oben
 ```
-
-## Objekte
-
-- `osc~`
-- `7 0 10000 1 frequency - - 0`
-- `outlet~`
-- `7 0 10000 1 bandwidth - - 0`
-- `max 1`
-- `t b f`
-- `*~`
-- `expr~ exp(-$v1*$v1)`
-- `* 0.5`
-- `f`
-- `pack`
-- `savestate`
-- `unpack`
-- `/ 1`
-- `s \$0-bw`
-- `r \$0-bw`
-- `s \$0-set-bw`
-- `r \$0-set-bw`
-- `r \$0-set-freq`
-- `s \$0-freq`
-- `r \$0-freq` ×2
-- `s \$0-set-freq`
 

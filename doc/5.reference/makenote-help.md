@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/makenote-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/makenote-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 54 |
-| Verbindungen | 12 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 2 |
+_54 Objekte · 12 Verbindungen · Tiefe 1 · 2 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -57,56 +50,21 @@ floatatom #0
 
 floatatom #1
 └─▶ makenote 100 2500  (inlet 1: Velocity)
-    ├─▶ floatatom #10  (inlet 0: Wert)  … bereits oben
-    └─▶ floatatom #11  (inlet 0: Wert)  … bereits oben
 
 msg „60“
 └─▶ floatatom #30  (inlet 0: Wert)
     └─▶ makenote 100 2500  (inlet 0: Note (heiß))
-        ├─▶ floatatom #10  (inlet 0: Wert)  … bereits oben
-        └─▶ floatatom #11  (inlet 0: Wert)  … bereits oben
 
 msg „stop“
 └─▶ makenote 100 2500  (inlet 0: Note (heiß))
-    ├─▶ floatatom #10  (inlet 0: Wert)  … bereits oben
-    └─▶ floatatom #11  (inlet 0: Wert)  … bereits oben
 
 msg „clear“
 └─▶ makenote 100 2500  (inlet 0: Note (heiß))
-    ├─▶ floatatom #10  (inlet 0: Wert)  … bereits oben
-    └─▶ floatatom #11  (inlet 0: Wert)  … bereits oben
 
 msg „70.5“
 └─▶ floatatom #30  (inlet 0: Wert)
-    └─▶ makenote 100 2500  (inlet 0: Note (heiß))  … bereits oben
 
 msg „69 127 500“
 └─▶ makenote 100 2500  (inlet 0: Note (heiß))
-    ├─▶ floatatom #10  (inlet 0: Wert)  … bereits oben
-    └─▶ floatatom #11  (inlet 0: Wert)  … bereits oben
 ```
-
-## Objekte
-
-- `5 0 0 0 - - - 0` ×5
-- `60`
-- `makenote` ×2
-- `stripnote`
-- `print pitch`
-- `print velocity`
-- `bag`
-- `cnv 5 550 5 empty empty INLET: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 550 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0` ×2
-- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #7c7c7c #000000 0` ×2
-- `cnv 1 550 1 empty empty 3rd: 8 12 0 13 #7c7c7c #000000 0`
-- `cnv 1 490 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `noteout`
-- `stop`
-- `clear`
-- `70.5`
-- `makenote 100 2500`
-- `69 127 500`
 

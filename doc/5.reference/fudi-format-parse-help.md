@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/fudi-format-parse-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/fudi-format-parse-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 80 |
-| Verbindungen | 27 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 4 |
+_80 Objekte · 27 Verbindungen · Tiefe 1 · 4 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -60,49 +53,8 @@ msg „1 2 3 foo 5“
 msg „list foo 1 2 3 5“
 └─▶ fudiformat -u  (inlet 0: Nachricht)
     └─▶ listbox #9  (inlet 0: Liste)
-        └─▶ fudiparse #16  (inlet 0: Text)  … bereits oben
 
 bng
 └─▶ Unterpatch #27  (inlet 0: je nach Inhalt)
 ```
-
-## Objekte
-
-- `oscformat`
-- `fudiformat` ×3
-- `1 2 3 foo 5`
-- `fudiformat -u` ×2
-- `14 0 0 0 - - - 0`
-- `63 0 0 0 - - - 0`
-- `fudiparse` ×4
-- `cnv 5 500 5 empty empty INLET: 8 18 0 13 #202020 #000000 0` ×2
-- `cnv 2 500 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0` ×2
-- `cnv 5 500 5 empty empty empty 8 18 0 13 #202020 #000000 0` ×2
-- `cnv 2 500 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0` ×2
-- `cnv 1 500 1 empty empty flag: 8 12 0 13 #9f9f9f #000000 0`
-- `cnv 1 860 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `netsend`
-- `list foo 1 2 3 5`
-- `disconnect`
-- `connect localhost 5000`
-- `listen 5000`
-- `listen 0`
-- `list`
-- `23 0 0 0 - - - 0`
-- `71 0 0 0 - - - 0`
-- `print FUDI-message`
-- `print parse-output`
-- `loadbang` ×2
-- `5 0 0 0 - - - 0`
-- `netsend -u -b`
-- `netreceive -u -b`
-- `foo \$1 5 weasel 6 7`
-- `t l l`
-- `list tosymbol`
-- `list fromsymbol`
-- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000`
-- `inlet`
-- `pdcontrol` ×2
-- `dir`
-- `browse \$1/../8.topics/fudi.htm`
 

@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/slop~-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/slop~-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 429 |
-| Verbindungen | 297 |
-| Verschachtelungstiefe | 3 |
-| Canvas-Ebenen | 29 |
+_429 Objekte · 297 Verbindungen · Tiefe 3 · 29 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -118,29 +111,23 @@ tgl
 
 floatatom [0–10000] #4
 └─▶ slop~ 55 1e+09 0 1e+09 0, f 26  (inlet 1)
-    └─▶ tabwrite~ \$0-graph  (inlet 0: Start-Bang)  … bereits oben
 
 floatatom [0–10000] #5
 └─▶ / 100 #9  (inlet 0: Wert (heiß))
     └─▶ slop~ 55 1e+09 0 1e+09 0, f 26  (inlet 2)
-        └─▶ tabwrite~ \$0-graph  (inlet 0: Start-Bang)  … bereits oben
 
 floatatom [0–10000] #6
 └─▶ / 100 #8  (inlet 0: Wert (heiß))
     └─▶ slop~ 55 1e+09 0 1e+09 0, f 26  (inlet 4)
-        └─▶ tabwrite~ \$0-graph  (inlet 0: Start-Bang)  … bereits oben
 
 msg „set 0“
 └─▶ slop~ 55 1e+09 0 1e+09 0, f 26  (inlet 0: Signal)
-    └─▶ tabwrite~ \$0-graph  (inlet 0: Start-Bang)  … bereits oben
 
 floatatom [0–10000] #11
 └─▶ slop~ 55 1e+09 0 1e+09 0, f 26  (inlet 3)
-    └─▶ tabwrite~ \$0-graph  (inlet 0: Start-Bang)  … bereits oben
 
 floatatom [0–10000] #14
 └─▶ slop~ 55 1e+09 0 1e+09 0, f 26  (inlet 5)
-    └─▶ tabwrite~ \$0-graph  (inlet 0: Start-Bang)  … bereits oben
 
 bng
 └─▶ Unterpatch #29  (inlet 0: je nach Inhalt)
@@ -148,89 +135,4 @@ bng
 set-dsp-tgl
 └─▶ msg „; pd dsp \$1“  (inlet 0: Bang löst Ausgabe aus)
 ```
-
-## Objekte
-
-- `5 0 0 0 - - - 0` ×8
-- `tabwrite~ \$0-graph`
-- `metro 500` ×5
-- `tgl 19 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000 0 1` ×6
-- `5 0 10000 0 - - - 0` ×5
-- `set 0`
-- `/ 100` ×3
-- `osc~ 440` ×3
-- `line~` ×5
-- `1 \, 0 500`
-- `-0.25` ×2
-- `*~` ×9
-- `outlet~` ×3
-- `tabwrite~ \$0-test-in`
-- `r \$0-testpulse` ×2
-- `s \$0-testpulse`
-- `inlet` ×12
-- `resize \$1`
-- `s \$0-test-in`
-- `s \$0-slop-out`
-- `s \$0-compander-out`
-- `20000`
-- `r \$0-limit` ×4
-- `r \$0-knee` ×2
-- `r \$0-boost` ×4
-- `r \$0-thresh` ×2
-- `r \$0-ratio` ×2
-- `t b b`
-- `until`
-- `+ 1`
-- `0` ×4
-- `tabwrite \$0-dynamic-curve, f 52`
-- `moses` ×3
-- `f` ×6
-- `+` ×4
-- `expr ($f1-$f2)*$f3`
-- `max 0`
-- `- 1`
-- `-` ×2
-- `t f b` ×5
-- `b`
-- `expr $f4 - ($f2-$f1)*($f2-$f1)/(4*$f3)`
-- `102`
-- `/ 2`
-- `trigger float float, f 61`
-- `float`
-- `unpack f f f f f f`
-- `set \$1` ×6
-- `s \$0-speed-set`
-- `s \$0-speed`
-- `s \$0-thresh-set`
-- `s \$0-thresh`
-- `s \$0-ratio-set`
-- `s \$0-ratio`
-- `s \$0-boost-set`
-- `s \$0-boost`
-- `s \$0-knee-set`
-- `s \$0-knee`
-- `s \$0-limit-set`
-- `s \$0-limit`
-- `4 0 100 0 limit \$0-limit-set \$0-limit 0`
-- `4 0 20 0 knee \$0-knee-set \$0-knee 0`
-- `4 0 50 0 boost \$0-boost-set \$0-boost 0`
-- `4 0 200 0 ratio \$0-ratio-set \$0-ratio 0`
-- `4 0 100 0 thresh \$0-thresh-set \$0-thresh 0`
-- `4 0 200 0 speed \$0-speed-set \$0-speed 0`
-- `inlet~` ×3
-- `slop~ 0 0 0 0 1e+09` ×2
-- `r \$0-speed`
-- `tabwrite~ \$0-slop-out`
-- `abs~` ×2
-- `tabread4~ \$0-dynamic-curve`
-- `-~`
-- `+~ 100`
-- `dbtorms~`
-- `rmstodb~`
-- `tabwrite~ \$0-compander-out`
-- `2000`
-- `300`
-- `hsl 100 15 0 1 0 0 empty empty Volume 32 9 0 12 #dcdcdc #000000 #000000 0 1` ×2
-
-_… 100 weitere Objekt-Typen (siehe Rohtext/txt)_
 

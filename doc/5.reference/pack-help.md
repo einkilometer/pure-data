@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/pack-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/pack-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 65 |
-| Verbindungen | 22 |
-| Verschachtelungstiefe | 2 |
-| Canvas-Ebenen | 4 |
+_65 Objekte · 22 Verbindungen · Tiefe 2 · 4 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -56,19 +49,15 @@ floatatom #0
 
 floatatom #1
 └─▶ pack 10 100 symbol float  (inlet 1: Wert 2 (kalt))
-    └─▶ listbox #20  (inlet 0: Liste)  … bereits oben
 
 floatatom #2
 └─▶ pack 10 100 symbol float  (inlet 3)
-    └─▶ listbox #20  (inlet 0: Liste)  … bereits oben
 
 msg „symbol cat“
 └─▶ pack 10 100 symbol float  (inlet 2: Wert 3 (kalt))
-    └─▶ listbox #20  (inlet 0: Liste)  … bereits oben
 
 msg „1 2 dog“
 └─▶ pack 10 100 symbol float  (inlet 0: Wert 1 (heiß, löst Ausgabe aus))
-    └─▶ listbox #20  (inlet 0: Liste)  … bereits oben
 
 floatatom #12
 └─▶ t b f  (inlet 0: Wert)
@@ -76,11 +65,9 @@ floatatom #12
     │   └─▶ listbox #22  (inlet 0: Liste)
     │       └─▶ print #14  (inlet 0: beliebige Nachricht)
     └─▶ pack #10  (inlet 1: Wert 2 (kalt))
-        └─▶ listbox #22  (inlet 0: Liste)  … bereits oben
 
 floatatom #13
 └─▶ pack #10  (inlet 0: Wert 1 (heiß, löst Ausgabe aus))
-    └─▶ listbox #22  (inlet 0: Liste)  … bereits oben
 
 msg „a“
 └─▶ pack s f  (inlet 0: Wert 1 (heiß, löst Ausgabe aus))
@@ -89,39 +76,7 @@ msg „a“
 
 floatatom #18
 └─▶ pack s f  (inlet 1: Wert 2 (kalt))
-    └─▶ listbox #21  (inlet 0: Liste)  … bereits oben
-
-bng
-└─▶ pack 10 100 symbol float  (inlet 0: Wert 1 (heiß, löst Ausgabe aus))
-    └─▶ listbox #20  (inlet 0: Liste)  … bereits oben
 ```
 
-## Objekte
-
-- `6 0 0 0 - - - 0` ×3
-- `5 0 0 0 - - - 0` ×3
-- `print` ×3
-- `symbol cat`
-- `pack` ×3
-- `unpack`
-- `1 2 dog`
-- `t b f`
-- `a`
-- `pack s f`
-- `20 0 0 0 - - - 0` ×2
-- `17 0 0 0 - - - 0`
-- `pack 10 100 symbol float`
-- `trigger`
-- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000` ×2
-- `inlet`
-- `pdcontrol`
-- `dir`
-- `\; pd open 01.introduction.pd \$1/../4.data.structures`
-- `cnv 1 575 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #7c7c7c #000000 0`
-- `cnv 1 550 1 empty empty n: 8 12 0 13 #7c7c7c #000000 0`
+_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
 

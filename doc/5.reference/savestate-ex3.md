@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/savestate-ex3.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/savestate-ex3.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 33 |
-| Verbindungen | 29 |
-| Verschachtelungstiefe | 0 |
-| Canvas-Ebenen | 1 |
+_33 Objekte · 29 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -40,18 +33,14 @@ r \$0-set-amp
 └─▶ listbox #2  (inlet 0: Liste)
     └─▶ t b l #8  (inlet 0: Wert)
         ├─▶ list #5  (inlet 0: beliebige Nachricht)
-        │   └─▶ outlet #9  (inlet 0: Wert)  … bereits oben
         ├─▶ list #5  (inlet 1)
-        │   └─▶ outlet #9  (inlet 0: Wert)  … bereits oben
         └─▶ s \$0-amp  (inlet 0: Nachricht)
 
 r \$0-set-freq
 └─▶ listbox #1  (inlet 0: Liste)
     └─▶ t b l #11  (inlet 0: Wert)
         ├─▶ list #10  (inlet 0: beliebige Nachricht)
-        │   └─▶ outlet #12  (inlet 0: Wert)  … bereits oben
         ├─▶ list #10  (inlet 1)
-        │   └─▶ outlet #12  (inlet 0: Wert)  … bereits oben
         └─▶ s \$0-freq  (inlet 0: Nachricht)
 
 r \$0-amp
@@ -67,32 +56,7 @@ r \$0-freq
 └─▶ list prepend freq  (inlet 0: beliebige Nachricht)
     └─▶ list #24  (inlet 1)
         └─▶ savestate #22  (inlet 0: Bang (speichern))
-            ├─▶ list trim #23  (inlet 0: beliebige Nachricht)
-            │   └─▶ route freq  (inlet 0: Liste)
-            │       └─▶ s \$0-set-freq  (inlet 0: Nachricht)
-            └─▶ list #24  (inlet 0: beliebige Nachricht)
 ```
 
-## Objekte
-
-- `savestate` ×2
-- `12 0 0 0 - - - 0` ×2
-- `list` ×4
-- `loadbang`
-- `t b b`
-- `t b l` ×2
-- `outlet` ×2
-- `list trim` ×2
-- `s \$0-set-amp`
-- `r \$0-set-amp`
-- `r \$0-set-freq`
-- `s \$0-amp`
-- `list prepend amp`
-- `r \$0-amp`
-- `route amp`
-- `s \$0-freq`
-- `r \$0-freq`
-- `route freq`
-- `s \$0-set-freq`
-- `list prepend freq`
+_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
 

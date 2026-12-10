@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/gui-boxes-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/gui-boxes-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 258 |
-| Verbindungen | 57 |
-| Verschachtelungstiefe | 2 |
-| Canvas-Ebenen | 22 |
+_258 Objekte · 57 Verbindungen · Tiefe 2 · 22 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -141,7 +134,6 @@ msg „set hi“
 
 msg „symbol hello world“
 └─▶ symbolatom #4  (inlet 0: Symbol)
-    └─▶ print symbol box  (inlet 0: beliebige Nachricht)  … bereits oben
 
 msg „1 2 3 foo 5“
 └─▶ listbox #13  (inlet 0: Liste)
@@ -149,11 +141,9 @@ msg „1 2 3 foo 5“
 
 msg „list wombat weasel wallaby“
 └─▶ listbox #13  (inlet 0: Liste)
-    └─▶ print list box  (inlet 0: beliebige Nachricht)  … bereits oben
 
 msg „set 4 dog 5 6 donkey“
 └─▶ listbox #13  (inlet 0: Liste)
-    └─▶ print list box  (inlet 0: beliebige Nachricht)  … bereits oben
 
 bng #32
 └─▶ floatatom #0  (inlet 0: Wert)
@@ -161,107 +151,18 @@ bng #32
 
 bng #33
 └─▶ listbox #13  (inlet 0: Liste)
-    └─▶ print list box  (inlet 0: beliebige Nachricht)  … bereits oben
 
 bng #34
 └─▶ symbolatom #4  (inlet 0: Symbol)
-    └─▶ print symbol box  (inlet 0: beliebige Nachricht)  … bereits oben
 
 msg „set“
 └─▶ listbox #13  (inlet 0: Liste)
-    └─▶ print list box  (inlet 0: beliebige Nachricht)  … bereits oben
 
 msg „1234“
 └─▶ floatatom #0  (inlet 0: Wert)
-    └─▶ print number box  (inlet 0: beliebige Nachricht)  … bereits oben
 
 msg „set 4532“
-└─▶ floatatom #0  (inlet 0: Wert)
-    └─▶ print number box  (inlet 0: beliebige Nachricht)  … bereits oben
 ```
 
-## Objekte
-
-- `5 0 0 0 - - - 0` ×8
-- `10 0 0 0 - - - 0` ×7
-- `15 0 0 0 - - - 0` ×2
-- `set hi`
-- `symbol hello\ world`
-- `1 0 0 0 - - - 0`
-- `0 0 0 0 - - - 0` ×3
-- `1` ×2
-- `-1.2345e+12` ×2
-- `100` ×2
-- `-100000`
-- `100000`
-- `7 0 0 0 - - - 0`
-- `tgl 19 0 empty empty empty 17 7 0 10 #fcfcfc #000000 #000000 0 1`
-- `0.99999`
-- `5 -10 10 0 left-label - - 0`
-- `5 -10 10 2 top-label: - - 0`
-- `5 -10 10 3 bottom-label: - - 0`
-- `5 -10 10 1 right-label - - 0`
-- `5 0 0 0 - \$0-number - 0`
-- `print` ×3
-- `5 0 0 0 - - \$0-number 0`
-- `receive \$0-number`
-- `send \$0-number`
-- `5 -10 10 0 - - - 0`
-- `set -100`
-- `print number-range` ×2
-- `4 0 0 0 - - - 0` ×2
-- `expr pow(2 \, 1e+10) \; -pow(2 \, 1e+10)`
-- `expr log(-1)`
-- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000` ×6
-- `5 0 0 0 \$0-label - - 0`
-- `5 0 0 0 label - - 36`
-- `symbol a\ long\ symbol` ×2
-- `symbol short` ×2
-- `symbol a`
-- `10 0 0 0 left-label - - 0`
-- `10 0 0 1 right-label - - 0`
-- `10 0 0 2 top-label - - 0`
-- `10 0 0 3 bottom-label - - 0`
-- `10 0 0 0 - - \$0-symbol 0`
-- `10 0 0 0 - \$0-symbol - 0`
-- `send \$0-symbol`
-- `receive \$0-symbol`
-- `10 0 0 0 \$0-label - - 0`
-- `20 0 0 0 label - - 36` ×2
-- `20 0 0 0 - - - 0` ×6
-- `1 2 3 foo 5`
-- `22 0 0 0 - - - 0`
-- `list wombat weasel wallaby`
-- `set 4 dog 5 6 donkey`
-- `list 1 2 3 4 5 6 7 8 9 10 11 12`
-- `list 1st\ item 2nd/ item`
-- `20 0 0 0 left-label - - 0`
-- `20 0 0 2 top-label - - 0`
-- `20 0 0 1 right-label - - 0`
-- `20 0 0 3 bottom-label - - 0`
-- `20 0 0 0 - - \$0-list 0`
-- `20 0 0 0 - \$0-list - 0`
-- `send \$0-list`
-- `receive \$0-list`
-- `20 0 0 0 \$0-label - - 0`
-- `10 -10 10 0 - - - 0`
-- `set -100 100`
-- `-100 100`
-- `expr pow(2 \, 1e+10) \; -pow(2 \, 1e+10) \; log(-1)`
-- `20 -10 10 0 - - - 0`
-- `pack f f f`
-- `all_guis`
-- `cnv 1 1000 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `cnv 5 400 5 empty empty INLET: 8 18 0 13 #202020 #000000 0` ×3
-- `cnv 2 400 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0` ×3
-- `cnv 2 400 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0` ×3
-- `cnv 5 400 5 empty empty empty 8 18 0 13 #202020 #000000 0` ×3
-- `print number box`
-- `print list box`
-- `print symbol box`
-- `set`
-- `1234`
-- `set 4532`
-
-_… 1 weitere Objekt-Typen (siehe Rohtext/txt)_
+_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
 

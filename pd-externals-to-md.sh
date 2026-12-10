@@ -33,7 +33,13 @@ OUT_DIR="${OUT_DIR:-}"          # leer = direkt neben die .pd
 PDTK="${PDTK:-$HOME/.cargo/bin/pdtk}"
 MAX_OBJECTS="${MAX_OBJECTS:-80}"
 TRACE="${TRACE:-$SCRIPT_DIR/pd-trace.py}"
-WITH_CLASSES="${WITH_CLASSES:-1}"   # 0 = keine Klassenliste je Patch (für große Korpora)
+SLIM="${SLIM:-1}"                  # 1 = schlanke Fassung für RAG-Indizes (Default)
+MAX_TRACE_LINES="${MAX_TRACE_LINES:-40}"
+# With_CLASSES: nur auf Wunsch je Patch; im schlanken Modus nie
+WITH_CLASSES="${WITH_CLASSES:-}"
+if [ -z "$WITH_CLASSES" ]; then
+    if [ "$SLIM" = "1" ]; then WITH_CLASSES=0; else WITH_CLASSES=1; fi
+fi
 resolve_src_dir
 
 [ -x "$PDTK" ] || fail "pdtk nicht gefunden/ausführbar: $PDTK"
@@ -138,12 +144,17 @@ while IFS= read -r -d '' file; do
         printf '**Patch:** <%s>\n' "$BASE_URL${url_prefix:+/$url_prefix}/$rel#L1"
         printf '**Rohtext (txt):** <%s>\n\n' "$BASE_URL${url_prefix:+/$url_prefix}/$rel_base$TXT_EXT#L1"
 
-        printf '## Kennzahlen\n\n'
-        printf '| Kennzahl | Wert |\n|---|---|\n'
-        printf '| Objekte | %s |\n' "$objects"
-        printf '| Verbindungen | %s |\n' "$conns"
-        printf '| Verschachtelungstiefe | %s |\n' "$depth"
-        printf '| Canvas-Ebenen | %s |\n\n' "$canvases"
+        if [ "$SLIM" = "1" ]; then
+            printf '_%s Objekte · %s Verbindungen · Tiefe %s · %s Canvas-Ebene(n)_\n\n' \
+                "$objects" "$conns" "$depth" "$canvases"
+        else
+            printf '## Kennzahlen\n\n'
+            printf '| Kennzahl | Wert |\n|---|---|\n'
+            printf '| Objekte | %s |\n' "$objects"
+            printf '| Verbindungen | %s |\n' "$conns"
+            printf '| Verschachtelungstiefe | %s |\n' "$depth"
+            printf '| Canvas-Ebenen | %s |\n\n' "$canvases"
+        fi
 
         printf '## Beschreibung\n\n'
         if [ -n "$comments" ]; then
@@ -155,18 +166,21 @@ while IFS= read -r -d '' file; do
         # Ablauf: benannte Knoten + Flussrichtung + Inlet-Semantik
         # (erzeugt von pd-trace.py aus <patch>.json + pd_class_semantics.py)
         if [ -f "$TRACE" ]; then
-            if [ "$WITH_CLASSES" = "1" ]; then
-                python3 "$TRACE" "$file"
-            else
-                python3 "$TRACE" "$file" --no-classes
-            fi || printf '## Ablauf\n\n_(nicht erzeugt)_\n'
+            trace_args=""
+            [ "$WITH_CLASSES" = "1" ] || trace_args="--no-classes"
+            if [ "$SLIM" = "1" ]; then
+                trace_args="$trace_args --no-repeats --max-lines $MAX_TRACE_LINES"
+            fi
+            # shellcheck disable=SC2086
+            python3 "$TRACE" "$file" $trace_args || printf '## Ablauf\n\n_(nicht erzeugt)_\n'
         else
             printf '## Ablauf\n\n_(Renderer pd-trace.py fehlt)_\n'
         fi
         printf '\n'
 
-        printf '## Objekte\n\n'
-        if [ -n "$obj_lines" ]; then
+        if [ "$SLIM" = "1" ]; then
+            : # Objektliste entfällt: sie steht bereits in der .pd.txt
+        elif [ -n "$obj_lines" ]; then
             if [ "$obj_n" -gt "$MAX_OBJECTS" ]; then
                 printf '%s\n' "$obj_lines" | head -n "$MAX_OBJECTS"
                 printf '\n_… %s weitere Objekt-Typen (siehe Rohtext/txt)_\n' "$((obj_n - MAX_OBJECTS))"
@@ -175,7 +189,7 @@ while IFS= read -r -d '' file; do
             fi
             printf '\n'
         else
-            printf '_(keine Objekte gefunden)_\n\n'
+            printf '## Objekte\n\n_(keine Objekte gefunden)_\n\n'
         fi
 
         if [ "${warn_n:-0}" -gt 0 ] 2>/dev/null; then

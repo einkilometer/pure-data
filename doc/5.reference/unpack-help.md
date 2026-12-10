@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/unpack-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/unpack-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 56 |
-| Verbindungen | 19 |
-| Verschachtelungstiefe | 2 |
-| Canvas-Ebenen | 4 |
+_56 Objekte · 19 Verbindungen · Tiefe 2 · 4 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -53,19 +46,9 @@ msg „1 2“
 
 msg „3 4 shut“
 └─▶ unpack float float symbol float float  (inlet 0: Liste)
-    ├─▶ floatatom #22  (inlet 0: Wert)  … bereits oben
-    ├─▶ floatatom #21  (inlet 0: Wert)  … bereits oben
-    ├─▶ symbolatom #9  (inlet 0: Symbol)  … bereits oben
-    ├─▶ floatatom #0  (inlet 0: Wert)  … bereits oben
-    └─▶ floatatom #20  (inlet 0: Wert)  … bereits oben
 
 msg „5 6 pick 7 8“
 └─▶ unpack float float symbol float float  (inlet 0: Liste)
-    ├─▶ floatatom #22  (inlet 0: Wert)  … bereits oben
-    ├─▶ floatatom #21  (inlet 0: Wert)  … bereits oben
-    ├─▶ symbolatom #9  (inlet 0: Symbol)  … bereits oben
-    ├─▶ floatatom #0  (inlet 0: Wert)  … bereits oben
-    └─▶ floatatom #20  (inlet 0: Wert)  … bereits oben
 
 msg „list octave 3“
 └─▶ unpack s f  (inlet 0: Liste)
@@ -74,40 +57,10 @@ msg „list octave 3“
 
 msg „pitch 69“
 └─▶ unpack s f  (inlet 0: Liste)
-    ├─▶ symbolatom #13  (inlet 0: Symbol)  … bereits oben
-    └─▶ floatatom #23  (inlet 0: Wert)  … bereits oben
 
 msg „100 200“
 └─▶ unpack #16  (inlet 0: Liste)
     ├─▶ floatatom #17  (inlet 0: Wert)
     └─▶ floatatom #18  (inlet 0: Wert)
 ```
-
-## Objekte
-
-- `5 0 0 0 - - - 0` ×5
-- `pack`
-- `unpack` ×3
-- `1 2`
-- `3 4 shut`
-- `5 6 pick 7 8`
-- `unpack float float symbol float float`
-- `7 0 0 0 - - - 0` ×2
-- `unpack s f`
-- `list octave 3`
-- `pitch 69`
-- `100 200`
-- `4 0 0 0 - - - 0` ×2
-- `trigger`
-- `inlet`
-- `pdcontrol`
-- `dir`
-- `\; pd open 01.introduction.pd \$1/../4.data.structures`
-- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000`
-- `cnv 1 575 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `cnv 5 600 5 empty empty INLET: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 600 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 600 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 600 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 600 1 empty empty n: 8 12 0 13 #7c7c7c #000000 0`
 

@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/pipe-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/pipe-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 83 |
-| Verbindungen | 34 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 2 |
+_83 Objekte · 34 Verbindungen · Tiefe 1 · 2 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -65,11 +58,9 @@ msg „flush“
 
 msg „clear“
 └─▶ pipe 2000  (inlet 0: Wert (heiß))
-    └─▶ floatatom #47  (inlet 0: Wert)  … bereits oben
 
 bng #16
 └─▶ pipe 2000  (inlet 0: Wert (heiß))
-    └─▶ floatatom #47  (inlet 0: Wert)  … bereits oben
 
 msg „symbol ahoy“
 └─▶ pipe s 1000, f 20  (inlet 0: Wert (heiß))
@@ -78,7 +69,6 @@ msg „symbol ahoy“
 
 msg „symbol cheers“
 └─▶ pipe s 1000, f 20  (inlet 0: Wert (heiß))
-    └─▶ symbolatom #17  (inlet 0: Symbol)  … bereits oben
 
 floatatom #28
 └─▶ pipe f f s 1000, f 19  (inlet 3)
@@ -88,96 +78,15 @@ floatatom #28
 
 floatatom #30
 └─▶ pipe s 1000, f 20  (inlet 1: Verzögerung in ms)
-    └─▶ symbolatom #17  (inlet 0: Symbol)  … bereits oben
 
 msg „50 70 hey“
 └─▶ pipe f f s 1000, f 19  (inlet 0: Wert (heiß))
-    ├─▶ floatatom #42  (inlet 0: Wert)  … bereits oben
-    ├─▶ floatatom #43  (inlet 0: Wert)  … bereits oben
-    └─▶ symbolatom #27  (inlet 0: Symbol)  … bereits oben
 
 floatatom #39
 └─▶ pipe 2000  (inlet 1: Verzögerung in ms)
-    └─▶ floatatom #47  (inlet 0: Wert)  … bereits oben
 
 floatatom #40
-└─▶ pipe 2000  (inlet 0: Wert (heiß))
-    └─▶ floatatom #47  (inlet 0: Wert)  … bereits oben
-
-floatatom #41
-└─▶ t f f b, f 12  (inlet 0: Wert)
-    ├─▶ pipe f f s 1000, f 19  (inlet 0: Wert (heiß))
-    │   ├─▶ floatatom #42  (inlet 0: Wert)  … bereits oben
-    │   ├─▶ floatatom #43  (inlet 0: Wert)  … bereits oben
-    │   └─▶ symbolatom #27  (inlet 0: Symbol)  … bereits oben
-    ├─▶ + 1 #26  (inlet 0: Wert (heiß))
-    │   └─▶ pipe f f s 1000, f 19  (inlet 1: Verzögerung in ms)
-    │       ├─▶ floatatom #42  (inlet 0: Wert)  … bereits oben
-    │       ├─▶ floatatom #43  (inlet 0: Wert)  … bereits oben
-    │       └─▶ symbolatom #27  (inlet 0: Symbol)  … bereits oben
-    └─▶ msg „symbol stop“  (inlet 0: Bang löst Ausgabe aus)
-        └─▶ pipe f f s 1000, f 19  (inlet 2)
-            ├─▶ floatatom #42  (inlet 0: Wert)  … bereits oben
-            ├─▶ floatatom #43  (inlet 0: Wert)  … bereits oben
-            └─▶ symbolatom #27  (inlet 0: Symbol)  … bereits oben
-
-floatatom #48
-└─▶ t f f f  (inlet 0: Wert)
-    ├─▶ pipe 5 6 7 1000  (inlet 0: Wert (heiß))
-    │   ├─▶ floatatom #44  (inlet 0: Wert)
-    │   ├─▶ floatatom #45  (inlet 0: Wert)
-    │   └─▶ floatatom #46  (inlet 0: Wert)
-    ├─▶ + 1 #1  (inlet 0: Wert (heiß))
-    │   └─▶ pipe 5 6 7 1000  (inlet 1: Verzögerung in ms)
-    │       ├─▶ floatatom #44  (inlet 0: Wert)  … bereits oben
-    │       ├─▶ floatatom #45  (inlet 0: Wert)  … bereits oben
-    │       └─▶ floatatom #46  (inlet 0: Wert)  … bereits oben
-    └─▶ + 2  (inlet 0: Wert (heiß))
-        └─▶ pipe 5 6 7 1000  (inlet 2)
-            ├─▶ floatatom #44  (inlet 0: Wert)  … bereits oben
-            ├─▶ floatatom #45  (inlet 0: Wert)  … bereits oben
-            └─▶ floatatom #46  (inlet 0: Wert)  … bereits oben
-
-bng #55
-└─▶ pipe 5 6 7 1000  (inlet 0: Wert (heiß))
-    ├─▶ floatatom #44  (inlet 0: Wert)  … bereits oben
-    ├─▶ floatatom #45  (inlet 0: Wert)  … bereits oben
 ```
 
-_(Darstellung gekürzt — der Patch hat mehr als 90 Kanten)_
-
-## Objekte
-
-- `t f f f`
-- `+ 1` ×2
-- `+ 2`
-- `pipe 2000`
-- `flush`
-- `clear`
-- `delay`
-- `timer`
-- `pipe` ×2
-- `print pipe`
-- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000` ×2
-- `13 0 0 0 - - - 0`
-- `symbol ahoy`
-- `symbol cheers`
-- `print`
-- `pipe 5 6 7 1000`
-- `t f f b, f 12`
-- `symbol stop`
-- `10 0 0 0 - - - 0`
-- `5 0 0 0 - - - 0` ×12
-- `pipe s 1000, f 20`
-- `pipe f f s 1000, f 19`
-- `50 70 hey`
-- `cnv 1 780 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 550 1 empty empty rightmost: 8 12 0 13 #7c7c7c #000000 0`
-- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #7c7c7c #000000 0`
-- `cnv 1 550 1 empty empty n: 8 12 0 13 #7c7c7c #000000 0` ×2
-- `2 3 4`
+_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
 

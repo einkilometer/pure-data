@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/float-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/float-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 78 |
-| Verbindungen | 22 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 3 |
+_78 Objekte · 22 Verbindungen · Tiefe 1 · 3 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -61,14 +54,12 @@ floatatom #2
 
 floatatom #3
 └─▶ float 6.5  (inlet 1: nur setzen (kalt))
-    └─▶ floatatom #1  (inlet 0: Wert)  … bereits oben
 
 r float-help
 └─▶ floatatom #4  (inlet 0: Wert)
 
 msg „send float-help“
 └─▶ float 6.5  (inlet 0: setzen und ausgeben (heiß))
-    └─▶ floatatom #1  (inlet 0: Wert)  … bereits oben
 
 bng
 └─▶ v float-help  (inlet 0: Wert)
@@ -76,55 +67,13 @@ bng
 
 bng „fgfg“
 └─▶ float 6.5  (inlet 0: setzen und ausgeben (heiß))
-    └─▶ floatatom #1  (inlet 0: Wert)  … bereits oben
 
 msg „symbol xyz123“
 └─▶ symbolatom  (inlet 0: Symbol)
     └─▶ float 6.5  (inlet 0: setzen und ausgeben (heiß))
-        └─▶ floatatom #1  (inlet 0: Wert)  … bereits oben
 
 msg „-42.23“
 └─▶ makefilename %f  (inlet 0: Zahl)
     └─▶ symbolatom  (inlet 0: Symbol)
-        └─▶ float 6.5  (inlet 0: setzen und ausgeben (heiß))  … bereits oben
 ```
-
-## Objekte
-
-- `float 6.5`
-- `9 0 0 0 - - - 0`
-- `6 0 0 0 - - - 0` ×2
-- `5 0 0 0 - - - 0` ×4
-- `r float-help`
-- `send float-help`
-- `makefilename %f`
-- `10 0 0 0 - - - 0`
-- `v float-help`
-- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000` ×4
-- `float 1.5`
-- `send \$1-x`
-- `f \$0`
-- `value \$0-x`
-- `5 0 0 0 - \$0-x - 0`
-- `send \$1`
-- `symbol \$0-y`
-- `receive \$0-y`
-- `5 0 0 0 - float-help - 0`
-- `print float`
-- `cnv 1 600 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `float` ×2
-- `f` ×2
-- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENT: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 550 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0`
-- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #7c7c7c #000000 0`
-- `value`
-- `send`
-- `int`
-- `symbol`
-- `bng 19 250 50 0 fgfg fgfhfuf empty 17 7 0 10 #dfdfdf #000000 #000000`
-- `symbol xyz123`
-- `-42.23`
 

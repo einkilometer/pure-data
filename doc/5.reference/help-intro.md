@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/help-intro.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/help-intro.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 524 |
-| Verbindungen | 0 |
-| Verschachtelungstiefe | 0 |
-| Canvas-Ebenen | 2 |
+_524 Objekte · 0 Verbindungen · Tiefe 0 · 2 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -257,89 +250,4 @@ Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, 
 ```text
 (keine Quellen mit ausgehenden Kanten gefunden)
 ```
-
-## Objekte
-
-- `delay`
-- `metro`
-- `line`
-- `timer`
-- `cputime`
-- `realtime`
-- `pipe`
-- `random`
-- `max`
-- `min`
-- `clip`
-- `notein`
-- `ctlin`
-- `pgmin`
-- `bendin`
-- `touchin`
-- `polytouchin`
-- `midiin`
-- `sysexin`
-- `noteout`
-- `ctlout`
-- `pgmout`
-- `bendout`
-- `touchout`
-- `polytouchout`
-- `midiout`
-- `makenote`
-- `stripnote`
-- `tabread`
-- `tabread4`
-- `tabwrite`
-- `soundfiler`
-- `loadbang`
-- `qlist`
-- `poly`
-- `clip~`
-- `wrap~`
-- `framp~`
-- `dac~`
-- `adc~`
-- `sig~`
-- `line~`
-- `vline~`
-- `snapshot~`
-- `vsnapshot~`
-- `bang~`
-- `samplerate~`
-- `send~`
-- `receive~`
-- `throw~`
-- `catch~`
-- `block~`
-- `readsf~`
-- `writesf~`
-- `phasor~`
-- `cos~`
-- `osc~`
-- `tabwrite~`
-- `tabplay~`
-- `tabread~`
-- `tabread4~`
-- `tabosc4~`
-- `tabsend~`
-- `tabreceive~`
-- `vcf~`
-- `noise~`
-- `env~`
-- `hip~`
-- `lop~`
-- `bp~`
-- `biquad~`
-- `samphold~`
-- `print~`
-- `rpole~`
-- `rzero~`
-- `rzero_rev~`
-- `cpole~`
-- `czero~`
-- `delwrite~`
-- `delread~`
-
-_… 210 weitere Objekt-Typen (siehe Rohtext/txt)_
 

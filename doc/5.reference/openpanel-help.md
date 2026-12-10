@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/openpanel-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/openpanel-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 48 |
-| Verbindungen | 12 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 2 |
+_48 Objekte · 12 Verbindungen · Tiefe 1 · 2 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -51,11 +44,9 @@ msg „symbol /tmp“
 
 msg „symbol C:/“
 └─▶ openpanel #0  (inlet 0: Bang)
-    └─▶ symbolatom  (inlet 0: Symbol)  … bereits oben
 
 bng #20
 └─▶ openpanel #0  (inlet 0: Bang)
-    └─▶ symbolatom  (inlet 0: Symbol)  … bereits oben
 
 bng #21
 └─▶ openpanel 1  (inlet 0: Bang)
@@ -71,30 +62,5 @@ bng #23
 
 msg „symbol ~“
 └─▶ openpanel #0  (inlet 0: Bang)
-    └─▶ symbolatom  (inlet 0: Symbol)  … bereits oben
 ```
-
-## Objekte
-
-- `openpanel` ×3
-- `savepanel`
-- `symbol /tmp`
-- `symbol C:/`
-- `openpanel 1`
-- `openpanel 2`
-- `openpanel 0`
-- `60 0 0 0 - - - 0`
-- `cnv 5 550 5 empty empty INLET: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENT: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 525 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000` ×4
-- `print file`
-- `print dir`
-- `print multiple`
-- `print openpanel`
-- `symbol ~`
-- `soundfiler`
-- `readsf~`
 

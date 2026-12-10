@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/clone-abs-a.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/clone-abs-a.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 19 |
-| Verbindungen | 15 |
-| Verschachtelungstiefe | 0 |
-| Canvas-Ebenen | 1 |
+_19 Objekte · 15 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -43,29 +36,9 @@ inlet
     │       └─▶ vline~  (inlet 0: Zielwert, Dauer, Verzögerung als Liste)
     │           └─▶ pow~ 4  (inlet 0: Signal)
     │               └─▶ *~  (inlet 1: Faktor)
-    │                   └─▶ outlet~  (inlet 0: Audiosignal)  … bereits oben
     └─▶ float \$1  (inlet 0: setzen und ausgeben (heiß))
-        └─▶ floatatom #8  (inlet 0: Wert)  … bereits oben
 
 floatatom #15
 └─▶ outlet  (inlet 0: Wert)
 ```
-
-## Objekte
-
-- `osc~`
-- `outlet~`
-- `*~`
-- `t f b, f 7`
-- `mtof`
-- `float \$1`
-- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000`
-- `5 0 0 0 - - - 0` ×2
-- `vline~`
-- `pow~ 4`
-- `0.5 50 \, 0 4000 50`
-- `inlet`
-- `outlet`
-- `route float bang`
-- `print instance number`
 

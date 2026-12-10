@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/sig~-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/sig~-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 55 |
-| Verbindungen | 21 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 3 |
+_55 Objekte · 21 Verbindungen · Tiefe 1 · 3 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -49,38 +42,14 @@ floatatom #4
 loadbang
 └─▶ metro 200  (inlet 0: Start/Stopp (ungleich 0 startet))
     ├─▶ snapshot~ #0  (inlet 0: Signal)
-    │   └─▶ floatatom #1  (inlet 0: Wert)  … bereits oben
     └─▶ snapshot~ #10  (inlet 0: Signal)
         └─▶ floatatom #12  (inlet 0: Wert)
 
 floatatom #11
 └─▶ sig~ 10  (inlet 0: Zahl)
     └─▶ snapshot~ #10  (inlet 0: Signal)
-        └─▶ floatatom #12  (inlet 0: Wert)  … bereits oben
 
 set-dsp-tgl
 └─▶ msg „; pd dsp \$1“  (inlet 0: Bang löst Ausgabe aus)
 ```
-
-## Objekte
-
-- `snapshot~` ×4
-- `6 0 0 0 - - - 0` ×4
-- `sig~` ×3
-- `metro 200` ×2
-- `loadbang` ×2
-- `sig~ 10`
-- `\; pd dsp \$1` ×2
-- `cnv 1 475 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `cnv 5 400 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 400 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 400 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 2 400 2 empty empty ARGUMENT: 8 12 0 13 #202020 #000000 0`
-- `cnv 1 400 1 empty empty 'n': 8 12 0 13 #9f9f9f #000000 0`
-- `set-dsp-tgl` ×2
-- `vline~`
-- `5 0 0 0 - - - 0` ×4
-- `sig~ 1 2 3 4, f 21`
-- `4 3 2 1`
-- `16 0 0 0 - - - 0` ×2
 

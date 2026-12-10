@@ -6,14 +6,7 @@ Live Coding Toolkit for Pure Data (lct) · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/externals/lct/defer-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/externals/lct/defer-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 11 |
-| Verbindungen | 10 |
-| Verschachtelungstiefe | 0 |
-| Canvas-Ebenen | 1 |
+_11 Objekte · 10 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -34,37 +27,14 @@ floatatom „data“ [30–90]
 │               ├─▶ out~ 0.1  (inlet 0: Audiosignal)
 │               └─▶ out~ 0.1  (inlet 1: Volume)
 └─▶ mtof  (inlet 0: MIDI-Note)
-    └─▶ osc~  (inlet 0: Frequenz)  … bereits oben
 
 floatatom „beats“
 └─▶ defer 120 4  (inlet 2: Beats (kalt))
-    └─▶ floatatom  (inlet 0: Wert)  … bereits oben
 
 floatatom „BPM“
 └─▶ defer 120 4  (inlet 1: Tempo in BPM (kalt))
-    └─▶ floatatom  (inlet 0: Wert)  … bereits oben
 
 floatatom „Vol“ [0–1]
 └─▶ out~ 0.1  (inlet 2)
 ```
-
-**Beteiligte Klassen**
-
-- `defer` — verzögert die Ausführung um Beats (Tempo/Beats als Inlets) · Inlets: 0: Wert (wird verzögert gesendet) · 1: Tempo in BPM (kalt) · 2: Beats (kalt)
-- `floatatom` — Zahlenfeld (Eingabe/Anzeige) · Inlets: 0: Wert
-- `mtof` — MIDI-Note → Frequenz in Hz · Inlets: 0: MIDI-Note
-- `osc~` — Sinusoszillator · Inlets: 0: Frequenz
-- `out~` — Audioausgang des Toolkits (Argument = Volume, intern auf dac~) · Inlets: 0: Audiosignal · 1: Volume
-
-## Objekte
-
-- `5 30 90 2 data - - 0`
-- `5 0 0 0 - - - 0`
-- `5 0 0 2 beats - - 0`
-- `5 0 0 2 BPM - - 0`
-- `defer 120 4`
-- `osc~`
-- `mtof`
-- `5 0 1 1 Vol - - 0`
-- `out~ 0.1`
 

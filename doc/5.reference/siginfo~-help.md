@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/siginfo~-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/siginfo~-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 95 |
-| Verbindungen | 36 |
-| Verschachtelungstiefe | 2 |
-| Canvas-Ebenen | 6 |
+_95 Objekte · 36 Verbindungen · Tiefe 2 · 6 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -80,67 +73,12 @@ siginfo~ dspstate blocksize
 
 bng #52
 └─▶ siginfo~ #19  (inlet 0: Signal)
-    └─▶ route channels blocksize, f 32  (inlet 0: Liste)  … bereits oben
 
 bng #53
 └─▶ siginfo~ dspstate blocksize channels overlap samplerate, f 60  (inlet 0: Signal)
-    ├─▶ floatatom „dsp“  (inlet 0: Wert)  … bereits oben
-    ├─▶ floatatom „length“ #41  (inlet 0: Wert)  … bereits oben
-    ├─▶ floatatom „channels“ #42  (inlet 0: Wert)  … bereits oben
-    ├─▶ floatatom „overlap“  (inlet 0: Wert)  … bereits oben
-    └─▶ floatatom „sr“  (inlet 0: Wert)  … bereits oben
 
 bng #55
-└─▶ siginfo~ help  (inlet 0: Signal)
-    └─▶ floatatom #34  (inlet 0: Wert)
 ```
 
-## Objekte
-
-- `block~`
-- `cnv 5 550 5 empty empty INLET: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `siginfo~` ×3
-- `cnv 2 550 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0`
-- `cnv 1 530 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `\; pd dsp \$1`
-- `set-dsp-tgl`
-- `samplerate~`
-- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000` ×2
-- `block~ 512 2`
-- `5 0 0 3 blocksize - - 0`
-- `5 0 0 3 overlap - - 0`
-- `5 0 0 3 samplerate - - 0`
-- `siginfo~ blocksize overlap samplerate samplespersecond`
-- `5 0 0 3 samples/sec - - 0`
-- `block~ 64 1 0.5`
-- `6 0 0 0 - - - 0`
-- `siginfo~ samplerate`
-- `6 0 0 3 dsp(this) - - 0`
-- `switch~`
-- `tgl 20 0 empty empty empty 0 -10 0 12 #dfdfdf #000000 #000000 0 1`
-- `siginfo~ dspstate` ×2
-- `inlet`
-- `outlet`
-- `t b b f, f 39`
-- `5 0 0 3 dsp(sub) - - 0`
-- `siginfo~ dspstate blocksize channels overlap samplerate, f 60`
-- `osc~ 1`
-- `5 0 0 1 channels - - 0` ×2
-- `5 0 0 1 length - - 0` ×2
-- `route channels blocksize, f 32`
-- `sig~ 1 1 1`
-- `tgl 20 0 empty empty empty 0 -10 0 12 #fcfcfc #000000 #000000 0 1`
-- `bng 20 250 50 0 empty empty empty 0 -10 0 12 #dfdfdf #000000 #000000` ×6
-- `siginfo~ blocksize`
-- `5 0 0 0 - - - 0` ×2
-- `5 0 0 1 - - - 0`
-- `cnv 1 490 1 empty empty empty 8 12 0 13 #dfdfdf #000000 0` ×5
-- `5 0 0 1 dsp - - 0`
-- `5 0 0 1 overlap - - 0`
-- `5 0 0 1 sr - - 0`
-- `siginfo~ dspstate blocksize`
-- `siginfo~ help`
-- `snake~`
+_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
 

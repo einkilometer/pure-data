@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/struct-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/struct-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 72 |
-| Verbindungen | 14 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 5 |
+_72 Objekte · 14 Verbindungen · Tiefe 1 · 5 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -55,35 +48,4 @@ Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, 
 ```text
 (keine Quellen mit ausgehenden Kanten gefunden)
 ```
-
-## Objekte
-
-- `struct struct-1 float x float y text z symbol dog array weasel struct-2 20, f 42`
-- `struct struct-2 float y`
-- `struct`
-- `drawpolygon`
-- `drawtext`
-- `plot`
-- `cnv 1 590 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `cnv 5 600 5 empty empty INLET: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 600 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 600 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 600 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `struct x`
-- `text`
-- `get`
-- `set`
-- `getsize`
-- `setsize`
-- `element`
-- `scalar`
-- `pointer`
-- `print struct`
-- `drawpolygon 0 2 0 0 z 0 z z 0 z 0 0`
-- `bng 20 250 50 0 empty empty empty 0 -10 0 12 #dfdfdf #000000 #000000` ×7
-- `route click change displace select deselect new delete`
-- `struct struct-3 float x float y float z`
-- `unpack p 0 0`
-- `unpack p 0`
-- `5 0 0 0 - - - 0` ×3
 

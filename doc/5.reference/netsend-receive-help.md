@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/netsend-receive-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/netsend-receive-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 205 |
-| Verbindungen | 70 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 5 |
+_205 Objekte · 70 Verbindungen · Tiefe 1 · 5 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -127,9 +120,6 @@ msg „listen 0“
 
 msg „listen 3000“
 └─▶ netreceive -f 3000, f 22  (inlet 0)
-    ├─▶ print TCP-FUDI  (inlet 0: beliebige Nachricht)  … bereits oben
-    ├─▶ floatatom #15  (inlet 0: Wert)  … bereits oben
-    └─▶ print Address/Port  (inlet 0: beliebige Nachricht)  … bereits oben
 
 msg „disconnect“ #25
 └─▶ netsend -u  (inlet 0: Nachricht)
@@ -137,117 +127,20 @@ msg „disconnect“ #25
 
 msg „connect localhost 3001“
 └─▶ netsend -u  (inlet 0: Nachricht)
-    └─▶ tgl #35  (inlet 0: 0/1)  … bereits oben
 
 floatatom #28
 └─▶ msg „send bar \$1“  (inlet 0: Bang löst Ausgabe aus)
     └─▶ netsend -u  (inlet 0: Nachricht)
-        └─▶ tgl #35  (inlet 0: 0/1)  … bereits oben
 
 msg „list TCP backwards“
 └─▶ netreceive -f 3000, f 22  (inlet 0)
-    ├─▶ print TCP-FUDI  (inlet 0: beliebige Nachricht)  … bereits oben
-    ├─▶ floatatom #15  (inlet 0: Wert)  … bereits oben
-    └─▶ print Address/Port  (inlet 0: beliebige Nachricht)  … bereits oben
 
 msg „list TCP Message“
 └─▶ listbox  (inlet 0: Liste)
     └─▶ netsend #11  (inlet 0: Nachricht)
-        ├─▶ tgl #23  (inlet 0: 0/1)  … bereits oben
-        └─▶ print backwards  (inlet 0: beliebige Nachricht)  … bereits oben
 
 netreceive -u 3001
-└─▶ print UDP-FUDI  (inlet 0: beliebige Nachricht)
-
-msg „connect localhost 3000“
-└─▶ netsend #11  (inlet 0: Nachricht)
-    ├─▶ tgl #23  (inlet 0: 0/1)  … bereits oben
-    └─▶ print backwards  (inlet 0: beliebige Nachricht)  … bereits oben
-
-msg „1 2 3 4“
-└─▶ listbox  (inlet 0: Liste)
-    └─▶ netsend #11  (inlet 0: Nachricht)  … bereits oben
 ```
 
-## Objekte
-
-- `netsend` ×4
-- `cnv 1 1050 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `cnv 5 525 5 empty empty INLET: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 525 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 525 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 525 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 525 1 empty empty 1st: 8 12 0 13 #9f9f9f #000000 0`
-- `cnv 1 525 1 empty empty 2nd: 8 12 0 13 #9f9f9f #000000 0`
-- `cnv 1 525 1 empty empty flags: 8 12 0 13 #9f9f9f #000000 0`
-- `cnv 5 650 5 empty empty INLET: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 650 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 650 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 650 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 650 1 empty empty 1st: 8 12 0 13 #9f9f9f #000000 0`
-- `cnv 1 650 1 empty empty 2nd: 8 12 0 13 #9f9f9f #000000 0`
-- `cnv 1 650 1 empty empty flags: 8 12 0 13 #9f9f9f #000000 0`
-- `netreceive` ×2
-- `cnv 1 650 1 empty empty args: 8 12 0 13 #9f9f9f #000000 0`
-- `cnv 1 650 1 empty empty rightmost: 8 12 0 13 #9f9f9f #000000 0`
-- `fudiformat`
-- `oscformat`
-- `disconnect` ×8
-- `print backwards` ×3
-- `4 0 0 0 - - - 0` ×4
-- `listen 0` ×2
-- `listen 3000`
-- `2 0 0 0 - - - 0`
-- `tgl 19 0 empty empty empty 0 -10 0 12 #dfdfdf #000000 #000000 0 1` ×6
-- `connect localhost 3001`
-- `netsend -u` ×2
-- `netsend 1`
-- `send bar \$1`
-- `netsend -u -b` ×3
-- `netsend -b`
-- `print TCP-binary`
-- `17 0 255 0 - list - 0` ×2
-- `1 2 3 4` ×2
-- `print UDP-binary`
-- `print Address/Port` ×2
-- `loadbang`
-- `\; list set 0 1 0 1`
-- `connect localhost 3003`
-- `connect localhost 3004`
-- `netreceive -b 3003`
-- `netreceive -u -b -f 3004`
-- `list TCP backwards`
-- `15 0 0 0 - - - 0`
-- `list TCP Message`
-- `netreceive -u 3001`
-- `5 0 0 0 - - - 0` ×2
-- `connect ff00::114 3005`
-- `connect 239.200.200.200 3005`
-- `connect ::1 3005` ×2
-- `connect 127.0.0.1 3005`
-- `connect localhost 3005`
-- `listen 3005 ff00::114`
-- `listen 3005 239.200.200.200`
-- `listen 3005 ::1`
-- `listen 3005 127.0.0.1`
-- `listen 3005 localhost`
-- `netreceive 3005 ::1, f 21`
-- `listen 3005`
-- `timeout 3000`
-- `netreceive -u -f 3005`
-- `print Address/Port, f 11`
-- `print UDP-hostname`
-- `print TCP-hostname`
-- `connect localhost 3000`
-- `netreceive -f 3000, f 22`
-- `netreceive 3002 1`
-- `print TCP-FUDI`
-- `print UDP-FUDI`
-- `1 2 3` ×2
-- `10 0 0 0 - - - 0`
-- `bng 19 250 50 0 empty empty empty 0 -10 0 12 #dfdfdf #000000 #000000` ×2
-- `11 0 0 0 - - - 0`
-- `connect localhost 3006 3007`
-- `connect localhost 3007`
-- `netreceive -u -b 3006`
+_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
 

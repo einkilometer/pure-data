@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/throw~-catch~-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/throw~-catch~-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 84 |
-| Verbindungen | 27 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 4 |
+_84 Objekte · 27 Verbindungen · Tiefe 1 · 4 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -80,55 +73,11 @@ msg „set bus1“
 
 catch~ \$0-bus2
 └─▶ snapshot~ #5  (inlet 0: Signal)
-    └─▶ floatatom #8  (inlet 0: Wert)  … bereits oben
 
 catch~ bus1
 └─▶ snapshot~ #1  (inlet 0: Signal)
-    └─▶ floatatom #0  (inlet 0: Wert)  … bereits oben
 
 msg „set“
 └─▶ throw~ bus1 #32  (inlet 0: Signal)
 ```
-
-## Objekte
-
-- `5 0 0 0 - - - 0` ×6
-- `snapshot~` ×3
-- `throw~`
-- `catch~`
-- `metro 200` ×2
-- `send~`
-- `loadbang` ×2
-- `f \$0`
-- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000`
-- `../3.audio.examples/G05.execution.order`
-- `cnv 5 550 5 empty empty INLET: 8 18 0 13 #202020 #000000 0` ×2
-- `cnv 2 550 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENT: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0` ×2
-- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
-- `throw~ y`
-- `catch~ y`
-- `cnv 1 510 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `tabsend~`
-- `snake~`
-- `clone`
-- `channels 1`
-- `channels 2`
-- `throw~ bus3`
-- `catch~ bus3 2`
-- `sig~ 1.1 2.2`
-- `14 0 0 0 - - - 0`
-- `\; pd dsp 1`
-- `set-dsp-tgl` ×2
-- `set \$1-bus2`
-- `set bus1`
-- `catch~ \$0-bus2`
-- `throw~ bus1` ×2
-- `catch~ bus1`
-- `sig~ 25`
-- `sig~ 50`
-- `set`
-- `\; pd dsp \$1`
 

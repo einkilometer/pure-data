@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/acoustics-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/acoustics-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 68 |
-| Verbindungen | 12 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 2 |
+_68 Objekte · 12 Verbindungen · Tiefe 1 · 2 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -74,23 +67,4 @@ floatatom [-10–140] #43
         └─▶ rmstodb #4  (inlet 0: Amplitude)
             └─▶ floatatom #12  (inlet 0: Wert)
 ```
-
-## Objekte
-
-- `ftom` ×3
-- `mtof` ×3
-- `9 0 0 0 - - - 0` ×3
-- `dbtorms` ×3
-- `rmstodb` ×3
-- `dbtopow` ×3
-- `powtodb` ×3
-- `6 -10 140 0 - - - 0` ×3
-- `6 0 0 0 - - - 0` ×3
-- `mtof~`
-- `expr`
-- `cnv 5 550 5 empty empty INLET: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 560 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
 

@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/clip-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/clip-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 41 |
-| Verbindungen | 6 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 2 |
+_41 Objekte · 6 Verbindungen · Tiefe 1 · 2 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -49,34 +42,11 @@ floatatom #0
 
 floatatom #1
 └─▶ clip 20 50  (inlet 2: obere Grenze)
-    └─▶ floatatom #3  (inlet 0: Wert)  … bereits oben
 
 floatatom #8
 └─▶ clip 20 50  (inlet 0: Wert)
-    └─▶ floatatom #3  (inlet 0: Wert)  … bereits oben
 
 bng
 └─▶ clip 20 50  (inlet 0: Wert)
-    └─▶ floatatom #3  (inlet 0: Wert)  … bereits oben
 ```
-
-## Objekte
-
-- `4 0 0 0 - - - 0` ×4
-- `clip` ×2
-- `clip 20 50`
-- `min`
-- `max`
-- `clip~`
-- `expr`
-- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
-- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #9f9f9f #000000 0`
-- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 550 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0`
-- `cnv 1 550 1 empty empty 3rd: 8 12 0 13 #7c7c7c #000000 0`
-- `cnv 1 490 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000`
-- `print clip`
 

@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 3.audio.examples · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/3.audio.examples/partial.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/3.audio.examples/partial.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 48 |
-| Verbindungen | 35 |
-| Verschachtelungstiefe | 0 |
-| Canvas-Ebenen | 1 |
+_48 Objekte · 35 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -72,39 +65,7 @@ inlet #40
 └─▶ s \$0-duration  (inlet 0: Nachricht)
 
 r \$0-frequency
-└─▶ * #20  (inlet 1: Faktor (kalt))
-    └─▶ expr $f1 + detune_\$0  (inlet 0: variabler Eingang 1)  … bereits oben
-
-r \$0-duration
-└─▶ * #18  (inlet 1: Faktor (kalt))
-    └─▶ msg „0 \$1“  (inlet 0: Bang löst Ausgabe aus)  … bereits oben
 ```
 
-## Objekte
-
-- `sqrt` ×2
-- `*~` ×3
-- `line~`
-- `0 \$1`
-- `bng 19 250 50 0 empty empty empty 0 -6 0 8 #dfdfdf #000000 #000000`
-- `\$1 5`
-- `del 5`
-- `* 0.1`
-- `*` ×2
-- `osc~`
-- `trigger bang bang`
-- `inlet` ×3
-- `unpack f f f f`
-- `outlet~`
-- `v detune_\$0`
-- `expr $f1 + detune_\$0`
-- `v rdur_\$0` ×2
-- `v rfreq_\$0` ×2
-- `v amp_\$0` ×2
-- `route bang`
-- `mtof`
-- `r \$0-frequency`
-- `s \$0-frequency`
-- `r \$0-duration`
-- `s \$0-duration`
+_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
 

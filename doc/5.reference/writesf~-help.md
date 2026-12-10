@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/writesf~-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/writesf~-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 82 |
-| Verbindungen | 26 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 4 |
+_82 Objekte · 26 Verbindungen · Tiefe 1 · 4 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -96,38 +89,4 @@ bng #42
     └─▶ msg „open \$1“  (inlet 0: Bang löst Ausgabe aus)
         └─▶ writesf~ 2, f 15  (inlet 0: Signal (links))
 ```
-
-## Objekte
-
-- `print`
-- `start` ×2
-- `stop` ×2
-- `del 1000`
-- `writesf~ 2, f 15`
-- `soundfiler`
-- `osc~ 440` ×2
-- `readsf~`
-- `writesf~` ×2
-- `noise~` ×2
-- `cnv 1 620 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `cnv 5 550 5 empty empty INLET: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENT: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 550 1 empty empty n: 8 12 0 13 #7c7c7c #000000 0`
-- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #7c7c7c #000000 0`
-- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000` ×3
-- `\; pd dsp \$1`
-- `set-dsp-tgl`
-- `open ~/foo.wav`
-- `open -bytes 3 ~/foo.wav`
-- `open -bytes 4 ~/foo.wav`
-- `savepanel` ×2
-- `open \$1`
-- `bng 19 250 50 0 empty empty empty 0 -10 0 12 #dfdfdf #000000 #000000`
-- `del 1500`
-- `open ~/MC.wav`
-- `snake~ in 2`
-- `*~ 0.1`
-- `writesf~, f 9`
 

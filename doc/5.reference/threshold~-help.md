@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/threshold~-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/threshold~-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 54 |
-| Verbindungen | 14 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 2 |
+_54 Objekte · 14 Verbindungen · Tiefe 1 · 2 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -59,56 +52,22 @@ msg „set 1 100 0.1 100“
 msg „1“
 └─▶ tgl #25  (inlet 0: 0/1)
     └─▶ threshold~ 1 100 0.1 100  (inlet 1: Schwelle)
-        ├─▶ bng #6  (inlet 0: beliebige Nachricht → Bang)  … bereits oben
-        └─▶ bng #27  (inlet 0: beliebige Nachricht → Bang)  … bereits oben
 
 msg „0“
 └─▶ tgl #25  (inlet 0: 0/1)
-    └─▶ threshold~ 1 100 0.1 100  (inlet 1: Schwelle)  … bereits oben
 
 msg „set 1 0 1 0“
 └─▶ threshold~ 1 100 0.1 100  (inlet 0: Signal)
-    ├─▶ bng #6  (inlet 0: beliebige Nachricht → Bang)  … bereits oben
-    └─▶ bng #27  (inlet 0: beliebige Nachricht → Bang)  … bereits oben
 
 msg „set 10 2000 0 2000“
 └─▶ threshold~ 1 100 0.1 100  (inlet 0: Signal)
-    ├─▶ bng #6  (inlet 0: beliebige Nachricht → Bang)  … bereits oben
-    └─▶ bng #27  (inlet 0: beliebige Nachricht → Bang)  … bereits oben
 
 tgl #24
 └─▶ floatatom  (inlet 0: Wert)
     └─▶ sig~ 1  (inlet 0: Zahl)
         └─▶ threshold~ 1 100 0.1 100  (inlet 0: Signal)
-            ├─▶ bng #6  (inlet 0: beliebige Nachricht → Bang)  … bereits oben
-            └─▶ bng #27  (inlet 0: beliebige Nachricht → Bang)  … bereits oben
 
 set-dsp-tgl
 └─▶ msg „; pd dsp \$1“  (inlet 0: Bang löst Ausgabe aus)
 ```
-
-## Objekte
-
-- `threshold~` ×2
-- `5 0 0 0 - - - 0`
-- `print trigger`
-- `print rest`
-- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000` ×2
-- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 550 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0` ×2
-- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #7c7c7c #000000 0` ×2
-- `cnv 1 610 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `set 1 100 0.1 100`
-- `1`
-- `0`
-- `sig~ 1`
-- `set 1 0 1 0`
-- `threshold~ 1 100 0.1 100`
-- `set 10 2000 0 2000`
-- `tgl 19 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000 0 1` ×2
-- `\; pd dsp \$1`
-- `set-dsp-tgl`
 

@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/expr-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/expr-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 934 |
-| Verbindungen | 440 |
-| Verschachtelungstiefe | 3 |
-| Canvas-Ebenen | 38 |
+_934 Objekte · 440 Verbindungen · Tiefe 3 · 38 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -309,89 +302,4 @@ floatatom #23
 bng
 └─▶ Unterpatch #35  (inlet 0: je nach Inhalt)
 ```
-
-## Objekte
-
-- `4 0 9 0 - - - 0`
-- `10 0 0 0 - - - 0` ×28
-- `expr $s2[$f1]` ×2
-- `5 0 9 0 - - - 0`
-- `9 0 0 0 - - - 0` ×10
-- `loadbang` ×9
-- `8 0 100 0 - - - 0`
-- `symbol array100`
-- `expr array100[$i1]`
-- `expr array100[1] = $f1`
-- `expr~ $v1 + array100[1]`
-- `fexpr~ $x1 + array100[1]`
-- `vsl 19 162 0 10 0 0 empty empty empty 0 -9 0 12 #dfdfdf #000000 #000000 0 1`
-- `cnv 19 218 128 empty empty empty 20 12 0 12 #ffffff #404040 0`
-- `cnv 19 218 128 empty empty empty 20 12 0 12 #e0e0e0 #404040 0`
-- `symbol \$0-x`
-- `5 0 99 0 - - - 0` ×2
-- `5 0 0 0 - - - 0` ×136
-- `expr \$0-x[$f1]`
-- `value x\$0`
-- `value y_\$0`
-- `expr x\$0 \; y_\$0`
-- `1.3`
-- `4.7`
-- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000` ×19
-- `cnv 19 198 148 empty empty empty 20 12 0 12 #e0e0e0 #404040 0`
-- `v \$0-y`
-- `expr var("\$0-y")`
-- `block~`
-- `value`
-- `expr $f1 + 4`
-- `expr $f1 * 4`
-- `expr $f1 - 1`
-- `expr $f1 / 10`
-- `expr ~ $f1`
-- `expr $f1 & 3`
-- `expr $f1 << 1`
-- `expr $f1 >> 2`
-- `expr $f1 ^ 1`
-- `expr $f1 | 3`
-- `expr if($f1 > 0 \, $f1 * 10 \, $f1 - 1)`
-- `expr if($f1 > 10 \, 10 \, if($f1 < -10 \, -10 \, $f1))`
-- `expr if($f1 >= 0 \, 1 \, -1)`
-- `expr random(10 \, 20)`
-- `expr random(-100 \, 101)`
-- `random` ×2
-- `noise~`
-- `array random`
-- `0 0 0 0 - - - 0` ×14
-- `8 0 0 0 - - - 0` ×10
-- `4 0 0 0 - - - 0` ×9
-- `expr Sum("table" \, 3 \, 9) \; sum("table") \; size("table")`
-- `symbol table`
-- `expr avg("table") \; sum("table") / size("table")`
-- `expr Avg("table" \, 3 \, 9) \; Sum("table" \, 3 \, 9) / 7`
-- `cnv 19 198 138 empty empty empty 20 12 0 12 #e0e0e0 #404040 0` ×8
-- `expr size($s1) \;`
-- `expr pow($f1 \, 2)`
-- `expr ln($f1) \; log($f1)`
-- `expr fact($f1)`
-- `3` ×4
-- `expr log1p($f1)`
-- `expr log10($f1)`
-- `expr ldexp($f1 \, 3)`
-- `expr exp($f1) \; expm1($f1)`
-- `expr sqrt($f1)`
-- `expr cbrt($f1)`
-- `expr erf($f1) \; erfc($f1)`
-- `expr sin($f1)`
-- `expr cos($f1)`
-- `expr tan($f1)`
-- `expr asin($f1)`
-- `expr acos($f1)`
-- `expr atan($f1)`
-- `expr asinh($f1)`
-- `expr acosh($f1)`
-- `expr atanh($f1)`
-- `expr sinh($f1)`
-- `expr cosh($f1)`
-- `expr tanh($f1)`
-
-_… 219 weitere Objekt-Typen (siehe Rohtext/txt)_
 

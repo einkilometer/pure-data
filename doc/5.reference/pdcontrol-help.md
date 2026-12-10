@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/pdcontrol-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/pdcontrol-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 56 |
-| Verbindungen | 14 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 4 |
+_56 Objekte · 14 Verbindungen · Tiefe 1 · 4 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -61,39 +54,11 @@ msg „dir“
 
 msg „dir 0 ../3.audio-examples/A00.intro.pd, “
 └─▶ pdcontrol #1  (inlet 0: Befehl)
-    └─▶ symbolatom  (inlet 0: Symbol)  … bereits oben
 
 msg „browse http://msp.ucsd.edu“
 └─▶ pdcontrol #1  (inlet 0: Befehl)
-    └─▶ symbolatom  (inlet 0: Symbol)  … bereits oben
 
 msg „sendcanvas loadbang“
 └─▶ pdcontrol #1  (inlet 0: Befehl)
-    └─▶ symbolatom  (inlet 0: Symbol)  … bereits oben
 ```
-
-## Objekte
-
-- `pdcontrol` ×4
-- `print` ×2
-- `isvisible`
-- `inlet`
-- `outlet`
-- `print visibility`
-- `dir`
-- `dir 0 ../3.audio-examples/A00.intro.pd, f 32`
-- `pdcontrol-abs foo 100 \$0-x \\\$0 \$1 \$2-x`
-- `args 0`
-- `40 0 0 0 - - - 0`
-- `browse http://msp.ucsd.edu`
-- `5 0 0 0 - - - 0`
-- `80 0 0 0 - - - 0`
-- `cnv 1 700 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `cnv 5 690 5 empty empty INLET: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 690 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 690 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 2 690 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
-- `namecanvas`
-- `pd-messages`
-- `sendcanvas loadbang`
 

@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/pdcontrol-abs.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/pdcontrol-abs.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 4 |
-| Verbindungen | 2 |
-| Verschachtelungstiefe | 0 |
-| Canvas-Ebenen | 1 |
+_4 Objekte · 2 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -29,10 +22,4 @@ inlet
 └─▶ pdcontrol  (inlet 0: Befehl)
     └─▶ outlet  (inlet 0: Wert)
 ```
-
-## Objekte
-
-- `inlet`
-- `outlet`
-- `pdcontrol`
 

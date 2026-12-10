@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/savepanel-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/savepanel-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 35 |
-| Verbindungen | 6 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 2 |
+_35 Objekte · 6 Verbindungen · Tiefe 1 · 2 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -47,32 +40,11 @@ msg „symbol /tmp“
 
 msg „symbol ../“
 └─▶ savepanel #2  (inlet 0: Bang)
-    └─▶ symbolatom  (inlet 0: Symbol)  … bereits oben
 
 bng
 └─▶ savepanel #2  (inlet 0: Bang)
-    └─▶ symbolatom  (inlet 0: Symbol)  … bereits oben
 
 msg „symbol ~“
 └─▶ savepanel #2  (inlet 0: Bang)
-    └─▶ symbolatom  (inlet 0: Symbol)  … bereits oben
 ```
-
-## Objekte
-
-- `print`
-- `savepanel` ×3
-- `openpanel`
-- `symbol /tmp`
-- `symbol ../`
-- `75 0 0 0 - - - 0`
-- `cnv 5 550 5 empty empty INLET: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENT: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 625 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000`
-- `symbol ~`
-- `writesf~`
-- `soundfiler`
 

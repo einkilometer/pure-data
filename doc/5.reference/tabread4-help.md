@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/tabread4-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/tabread4-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 76 |
-| Verbindungen | 20 |
-| Verschachtelungstiefe | 2 |
-| Canvas-Ebenen | 7 |
+_76 Objekte · 20 Verbindungen · Tiefe 2 · 7 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -57,45 +50,5 @@ msg „set tabread4-ex“
 hsl
 └─▶ floatatom [1–8]  (inlet 0: Wert)
     └─▶ tabread4 tabread4-ex  (inlet 0: Index)
-        └─▶ floatatom  (inlet 0: Wert)  … bereits oben
 ```
-
-## Objekte
-
-- `6 1 8 0 - - - 0` ×2
-- `6 0 0 0 - - - 0` ×2
-- `tabwrite~`
-- `tabwrite`
-- `tabsend~`
-- `tabreceive~`
-- `tabplay~`
-- `tabread`
-- `set tabread4-ex`
-- `tabread4 tabread4-ex`
-- `loadbang` ×3
-- `\; tabread4-ex resize 10 \; tabread4-ex bounds 0 10 10 0 \; tabread4-ex xlabel -0.2 0 1 2 3 4 5 6 7 8 9 \; tabread4-ex ylabel -0.3 0 1 2 3 4 5 6 7 8 9 10 \; tabread4-ex 0 8 4 2 8 5 6 1 8 4 2`
-- `hsl 162 19 1 8 0 0 empty empty empty -2 -8 0 10 #dfdfdf #000000 #000000 0 1`
-- `f \$0`
-- `set \$1`
-- `symbol \$0-x`
-- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000`
-- `array define \$0-x 10`
-- `tabread4` ×3
-- `\; \$1-x 0 1 0 -1 0 1 0 -1 1 0 -1`
-- `cnv 5 550 5 empty empty INLET: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENT: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 700 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `inlet`
-- `pdcontrol`
-- `dir`
-- `pack s s`
-- `\; pd open \$1 \$2`
-- `makefilename %s/../2.control.examples`
-- `15.array.pd`
-- `16.more.arrays.pd`
-- `tabread4~`
-- `array`
-- `cnv 19 248 198 empty empty empty 20 12 0 12 #e0e0e0 #404040 0`
 

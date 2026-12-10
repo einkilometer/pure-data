@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/line~-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/line~-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 45 |
-| Verbindungen | 12 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 2 |
+_45 Objekte · 12 Verbindungen · Tiefe 1 · 2 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -49,60 +42,27 @@ msg „1 1000“
 
 msg „2“
 └─▶ line~ #2  (inlet 0: Zielwert)
-    └─▶ snapshot~  (inlet 0: Signal)  … bereits oben
 
 msg „stop“
 └─▶ line~ #2  (inlet 0: Zielwert)
-    └─▶ snapshot~  (inlet 0: Signal)  … bereits oben
 
 msg „0“
 └─▶ line~ #2  (inlet 0: Zielwert)
-    └─▶ snapshot~  (inlet 0: Signal)  … bereits oben
 
 floatatom #13
 └─▶ line~ #2  (inlet 1: Dauer in ms)
-    └─▶ snapshot~  (inlet 0: Signal)  … bereits oben
 
 msg „0 5000“
 └─▶ line~ #2  (inlet 0: Zielwert)
-    └─▶ snapshot~  (inlet 0: Signal)  … bereits oben
 
 loadbang
 └─▶ metro 100  (inlet 0: Start/Stopp (ungleich 0 startet))
     └─▶ snapshot~  (inlet 0: Signal)
-        └─▶ floatatom #3  (inlet 0: Wert)  … bereits oben
 
 msg „0 , 1 1000“
 └─▶ line~ #2  (inlet 0: Zielwert)
-    └─▶ snapshot~  (inlet 0: Signal)  … bereits oben
 
 set-dsp-tgl
 └─▶ msg „; pd dsp \$1“  (inlet 0: Bang löst Ausgabe aus)
 ```
-
-## Objekte
-
-- `snapshot~`
-- `line~` ×3
-- `8 0 0 0 - - - 0`
-- `1 1000`
-- `2`
-- `stop`
-- `0`
-- `line`
-- `vline~`
-- `5 0 0 0 - - - 0`
-- `0 5000`
-- `metro 100`
-- `loadbang`
-- `\; pd dsp \$1`
-- `cnv 1 650 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #9f9f9f #000000 0`
-- `cnv 1 550 1 empty empty 2nd: 8 12 0 13 #9f9f9f #000000 0`
-- `0 \, 1 1000`
-- `set-dsp-tgl`
 

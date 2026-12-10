@@ -6,14 +6,7 @@ Live Coding Toolkit for Pure Data (lct) · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/externals/lct/rand-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/externals/lct/rand-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 24 |
-| Verbindungen | 12 |
-| Verschachtelungstiefe | 0 |
-| Canvas-Ebenen | 1 |
+_24 Objekte · 12 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -52,20 +45,4 @@ bng #14
     ├─▶ floatatom #16  (inlet 0: Wert)
     └─▶ bng #15  (inlet 0: beliebige Nachricht → Bang)
 ```
-
-**Beteiligte Klassen**
-
-- `bng` — Bang-Button (UI-Auslöser) · Inlets: 0: beliebige Nachricht → Bang
-- `floatatom` — Zahlenfeld (Eingabe/Anzeige) · Inlets: 0: Wert
-- `rand` — Zufallswert (linear oder normalverteilt) · Inlets: 0: Bang · 1: Bereich
-
-## Objekte
-
-- `rand`
-- `bng 15 250 50 0 empty empty empty 17 7 0 10 #fcfcfc #000000` ×5
-- `5 0 0 0 - - - 0` ×4
-- `bng 15 250 50 0 empty empty empty 17 7 0 10 #fcfcfc` ×3
-- `rand 60 4 20 90`
-- `rand 60 3`
-- `rand 5 5`
 

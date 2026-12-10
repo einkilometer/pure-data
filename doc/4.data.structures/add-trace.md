@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 4.data.structures · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/4.data.structures/add-trace.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/4.data.structures/add-trace.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 43 |
-| Verbindungen | 43 |
-| Verschachtelungstiefe | 0 |
-| Canvas-Ebenen | 1 |
+_43 Objekte · 43 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -52,16 +45,11 @@ r nframe
             │       │       └─▶ set point-template y amp #1  (inlet 2: Wert)
             │       ├─▶ s last-in-list  (inlet 0: Nachricht)
             │       └─▶ element trace-template partial #0  (inlet 1: Index)
-            │           └─▶ set point-template y amp #1  (inlet 2: Wert)  … bereits oben
             └─▶ f \$1  (inlet 0: setzen und ausgeben (heiß))
                 └─▶ append trace-template x y voiceno  (inlet 2)
-                    ├─▶ pointer  (inlet 1)  … bereits oben
-                    └─▶ trigger bang pointer  (inlet 0: Wert)  … bereits oben
 
 r last-in-list
 └─▶ append trace-template x y voiceno  (inlet 3)
-    ├─▶ pointer  (inlet 1)  … bereits oben
-    └─▶ trigger bang pointer  (inlet 0: Wert)  … bereits oben
 
 inlet
 └─▶ unpack f f f  (inlet 0: Liste)
@@ -73,58 +61,7 @@ inlet
     │       │       │   └─▶ t l b  (inlet 0: Wert)
     │       │       │       ├─▶ set point-template y amp #10  (inlet 0: Zeiger)
     │       │       │       └─▶ pointer  (inlet 0: Zeiger)
-    │       │       ├─▶ trigger list bang  (inlet 0: Wert)
-    │       │       │   ├─▶ set point-template y amp #1  (inlet 0: Zeiger)
-    │       │       │   └─▶ f  (inlet 0: setzen und ausgeben (heiß))
-    │       │       │       └─▶ * 5  (inlet 0: Wert (heiß))  … bereits oben
-    │       │       └─▶ msg „1“  (inlet 0: Bang löst Ausgabe aus)
-    │       │           └─▶ spigot  (inlet 1: 0 = blockiert, ungleich 0 = durch (kalt))
-    │       │               └─▶ t l b  (inlet 0: Wert)  … bereits oben
-    │       └─▶ pack f f f  (inlet 1: Wert 2 (kalt))
-    │           └─▶ route 0 1  (inlet 0: Liste)  … bereits oben
-    ├─▶ rmstodb  (inlet 0: Amplitude)
-    │   └─▶ pack f f f  (inlet 2: Wert 3 (kalt))
-    │       └─▶ route 0 1  (inlet 0: Liste)  … bereits oben
-    └─▶ swap  (inlet 1: Wert B)
-        ├─▶ pack f f f  (inlet 0: Wert 1 (heiß, löst Ausgabe aus))  … bereits oben
-        └─▶ pack f f f  (inlet 1: Wert 2 (kalt))  … bereits oben
-
-r add-trace-clear
-└─▶ msg „0“ #38  (inlet 0: Bang löst Ausgabe aus)
-    └─▶ spigot  (inlet 1: 0 = blockiert, ungleich 0 = durch (kalt))
-        └─▶ t l b  (inlet 0: Wert)  … bereits oben
 ```
 
-## Objekte
-
-- `element trace-template partial` ×2
-- `set point-template y amp` ×2
-- `r nframe`
-- `pointer`
-- `getsize trace-template partial`
-- `+ 1`
-- `setsize trace-template partial`
-- `t f f`
-- `s last-in-list`
-- `r last-in-list`
-- `* 5`
-- `f`
-- `f \$1`
-- `t f b`
-- `ftom`
-- `swap`
-- `rmstodb`
-- `route 0 1`
-- `t l b`
-- `append trace-template x y voiceno`
-- `trigger list bang`
-- `trigger bang pointer`
-- `pack f f f`
-- `trigger pointer pointer, f 32`
-- `unpack f f f`
-- `0` ×2
-- `inlet`
-- `r add-trace-clear`
-- `spigot`
-- `1`
+_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
 

@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/plot-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/plot-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 78 |
-| Verbindungen | 3 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 7 |
+_78 Objekte · 3 Verbindungen · Tiefe 1 · 7 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -70,31 +63,4 @@ Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, 
 ```text
 (keine Quellen mit ausgehenden Kanten gefunden)
 ```
-
-## Objekte
-
-- `struct plot-template float x float y array array1 array1-template array array2 array2-template array array3 array3-template, f 20`
-- `1`
-- `0`
-- `plot -c array3 9 1 100 50 35`
-- `plot array1 500 1 10 15 20`
-- `tgl 19 0 empty empty empty 0 -10 0 12 #dfdfdf #000000 #000000 0 1`
-- `plot -n curve array2 90 4 150 -30`
-- `filledpolygon 0 0 0 -5 0 0 5 5 0 0 -5`
-- `struct array1-template float y`
-- `struct array2-template float x float y`
-- `plot` ×2
-- `drawpolygon`
-- `struct array3-template float y float w`
-- `drawnumber w -5 -15`
-- `array`
-- `element`
-- `cnv 1 500 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `cnv 5 575 5 empty empty INLET: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 575 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 575 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 575 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 575 1 empty empty flags: 8 12 0 13 #9f9f9f #000000 0`
-- `cnv 1 575 1 empty empty args: 8 12 0 13 #9f9f9f #000000 0`
-- `drawtext`
 

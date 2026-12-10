@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 3.audio.examples · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/3.audio.examples/reverb-echo.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/3.audio.examples/reverb-echo.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 10 |
-| Verbindungen | 7 |
-| Verschachtelungstiefe | 0 |
-| Canvas-Ebenen | 1 |
+_10 Objekte · 7 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -34,20 +27,9 @@ inlet~ #0
 
 inlet~ #1
 ├─▶ +~  (inlet 1: Summand)
-│   └─▶ outlet~ #2  (inlet 0: Audiosignal)  … bereits oben
 └─▶ -~  (inlet 1: Subtrahend)
-    └─▶ delwrite~ \$0-echo-del \$1  (inlet 0: Signal)  … bereits oben
 
 delread~ \$0-echo-del \$1
 └─▶ outlet~ #3  (inlet 0: Audiosignal)
 ```
-
-## Objekte
-
-- `inlet~` ×2
-- `outlet~` ×2
-- `+~`
-- `-~`
-- `delwrite~ \$0-echo-del \$1`
-- `delread~ \$0-echo-del \$1`
 

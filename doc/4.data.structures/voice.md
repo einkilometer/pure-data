@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 4.data.structures · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/4.data.structures/voice.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/4.data.structures/voice.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 49 |
-| Verbindungen | 62 |
-| Verschachtelungstiefe | 0 |
-| Canvas-Ebenen | 1 |
+_49 Objekte · 62 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -50,9 +43,7 @@ inlet
     │   │               └─▶ sqrt #20  (inlet 0: Wert (heiß))
     │   │                   └─▶ pack #24  (inlet 0: Wert 1 (heiß, löst Ausgabe aus))
     │   ├─▶ -  (inlet 1: Subtrahend (kalt))
-    │   │   └─▶ mtof #29  (inlet 0: MIDI-Note)  … bereits oben
     │   ├─▶ + #17  (inlet 1: Summand (kalt))
-    │   │   └─▶ mtof #18  (inlet 0: MIDI-Note)  … bereits oben
     │   └─▶ floatatom  (inlet 0: Wert)
     │       ├─▶ pack #24  (inlet 1: Wert 2 (kalt))
     │       │   └─▶ line~ #21  (inlet 0: Zielwert)
@@ -60,76 +51,13 @@ inlet
     │       │       │   ├─▶ *~ #23  (inlet 0: Signal)
     │       │       │   │   └─▶ vcf~ 10 #35  (inlet 1: Frequenz)
     │       │       │   └─▶ *~ #23  (inlet 1: Faktor)
-    │       │       │       └─▶ vcf~ 10 #35  (inlet 1: Frequenz)  … bereits oben
     │       │       └─▶ *~ #22  (inlet 1: Faktor)
-    │       │           ├─▶ *~ #23  (inlet 0: Signal)  … bereits oben
-    │       │           └─▶ *~ #23  (inlet 1: Faktor)  … bereits oben
     │       ├─▶ pack #13  (inlet 1: Wert 2 (kalt))
-    │       │   └─▶ line~ #6  (inlet 0: Zielwert)  … bereits oben
     │       └─▶ pack #28  (inlet 1: Wert 2 (kalt))
     │           └─▶ line~ #25  (inlet 0: Zielwert)
     │               ├─▶ *~ #26  (inlet 0: Signal)
     │               │   ├─▶ *~ #27  (inlet 0: Signal)
-    │               │   │   └─▶ vcf~ 10 #33  (inlet 1: Frequenz)
-    │               │   └─▶ *~ #27  (inlet 1: Faktor)
-    │               │       └─▶ vcf~ 10 #33  (inlet 1: Frequenz)  … bereits oben
-    │               └─▶ *~ #26  (inlet 1: Faktor)
-    │                   ├─▶ *~ #27  (inlet 0: Signal)  … bereits oben
-    │                   └─▶ *~ #27  (inlet 1: Faktor)  … bereits oben
-    ├─▶ data-array amp  (inlet 0)
-    │   ├─▶ / 2  (inlet 0: Wert (heiß))
-    │   │   └─▶ sqrt #2  (inlet 0: Wert (heiß))
-    │   │       └─▶ pack #39  (inlet 0: Wert 1 (heiß, löst Ausgabe aus))
-    │   │           └─▶ line~ #1  (inlet 0: Zielwert)
-    │   │               ├─▶ *~ #3  (inlet 0: Signal)
-    │   │               │   ├─▶ *~ #4  (inlet 0: Signal)
-    │   │               │   └─▶ *~ #4  (inlet 1: Faktor)
-    │   │               └─▶ *~ #3  (inlet 1: Faktor)
-    │   │                   ├─▶ *~ #4  (inlet 0: Signal)  … bereits oben
-    │   │                   └─▶ *~ #4  (inlet 1: Faktor)  … bereits oben
-    │   └─▶ pack #39  (inlet 1: Wert 2 (kalt))
-    │       └─▶ line~ #1  (inlet 0: Zielwert)  … bereits oben
-    └─▶ + #10  (inlet 1: Summand (kalt))
-        ├─▶ -  (inlet 0: Wert (heiß))  … bereits oben
-        ├─▶ mtof #9  (inlet 0: MIDI-Note)  … bereits oben
-        └─▶ + #17  (inlet 0: Wert (heiß))  … bereits oben
-
-r reset
-└─▶ msg „0 20“  (inlet 0: Bang löst Ausgabe aus)
-    └─▶ line~ #1  (inlet 0: Zielwert)
-        ├─▶ *~ #3  (inlet 0: Signal)  … bereits oben
-        └─▶ *~ #3  (inlet 1: Faktor)  … bereits oben
-
-noise~
-├─▶ vcf~ 10 #33  (inlet 0: Signal)
-│   └─▶ *~ #41  (inlet 0: Signal)
-│       └─▶ outlet~  (inlet 0: Audiosignal)
-├─▶ vcf~ 10 #34  (inlet 0: Signal)
-│   └─▶ *~ #41  (inlet 0: Signal)
-│       └─▶ outlet~  (inlet 0: Audiosignal)  … bereits oben
-└─▶ vcf~ 10 #35  (inlet 0: Signal)
-    └─▶ *~ #41  (inlet 0: Signal)
-        └─▶ outlet~  (inlet 0: Audiosignal)  … bereits oben
 ```
 
-## Objekte
-
-- `inlet`
-- `line~` ×4
-- `sqrt` ×7
-- `*~` ×9
-- `outlet~`
-- `mtof` ×3
-- `+` ×2
-- `pack` ×4
-- `r reset`
-- `0 20`
-- `noise~`
-- `-`
-- `vcf~ 10` ×3
-- `/ 2`
-- `data-array amp`
-- `data-array pitch`
-- `5 0 0 0 - - - 0`
-- `unpack p f`
+_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
 

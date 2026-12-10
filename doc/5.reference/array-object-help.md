@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/array-object-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/array-object-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 551 |
-| Verbindungen | 117 |
-| Verschachtelungstiefe | 3 |
-| Canvas-Ebenen | 34 |
+_551 Objekte · 117 Verbindungen · Tiefe 3 · 34 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -272,89 +265,4 @@ Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, 
 ```text
 (keine Quellen mit ausgehenden Kanten gefunden)
 ```
-
-## Objekte
-
-- `array define array-1`
-- `r array-send` ×2
-- `5 0 0 0 - - - 0` ×13
-- `getsize float-array z` ×2
-- `array size -s float-array z`
-- `array define -k array-2 10`
-- `send array-send`
-- `array define -yrange -4 4 array-3 10`
-- `array define -pix 800 400 array-4 16`
-- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000` ×12
-- `array` ×3
-- `trigger bang pointer`
-- `cnv 5 550 5 empty empty INLET: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0` ×6
-- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0` ×8
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0` ×10
-- `array define` ×3
-- `cnv 1 550 1 empty empty flags: 8 12 0 13 #9f9f9f #000000 0` ×8
-- `cnv 1 550 1 empty empty args: 8 12 0 13 #7c7c7c #000000 0` ×8
-- `cnv 1 725 1 empty empty empty 8 12 0 13 #000000 #000000 0`
-- `const 0` ×2
-- `read array-object-help.txt`
-- `write array-object-help.txt`
-- `resize 100`
-- `inlet` ×3
-- `pdcontrol` ×3
-- `dir` ×3
-- `pack s s` ×2
-- `loadbang` ×2
-- `\; pd open \$1 \$2` ×2
-- `makefilename %s/../2.control.examples` ×2
-- `15.array.pd` ×2
-- `16.more.arrays.pd` ×2
-- `outlet`
-- `write ~/test.txt`
-- `savepanel`
-- `openpanel`
-- `array size` ×3
-- `5 1 100 0 - - - 0` ×2
-- `print`
-- `symbol array-2` ×7
-- `symbol array-1`
-- `cnv 1 515 1 empty empty empty 8 12 0 13 #000000 #000000 0`
-- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0` ×7
-- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #000000 #000000 0` ×4
-- `cnv 1 550 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0` ×8
-- `array size array-2`
-- `array sum` ×3
-- `array quantile` ×3
-- `5 0 10 0 - - - 0` ×2
-- `5 -1 10 0 - - - 0` ×2
-- `array sum array-2`
-- `cnv 1 550 1 empty empty 3rd: 8 12 0 13 #7c7c7c #000000 0` ×6
-- `cnv 1 625 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×3
-- `array get` ×3
-- `array get array-2`
-- `70 0 0 0 - - - 0`
-- `print array-get`
-- `array set` ×3
-- `array set array-2`
-- `cnv 2 550 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0` ×2
-- `cnv 1 575 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×3
-- `45 0 0 0 - - - 0`
-- `-0.1 0.7 0.3 -0.4 0.3 -0.9 0.9 0.1 0.4 -0.5`
-- `array random` ×3
-- `5 0 100 0 - - - 0` ×8
-- `array quantile array-5, f 14`
-- `5 -1 100 0 - - - 0`
-- `array random array-5, f 12`
-- `cnv 1 550 1 empty empty 4th: 8 12 0 13 #7c7c7c #000000 0`
-- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #7c7c7c #000000 0` ×2
-- `cnv 1 675 1 empty empty empty 8 12 0 13 #000000 #000000 0`
-- `seed 1.54312e+07` ×2
-- `array random array-5` ×2
-- `print random` ×2
-- `seed 156`
-- `8 -1 100 0 - - - 0`
-- `random 100`
-- `bng 18 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000` ×2
-- `/ 99`
-
-_… 39 weitere Objekt-Typen (siehe Rohtext/txt)_
 

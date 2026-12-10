@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/key-input-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/key-input-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 43 |
-| Verbindungen | 4 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 2 |
+_43 Objekte · 4 Verbindungen · Tiefe 1 · 2 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -51,19 +44,4 @@ keyname #5
 keyup #8
 └─▶ floatatom #9  (inlet 0: Wert)
 ```
-
-## Objekte
-
-- `key` ×3
-- `keyup` ×3
-- `keyname` ×3
-- `4 0 0 0 - - - 0` ×3
-- `10 0 0 0 - - - 0`
-- `cnv 1 510 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0` ×2
-- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0` ×2
-- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0` ×2
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0` ×2
-- `cnv 1 550 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0`
-- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #7c7c7c #000000 0`
 

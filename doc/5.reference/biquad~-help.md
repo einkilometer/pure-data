@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/biquad~-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/biquad~-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 59 |
-| Verbindungen | 10 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 2 |
+_59 Objekte · 10 Verbindungen · Tiefe 1 · 2 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -59,49 +52,14 @@ floatatom #2
 
 msg „1.41407 -0.9998 1 -1.41421 1“
 └─▶ biquad~ 1.41407 -0.9998 1 -1.41421 1  (inlet 0: Signal)
-    └─▶ env~ #0  (inlet 0: Signal)  … bereits oben
 
 msg „clear“
 └─▶ biquad~ 1.41407 -0.9998 1 -1.41421 1  (inlet 0: Signal)
-    └─▶ env~ #0  (inlet 0: Signal)  … bereits oben
 
 msg „set 0.5 0.4“
 └─▶ biquad~ 1.41407 -0.9998 1 -1.41421 1  (inlet 0: Signal)
-    └─▶ env~ #0  (inlet 0: Signal)  … bereits oben
 
 set-dsp-tgl
 └─▶ msg „; pd dsp \$1“  (inlet 0: Bang löst Ausgabe aus)
 ```
-
-## Objekte
-
-- `env~` ×2
-- `8 0 0 0 - - - 0` ×2
-- `5 0 0 0 - - - 0`
-- `biquad~ 1.41407 -0.9998 1 -1.41421 1`
-- `1.41407 -0.9998 1 -1.41421 1`
-- `clear`
-- `osc~ 5512.5`
-- `\; pd dsp \$1`
-- `set 0.5 0.4`
-- `biquad~` ×2
-- `cnv 1 602 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `cnv 5 550 5 empty empty INLET: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `rzero~`
-- `cpole~`
-- `rpole~`
-- `rzero_rev~`
-- `czero~`
-- `czero_rev~`
-- `lop~`
-- `hip~`
-- `bp~`
-- `vcf~`
-- `bob~`
-- `fexpr~`
-- `slop~, f 7`
-- `set-dsp-tgl`
 

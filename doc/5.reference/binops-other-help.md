@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/binops-other-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/binops-other-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 128 |
-| Verbindungen | 65 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 2 |
+_128 Objekte · 65 Verbindungen · Tiefe 1 · 2 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -86,106 +79,18 @@ floatatom #9
     ├─▶ < #0  (inlet 0: Wert (heiß))
     │   └─▶ tgl #73  (inlet 0: 0/1)
     ├─▶ & #3  (inlet 1: Wert B)
-    │   └─▶ floatatom #50  (inlet 0: Wert)  … bereits oben
     ├─▶ | #4  (inlet 1: Wert B)
-    │   └─▶ floatatom #49  (inlet 0: Wert)  … bereits oben
     ├─▶ << #12  (inlet 1: Stellen)
-    │   └─▶ floatatom #11  (inlet 0: Wert)  … bereits oben
     ├─▶ >> #13  (inlet 1: Stellen)
-    │   └─▶ floatatom #51  (inlet 0: Wert)  … bereits oben
     ├─▶ > #5  (inlet 1: Vergleichswert (kalt))
-    │   └─▶ tgl #72  (inlet 0: 0/1)  … bereits oben
     ├─▶ >= #6  (inlet 1: Vergleichswert (kalt))
-    │   └─▶ tgl #74  (inlet 0: 0/1)  … bereits oben
     ├─▶ == #7  (inlet 1: Vergleichswert (kalt))
-    │   └─▶ tgl #75  (inlet 0: 0/1)  … bereits oben
     ├─▶ != #14  (inlet 1: Vergleichswert (kalt))
-    │   └─▶ tgl #77  (inlet 0: 0/1)  … bereits oben
     ├─▶ <= #8  (inlet 1: Vergleichswert (kalt))
-    │   └─▶ tgl #76  (inlet 0: 0/1)  … bereits oben
     └─▶ < #0  (inlet 1: Vergleichswert (kalt))
-        └─▶ tgl #73  (inlet 0: 0/1)  … bereits oben
 
 floatatom #27
-└─▶ t b f #29  (inlet 0: Wert)
-    ├─▶ mod #30  (inlet 0: Wert (heiß))
-    │   └─▶ floatatom #25  (inlet 0: Wert)
-    ├─▶ div #28  (inlet 0: Wert (heiß))
-    │   └─▶ floatatom #26  (inlet 0: Wert)
-    ├─▶ mod #30  (inlet 1: Teiler (kalt))
-    │   └─▶ floatatom #25  (inlet 0: Wert)  … bereits oben
-    └─▶ div #28  (inlet 1: Divisor (kalt))
-        └─▶ floatatom #26  (inlet 0: Wert)  … bereits oben
-
-floatatom #33
-├─▶ & #3  (inlet 0: Wert A)
-│   └─▶ floatatom #50  (inlet 0: Wert)  … bereits oben
-├─▶ | #4  (inlet 0: Wert A)
-│   └─▶ floatatom #49  (inlet 0: Wert)  … bereits oben
-├─▶ << #12  (inlet 0: Wert)
-│   └─▶ floatatom #11  (inlet 0: Wert)  … bereits oben
-├─▶ >> #13  (inlet 0: Wert)
-│   └─▶ floatatom #51  (inlet 0: Wert)  … bereits oben
-├─▶ > #5  (inlet 0: Wert (heiß))
-│   └─▶ tgl #72  (inlet 0: 0/1)  … bereits oben
-├─▶ >= #6  (inlet 0: Wert (heiß))
-│   └─▶ tgl #74  (inlet 0: 0/1)  … bereits oben
-├─▶ == #7  (inlet 0: Wert (heiß))
-│   └─▶ tgl #75  (inlet 0: 0/1)  … bereits oben
-├─▶ <= #8  (inlet 0: Wert (heiß))
-│   └─▶ tgl #76  (inlet 0: 0/1)  … bereits oben
-├─▶ < #0  (inlet 0: Wert (heiß))
-│   └─▶ tgl #73  (inlet 0: 0/1)  … bereits oben
-└─▶ != #14  (inlet 0: Wert (heiß))
-    └─▶ tgl #77  (inlet 0: 0/1)  … bereits oben
-
-floatatom #40
-├─▶ div #28  (inlet 0: Wert (heiß))
-│   └─▶ floatatom #26  (inlet 0: Wert)  … bereits oben
-└─▶ mod #30  (inlet 0: Wert (heiß))
-    └─▶ floatatom #25  (inlet 0: Wert)  … bereits oben
-
-tgl #44
-├─▶ && #1  (inlet 0: Wert A)
 ```
 
-_(Darstellung gekürzt — der Patch hat mehr als 90 Kanten)_
-
-## Objekte
-
-- `<` ×3
-- `&&` ×3
-- `||` ×3
-- `&` ×3
-- `|` ×3
-- `>` ×3
-- `>=` ×3
-- `==` ×3
-- `<=` ×3
-- `5 0 0 0 - - - 0` ×2
-- `t b f` ×3
-- `7 0 0 0 - - - 0`
-- `<<` ×3
-- `>>` ×3
-- `!=` ×3
-- `== 0`
-- `< 5`
-- `div` ×3
-- `mod` ×3
-- `4 0 0 0 - - - 0` ×11
-- `+`
-- `div 3`
-- `expr`
-- `sin`
-- `tgl 19 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000 0 1` ×12
-- `%`
-- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
-- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #9f9f9f #000000 0`
-- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENT: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 550 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0`
-- `cnv 1 620 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `abs`
-- `>~`
+_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
 

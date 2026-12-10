@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/set-dsp-tgl.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/set-dsp-tgl.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 16 |
-| Verbindungen | 9 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 2 |
+_16 Objekte · 9 Verbindungen · Tiefe 1 · 2 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -40,20 +33,4 @@ receive pd-dsp-stopped
 bng
 └─▶ Unterpatch  (inlet 0: je nach Inhalt)
 ```
-
-## Objekte
-
-- `set 0`
-- `set 1`
-- `s \$0-set-tgl`
-- `r \$0-tgl`
-- `outlet`
-- `tgl 20 0 \$0-tgl \$0-set-tgl empty 0 -10 0 12 #dfdfdf #000000 #000000 0 1`
-- `inlet`
-- `pdcontrol`
-- `dir`
-- `\; pd open pd-messages.pd \$1`
-- `receive pd-dsp-started`
-- `receive pd-dsp-stopped`
-- `bng 21 250 50 0 empty empty empty 0 -10 0 12 #dfdfdf #000000 #000000`
 

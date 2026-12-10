@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 4.data.structures · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/4.data.structures/osc-voice.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/4.data.structures/osc-voice.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 38 |
-| Verbindungen | 41 |
-| Verschachtelungstiefe | 0 |
-| Canvas-Ebenen | 1 |
+_38 Objekte · 41 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -48,14 +41,10 @@ inlet
             │           └─▶ change  (inlet 0: Wert)
             │               └─▶ sel 1  (inlet 0: Wert)
             ├─▶ element trace-template partial  (inlet 1: Index)
-            │   └─▶ get point-template y amp  (inlet 0: Zeiger)  … bereits oben
             ├─▶ getsize trace-template partial  (inlet 0: Zeiger)
             │   ├─▶ - 1  (inlet 0: Wert (heiß))
             │   │   └─▶ moses  (inlet 1: Schwelle (kalt))
-            │   │       ├─▶ element trace-template partial  (inlet 0: Zeiger)  … bereits oben
-            │   │       └─▶ msg „0“ #37  (inlet 0: Bang löst Ausgabe aus)  … bereits oben
             │   └─▶ >=  (inlet 1: Vergleichswert (kalt))
-            │       └─▶ change  (inlet 0: Wert)  … bereits oben
             └─▶ get trace-template y  (inlet 0: Zeiger)
                 └─▶ +  (inlet 1: Summand (kalt))
                     └─▶ mtof  (inlet 0: MIDI-Note)
@@ -64,59 +53,9 @@ inlet
 
 r osc-tick
 └─▶ f  (inlet 0: setzen und ausgeben (heiß))
-    ├─▶ + 1  (inlet 0: Wert (heiß))  … bereits oben
-    ├─▶ moses  (inlet 0: Wert)  … bereits oben
-    └─▶ >=  (inlet 0: Wert (heiß))  … bereits oben
 
 r osc-speed
-└─▶ pack float float  (inlet 1: Wert 2 (kalt))
-    └─▶ line~  (inlet 0: Zielwert)
-        └─▶ *~  (inlet 1: Faktor)
-            └─▶ outlet~  (inlet 0: Audiosignal)
-
-r osc-stop #32
-└─▶ msg „0“ #33  (inlet 0: Bang löst Ausgabe aus)
-    └─▶ moses  (inlet 1: Schwelle (kalt))
-        ├─▶ element trace-template partial  (inlet 0: Zeiger)  … bereits oben
-        └─▶ msg „0“ #37  (inlet 0: Bang löst Ausgabe aus)  … bereits oben
-
-r osc-stop #36
-└─▶ msg „0 10“  (inlet 0: Bang löst Ausgabe aus)
-    └─▶ line~  (inlet 0: Zielwert)
-        └─▶ *~  (inlet 1: Faktor)  … bereits oben
 ```
 
-## Objekte
-
-- `element trace-template partial`
-- `getsize trace-template partial`
-- `line~`
-- `inlet`
-- `dbtorms`
-- `mtof`
-- `*~`
-- `f`
-- `+ 1`
-- `moses`
-- `get point-template y amp`
-- `0` ×3
-- `r osc-tick`
-- `get trace-template y`
-- `+`
-- `osc~`
-- `r osc-speed`
-- `- 1`
-- `>=`
-- `sel 1`
-- `route 1`
-- `s osc-noteoff`
-- `unpack float pointer`
-- `float`
-- `trigger bang pointer, f 40`
-- `outlet~`
-- `pack f 0`
-- `change`
-- `pack float float`
-- `r osc-stop` ×2
-- `0 10`
+_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
 

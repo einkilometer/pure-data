@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/trigger-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/trigger-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 97 |
-| Verbindungen | 48 |
-| Verschachtelungstiefe | 2 |
-| Canvas-Ebenen | 4 |
+_97 Objekte · 48 Verbindungen · Tiefe 2 · 4 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -58,10 +51,8 @@ floatatom #4
     ├─▶ msg „10“  (inlet 0: Bang löst Ausgabe aus)
     │   └─▶ -  (inlet 0: Wert (heiß))
     │       └─▶ *  (inlet 1: Faktor (kalt))
-    │           └─▶ floatatom #9  (inlet 0: Wert)  … bereits oben
     └─▶ floatatom #24  (inlet 0: Wert)
         └─▶ -  (inlet 1: Subtrahend (kalt))
-            └─▶ *  (inlet 1: Faktor (kalt))  … bereits oben
 
 bng #10
 └─▶ trigger bang bang bang  (inlet 0: Wert)
@@ -86,105 +77,7 @@ floatatom #28
     │   ├─▶ bng #74  (inlet 0: beliebige Nachricht → Bang)
     │   └─▶ listbox #29  (inlet 0: Liste)
     │       └─▶ print [t l b]  (inlet 0: beliebige Nachricht)
-    └─▶ bng #69  (inlet 0: beliebige Nachricht → Bang)
-        └─▶ print [t l b]  (inlet 0: beliebige Nachricht)
-
-msg „symbol a“ #30
-└─▶ trigger list bang  (inlet 0: Wert)
-    ├─▶ route bang, f 5  (inlet 0: Liste)  … bereits oben
-    └─▶ bng #69  (inlet 0: beliebige Nachricht → Bang)  … bereits oben
-
-msg „1 2 3“ #31
-└─▶ trigger list bang  (inlet 0: Wert)
-    ├─▶ route bang, f 5  (inlet 0: Liste)  … bereits oben
-    └─▶ bng #69  (inlet 0: beliebige Nachricht → Bang)  … bereits oben
-
-msg „list a b c“ #32
-└─▶ trigger list bang  (inlet 0: Wert)
-    ├─▶ route bang, f 5  (inlet 0: Liste)  … bereits oben
-    └─▶ bng #69  (inlet 0: beliebige Nachricht → Bang)  … bereits oben
-
-floatatom #33
-└─▶ trigger anything bang  (inlet 0: Wert)
-    ├─▶ print [t a b]  (inlet 0: beliebige Nachricht)
-    └─▶ print [t a b]  (inlet 0: beliebige Nachricht)  … bereits oben
-
-msg „symbol a“ #34
-└─▶ trigger anything bang  (inlet 0: Wert)
-    ├─▶ print [t a b]  (inlet 0: beliebige Nachricht)  … bereits oben
-    └─▶ print [t a b]  (inlet 0: beliebige Nachricht)  … bereits oben
-
-msg „1 2 3“ #35
-└─▶ trigger anything bang  (inlet 0: Wert)
-    ├─▶ print [t a b]  (inlet 0: beliebige Nachricht)  … bereits oben
-    └─▶ print [t a b]  (inlet 0: beliebige Nachricht)  … bereits oben
-
-msg „list a b c“ #36
-└─▶ trigger anything bang  (inlet 0: Wert)
-    ├─▶ print [t a b]  (inlet 0: beliebige Nachricht)  … bereits oben
-    └─▶ print [t a b]  (inlet 0: beliebige Nachricht)  … bereits oben
-
-msg „dog my cats“
-└─▶ trigger anything bang  (inlet 0: Wert)
-    ├─▶ print [t a b]  (inlet 0: beliebige Nachricht)  … bereits oben
-    └─▶ print [t a b]  (inlet 0: beliebige Nachricht)  … bereits oben
-
-floatatom #49
-└─▶ t b f  (inlet 0: Wert)
-    ├─▶ pack f f  (inlet 0: Wert 1 (heiß, löst Ausgabe aus))
-    │   └─▶ listbox #48  (inlet 0: Liste)
-    └─▶ pack f f  (inlet 1: Wert 2 (kalt))
 ```
 
-_(Darstellung gekürzt — der Patch hat mehr als 90 Kanten)_
-
-## Objekte
-
-- `trigger` ×2
-- `t` ×3
-- `5 0 0 0 - - - 0` ×7
-- `trigger float bang float`
-- `10`
-- `-`
-- `*`
-- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000` ×5
-- `trigger bang bang bang`
-- `print 1st`
-- `print 2nd`
-- `print 3rd`
-- `t f b s l a p`
-- `trigger float bang symbol list anything pointer`
-- `1 2 3` ×3
-- `t l f`
-- `list a b c` ×3
-- `t l s`
-- `unpack`
-- `4 0 0 0 - - - 0`
-- `6 0 0 0 - - - 0`
-- `symbol a` ×2
-- `dog my cats`
-- `trigger list bang`
-- `trigger anything bang`
-- `print [t a b]`
-- `print [t l b]`
-- `t b b`
-- `t b f`
-- `11 0 0 0 - - - 0`
-- `7 0 0 0 - - - 0` ×4
-- `pack f f`
-- `bang`
-- `bng 17 250 50 0 empty empty empty 17 7 0 10 #fcfcfc #000000 #000000`
-- `inlet`
-- `pdcontrol`
-- `dir`
-- `\; pd open 01.introduction.pd \$1/../4.data.structures`
-- `cnv 1 640 1 empty empty empty 8 12 0 13 #000000 #000000 0`
-- `cnv 5 575 5 empty empty INLET: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 575 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 575 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 575 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 575 1 empty empty n: 8 12 0 13 #7c7c7c #000000 0`
-- `cnv 1 1100 1 empty empty empty 8 12 0 13 #000000 #000000 0`
-- `cnv 1 1 73 empty empty empty 8 12 0 13 #000000 #000000 0`
-- `route bang, f 5`
+_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
 

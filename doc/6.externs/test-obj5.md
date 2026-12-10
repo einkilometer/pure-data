@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 6.externs · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/6.externs/test-obj5.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/6.externs/test-obj5.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 2 |
-| Verbindungen | 1 |
-| Verschachtelungstiefe | 0 |
-| Canvas-Ebenen | 1 |
+_2 Objekte · 1 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -28,9 +21,4 @@ Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, 
 msg „rats 4 5 6 tara tara boum boum“
 └─▶ obj5 1 2 3 cis boom bah  (inlet 0: Wert)
 ```
-
-## Objekte
-
-- `obj5 1 2 3 cis boom bah`
-- `rats 4 5 6 tara tara boum boum`
 

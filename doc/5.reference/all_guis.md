@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/all_guis.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/all_guis.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 30 |
-| Verbindungen | 0 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 3 |
+_30 Objekte · 0 Verbindungen · Tiefe 1 · 3 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -41,17 +34,4 @@ Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, 
 ```text
 (keine Quellen mit ausgehenden Kanten gefunden)
 ```
-
-## Objekte
-
-- `bng 19 250 50 0 empty empty empty -8 -12 0 12 #fcfcfc #000000 #0400fc`
-- `tgl 19 1.04858e+06 empty empty empty -6 -11 0 12 #fcfcfc #000000 #0400fc 0 1`
-- `vu 15 160 empty empty -4 -16 0 12 #202020 #000000 1 0`
-- `cnv 60 100 60 empty empty empty 2 -12 0 12 #dcdcdc #0400fc 1.04858e+06`
-- `nbx 5 18 -1e+37 1e+37 0 0 empty empty empty 1 -13 0 12 #fcfcfc #000000 #0400fc 0 256`
-- `10 0 0 0 - - - 0`
-- `5 0 0 0 - - - 0`
-- `20 0 0 0 - - - 0`
-- `vsl 19 162 0 127 0 0 empty empty empty 0 -9 0 12 #fcfcfc #000000 #000000 0 1`
-- `vradio 19 1 0 8 empty empty empty 0 -10 0 12 #fcfcfc #000000 #000000 0`
 

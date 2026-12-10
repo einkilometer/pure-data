@@ -116,7 +116,7 @@ def build(pd_path):
     return labels, class_of, out_edges, in_edges
 
 
-def render(pd_path, include_classes=True):
+def render(pd_path, include_classes=True, max_lines=MAX_LINES, no_repeats=False):
     built = build(pd_path)
     if built is None:
         return "## Ablauf\n\n_(nicht erzeugt: `.json` neben dem Patch fehlt — erst `pd-externals-to-json.sh` laufen lassen)_\n"
@@ -128,6 +128,7 @@ def render(pd_path, include_classes=True):
 
     printed = set()
     truncated = False
+    limit = max_lines
 
     def walk(node, prefix, depth, path):
         nonlocal truncated
@@ -135,7 +136,7 @@ def render(pd_path, include_classes=True):
         for n, (dst, dst_in) in enumerate(kids):
             if truncated:
                 return
-            if len(lines) >= MAX_LINES:
+            if len(lines) >= limit:
                 truncated = True
                 return
             last = (n == len(kids) - 1)
@@ -143,9 +144,10 @@ def render(pd_path, include_classes=True):
             cls = class_of.get(dst, "")
             sem = inlet_text(cls, dst_in)
             tag = f"  (inlet {dst_in}" + (f": {sem}" if sem else "") + ")"
-            mark = ""
-            if (node, dst, dst_in) in printed:
-                mark = "  … bereits oben"
+            wiederholt = (node, dst, dst_in) in printed
+            if wiederholt and no_repeats:
+                continue           # Kante steht schon oben — kein eigener Chunk dafür
+            mark = "  … bereits oben" if wiederholt else ""
             printed.add((node, dst, dst_in))
             lines.append(f"{prefix}{branch} {labels.get(dst, dst)}{tag}{mark}")
             if not mark and depth < MAX_DEPTH and dst not in path:
@@ -154,7 +156,7 @@ def render(pd_path, include_classes=True):
     sources = [i for i in sorted(labels) if i not in in_edges
                and class_of.get(i) != "text" and out_edges.get(i)]
     for src in sources:
-        if len(lines) >= MAX_LINES:
+        if len(lines) >= limit:
             truncated = True
             break
         lines.append("")
@@ -166,7 +168,7 @@ def render(pd_path, include_classes=True):
     lines.append("```")
     if truncated:
         lines.append("")
-        lines.append(f"_(Darstellung gekürzt — der Patch hat mehr als {MAX_LINES} Kanten)_")
+        lines.append(f"_(Darstellung gekürzt — der Patch hat mehr als {limit} Kanten)_")
 
     if not include_classes:
         return "\n".join(lines) + "\n"
@@ -186,10 +188,20 @@ def main(argv):
     # Optionen sind keine Pfade: alles, was nicht mit '-' beginnt, ist der Patch
     args = [a for a in argv[1:] if not a.startswith("-")]
     if not args:
-        print("Aufruf: pd-trace.py <patch.pd> [--no-classes]", file=sys.stderr)
+        print("Aufruf: pd-trace.py <patch.pd> [--no-classes] [--no-repeats] [--max-lines N]",
+              file=sys.stderr)
         return 2
     include_classes = "--no-classes" not in argv
-    sys.stdout.write(render(args[0], include_classes=include_classes))
+    no_repeats = "--no-repeats" in argv
+    max_lines = MAX_LINES
+    if "--max-lines" in argv:
+        try:
+            max_lines = int(argv[argv.index("--max-lines") + 1])
+        except (IndexError, ValueError):
+            print("--max-lines braucht eine Zahl", file=sys.stderr)
+            return 2
+    sys.stdout.write(render(args[0], include_classes=include_classes,
+                            max_lines=max_lines, no_repeats=no_repeats))
     return 0
 
 

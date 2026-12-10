@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/osc~-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/osc~-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 54 |
-| Verbindungen | 9 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 4 |
+_54 Objekte · 9 Verbindungen · Tiefe 1 · 4 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -51,13 +44,9 @@ floatatom
 
 msg „0“
 └─▶ osc~ 440  (inlet 1)
-    ├─▶ output~  (inlet 0: Signal)  … bereits oben
-    └─▶ tabwrite~ \$0-osc  (inlet 0: Start-Bang)  … bereits oben
 
 msg „0.5“
 └─▶ osc~ 440  (inlet 1)
-    ├─▶ output~  (inlet 0: Signal)  … bereits oben
-    └─▶ tabwrite~ \$0-osc  (inlet 0: Start-Bang)  … bereits oben
 
 sig~ 440
 └─▶ osc~ #13  (inlet 0: Frequenz)
@@ -66,32 +55,4 @@ loadbang
 └─▶ metro 100  (inlet 0: Start/Stopp (ungleich 0 startet))
     └─▶ tabwrite~ \$0-osc  (inlet 0: Start-Bang)
 ```
-
-## Objekte
-
-- `5 0 0 0 - - - 0`
-- `cos~`
-- `tabread4~`
-- `osc~` ×3
-- `phasor~`
-- `output~` ×2
-- `osc~ 440` ×2
-- `0`
-- `0.5`
-- `sig~ 440`
-- `declare -stdpath ./`
-- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENT: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 550 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0`
-- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #7c7c7c #000000 0`
-- `cnv 1 550 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `tabosc4~`
-- `cnv 19 198 98 empty empty empty 20 12 0 12 #e0e0e0 #404040 0`
-- `\; pd compatibility 0.54`
-- `\; pd compatibility 0.55`
-- `tabwrite~ \$0-osc`
-- `metro 100`
-- `loadbang`
 

@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/tabread~-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/tabread~-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 109 |
-| Verbindungen | 39 |
-| Verschachtelungstiefe | 2 |
-| Canvas-Ebenen | 10 |
+_109 Objekte · 39 Verbindungen · Tiefe 2 · 10 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -61,7 +54,6 @@ floatatom [0–10]
 
 msg „set tabread-ex“
 └─▶ tabread~ tabread-ex  (inlet 0: Index (Signal))
-    └─▶ snapshot~  (inlet 0: Signal)  … bereits oben
 
 set-dsp-tgl
 └─▶ msg „; pd dsp \$1“  (inlet 0: Bang löst Ausgabe aus)
@@ -72,64 +64,8 @@ loadbang
 
 r bang
 └─▶ snapshot~  (inlet 0: Signal)
-    └─▶ floatatom  (inlet 0: Wert)  … bereits oben
 
 msg „set“
 └─▶ tabread~ tabread-ex  (inlet 0: Index (Signal))
-    └─▶ snapshot~  (inlet 0: Signal)  … bereits oben
 ```
-
-## Objekte
-
-- `snapshot~` ×3
-- `sig~`
-- `6 0 10 0 - - - 0` ×2
-- `6 0 0 0 - - - 0` ×3
-- `tabwrite~`
-- `tabread`
-- `tabwrite`
-- `tabsend~`
-- `tabreceive~`
-- `tabplay~`
-- `tabread~` ×3
-- `tabread4~`
-- `tabread4`
-- `set tabread-ex`
-- `tabread~ tabread-ex`
-- `loadbang` ×5
-- `\; tabread-ex resize 10 \; tabread-ex bounds 0 5.2 10 -0.2 \; tabread-ex xlabel -0.4 0 1 2 3 4 5 6 7 8 9 \; tabread-ex ylabel -0.3 0 1 2 3 4 5 \; tabread-ex 0 1 4 2 0 4 1 3 4 2 5`
-- `f \$0`
-- `set \$1`
-- `symbol \$0-x`
-- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000`
-- `4 0 9 0 - - - 0`
-- `array define \$0-x 10`
-- `\; \$1-x 0 1 0 -1 0 1 0 -1 0 1 0`
-- `metro 200` ×2
-- `cnv 5 550 5 empty empty INLET: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENT: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 800 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `inlet`
-- `pdcontrol`
-- `dir`
-- `pack s s`
-- `\; pd open \$1 \$2`
-- `makefilename %s/../2.control.examples`
-- `15.array.pd`
-- `16.more.arrays.pd`
-- `\; pd dsp \$1` ×2
-- `set-dsp-tgl` ×2
-- `s bang`
-- `r bang` ×2
-- `cnv 19 298 148 empty empty empty 20 12 0 12 #e0e0e0 #404040 0`
-- `tabread~ array77 array88`
-- `set array88 array77`
-- `cnv 19 198 98 empty empty empty 20 12 0 12 #e0e0e0 #404040 0` ×2
-- `22 0 0 0 - - - 0`
-- `set array77`
-- `set array77 array88 array77`
-- `sig~ 0 0`
-- `set`
 

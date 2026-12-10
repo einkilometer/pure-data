@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/lop~-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/lop~-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 49 |
-| Verbindungen | 10 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 3 |
+_49 Objekte · 10 Verbindungen · Tiefe 1 · 3 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -46,40 +39,9 @@ msg „clear“
 
 noise~
 └─▶ lop~ 100  (inlet 0: Signal)
-    └─▶ output~  (inlet 0: Signal)  … bereits oben
 
 hsl
 └─▶ floatatom  (inlet 0: Wert)
     └─▶ lop~ 100  (inlet 1: Grenzfrequenz)
-        └─▶ output~  (inlet 0: Signal)  … bereits oben
 ```
-
-## Objekte
-
-- `8 0 0 0 - - - 0`
-- `lop~` ×3
-- `clear`
-- `hip~`
-- `bp~`
-- `vcf~`
-- `bob~`
-- `noise~` ×2
-- `output~` ×2
-- `lop~ 100`
-- `biquad~`
-- `slop~, f 7`
-- `cpole~, f 7`
-- `fexpr~`
-- `cnv 1 560 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `cnv 5 450 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 450 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 450 2 empty empty ARGUMENT: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 450 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 450 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0`
-- `cnv 1 450 1 empty empty 1st: 8 12 0 13 #7c7c7c #000000 0`
-- `hsl 169 18 100 5000 0 0 empty empty empty -2 -10 0 12 #dfdfdf #000000 #000000 0 1`
-- `declare -stdpath ./`
-- `*~ 1000`
-- `+~ 1200`
-- `osc~ 2`
 

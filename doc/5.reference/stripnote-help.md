@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/stripnote-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/stripnote-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 36 |
-| Verbindungen | 7 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 2 |
+_36 Objekte · 7 Verbindungen · Tiefe 1 · 2 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -47,31 +40,8 @@ msg „34.5 67.8“
 
 msg „70 127“
 └─▶ stripnote, f 11  (inlet 0: Note)
-    ├─▶ floatatom #8  (inlet 0: Wert)  … bereits oben
-    └─▶ floatatom #9  (inlet 0: Wert)  … bereits oben
 
 msg „70 0“
 └─▶ stripnote, f 11  (inlet 0: Note)
-    ├─▶ floatatom #8  (inlet 0: Wert)  … bereits oben
-    └─▶ floatatom #9  (inlet 0: Wert)  … bereits oben
 ```
-
-## Objekte
-
-- `print x1`
-- `print x2`
-- `stripnote, f 11`
-- `34.5 67.8`
-- `makenote`
-- `stripnote` ×2
-- `5 0 0 0 - - - 0` ×2
-- `70 127`
-- `70 0`
-- `cnv 5 500 5 empty empty INLET: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 500 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 500 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
-- `cnv 1 500 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0` ×2
-- `cnv 1 500 1 empty empty 1st: 8 12 0 13 #7c7c7c #000000 0` ×2
-- `cnv 5 500 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 490 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
 

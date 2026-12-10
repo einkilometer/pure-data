@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 3.audio.examples · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/3.audio.examples/filter-graph2.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/3.audio.examples/filter-graph2.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 59 |
-| Verbindungen | 57 |
-| Verschachtelungstiefe | 0 |
-| Canvas-Ebenen | 1 |
+_59 Objekte · 57 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -69,76 +62,14 @@ inlet
     │   │           │       └─▶ msg „1“  (inlet 0: Bang löst Ausgabe aus)
     │   │           └─▶ symbol  (inlet 0: Symbol)
     │   │               └─▶ sel symbol, f 11  (inlet 1)
-    │   │                   ├─▶ msg „0“  (inlet 0: Bang löst Ausgabe aus)  … bereits oben
-    │   │                   └─▶ msg „1“  (inlet 0: Bang löst Ausgabe aus)  … bereits oben
     │   └─▶ b  (inlet 0: beliebige Nachricht → Bang)
     │       ├─▶ butterworth3~ 80 100000 0 #6  (inlet 4)
     │       │   └─▶ snapshot~ #5  (inlet 0: Signal)
-    │       │       ├─▶ expr sqrt($f1*$f1 + $f2*$f2)/$f3  (inlet 1: variabler Eingang 2)  … bereits oben
-    │       │       └─▶ * -1  (inlet 0: Wert (heiß))  … bereits oben
     │       └─▶ butterworth3~ 80 100000 0 #53  (inlet 4)
     │           └─▶ snapshot~ #4  (inlet 0: Signal)
-    │               └─▶ t f f b  (inlet 0: Wert)  … bereits oben
     └─▶ expr 10000/$f1  (inlet 0: variabler Eingang 1)
         └─▶ floatatom #55  (inlet 0: Wert)
-            ├─▶ butterworth3~ 80 100000 0 #53  (inlet 1: Frequenz)
-            │   └─▶ snapshot~ #4  (inlet 0: Signal)  … bereits oben
-            └─▶ butterworth3~ 80 100000 0 #6  (inlet 1: Frequenz)
-                └─▶ snapshot~ #5  (inlet 0: Signal)  … bereits oben
-
-inlet~ #18
-├─▶ *~ #0  (inlet 0: Signal)
-│   └─▶ butterworth3~ 80 100000 0 #53  (inlet 0: Signal)
-│       └─▶ snapshot~ #4  (inlet 0: Signal)  … bereits oben
-└─▶ env~ 2048  (inlet 0: Signal)
-    └─▶ f #28  (inlet 1: nur setzen, ohne Ausgabe (kalt))
-        └─▶ dbtopow  (inlet 0: dB)
-            └─▶ expr sqrt($f1*$f1 + $f2*$f2)/$f3  (inlet 2)
-                └─▶ t f b #24  (inlet 0: Wert)  … bereits oben
-
-inlet~ #19
-└─▶ *~ #1  (inlet 0: Signal)
-    └─▶ butterworth3~ 80 100000 0 #6  (inlet 0: Signal)
-        └─▶ snapshot~ #5  (inlet 0: Signal)  … bereits oben
-
-inlet~ #20
-├─▶ *~ #1  (inlet 1: Faktor)
-│   └─▶ butterworth3~ 80 100000 0 #6  (inlet 0: Signal)  … bereits oben
-└─▶ *~ #0  (inlet 1: Faktor)
-    └─▶ butterworth3~ 80 100000 0 #53  (inlet 0: Signal)  … bereits oben
 ```
 
-## Objekte
-
-- `*~` ×2
-- `t b b` ×2
-- `atan2`
-- `snapshot~` ×2
-- `butterworth3~ 80 100000 0` ×2
-- `inlet`
-- `expr $f1 + 6.283 * ($f1 < -0.01)`
-- `t b f b`
-- `symbol \$2`
-- `symbol`
-- `0`
-- `1`
-- `sel symbol, f 11`
-- `5 0 0 0 - - - 0` ×2
-- `f` ×3
-- `inlet~` ×3
-- `spigot`
-- `t f b` ×2
-- `tabwrite \$1`
-- `tabwrite \$2`
-- `env~ 2048`
-- `t f f b`
-- `dbtopow`
-- `expr sqrt($f1*$f1 + $f2*$f2)/$f3`
-- `sel 0`
-- `- 1`
-- `unpack`
-- `expr 10000/$f1`
-- `swap`
-- `* -1`
-- `b`
+_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
 

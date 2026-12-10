@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/phasor~-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/phasor~-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 53 |
-| Verbindungen | 9 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 3 |
+_53 Objekte · 9 Verbindungen · Tiefe 1 · 3 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -54,11 +47,9 @@ floatatom [-100–100]
 
 msg „0“
 └─▶ phasor~ 21  (inlet 1)
-    └─▶ tabwrite~ \$0-phasor  (inlet 0: Start-Bang)  … bereits oben
 
 msg „0.5“
 └─▶ phasor~ 21  (inlet 1)
-    └─▶ tabwrite~ \$0-phasor  (inlet 0: Start-Bang)  … bereits oben
 
 sig~ 440
 └─▶ phasor~ #15  (inlet 0: Frequenz)
@@ -71,29 +62,4 @@ loadbang
 set-dsp-tgl
 └─▶ msg „; pd dsp \$1“  (inlet 0: Bang löst Ausgabe aus)
 ```
-
-## Objekte
-
-- `5 -100 100 0 - - - 0`
-- `phasor~` ×3
-- `osc~`
-- `cos~` ×2
-- `tabread4~`
-- `0`
-- `metro 100`
-- `0.5`
-- `sig~ 440`
-- `loadbang`
-- `\; pd dsp \$1`
-- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENT: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 550 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0`
-- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #7c7c7c #000000 0`
-- `cnv 1 550 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `set-dsp-tgl`
-- `phasor~ 21`
-- `cnv 19 198 98 empty empty empty 20 12 0 12 #e0e0e0 #404040 0`
-- `tabwrite~ \$0-phasor`
 

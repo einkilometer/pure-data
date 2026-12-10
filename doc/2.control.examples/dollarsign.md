@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 2.control.examples · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/2.control.examples/dollarsign.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/2.control.examples/dollarsign.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 24 |
-| Verbindungen | 10 |
-| Verschachtelungstiefe | 0 |
-| Canvas-Ebenen | 1 |
+_24 Objekte · 10 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -57,20 +50,4 @@ bng
 └─▶ float \$0  (inlet 0: setzen und ausgeben (heiß))
     └─▶ msg „; \$1-d 10“  (inlet 0: Bang löst Ausgabe aus)
 ```
-
-## Objekte
-
-- `inlet` ×2
-- `s \$1-a`
-- `s \$1-b`
-- `s \$1-c`
-- `r \$1-c`
-- `5 0 0 0 - - - 0` ×6
-- `s here's-what-happens-if-you-dont`
-- `r here's-what-happens-if-you-dont`
-- `s \$0-d`
-- `r \$0-d`
-- `float \$0`
-- `\; \$1-d 10`
-- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000`
 

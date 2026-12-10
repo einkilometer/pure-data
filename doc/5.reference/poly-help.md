@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/poly-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/poly-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 117 |
-| Verbindungen | 67 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 4 |
+_117 Objekte · 67 Verbindungen · Tiefe 1 · 4 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -75,103 +68,26 @@ msg „stop“
     │           │   └─▶ print v4  (inlet 0: beliebige Nachricht)
     │           └─▶ listbox #39  (inlet 0: Liste)
     ├─▶ pack f f f  (inlet 1: Wert 2 (kalt))
-    │   └─▶ listbox #7  (inlet 0: Liste)  … bereits oben
     └─▶ pack f f f  (inlet 2: Wert 3 (kalt))
-        └─▶ listbox #7  (inlet 0: Liste)  … bereits oben
 
 msg „clear“
 └─▶ poly 4 1  (inlet 0: Note)
-    ├─▶ pack f f f  (inlet 0: Wert 1 (heiß, löst Ausgabe aus))  … bereits oben
-    ├─▶ pack f f f  (inlet 1: Wert 2 (kalt))  … bereits oben
-    └─▶ pack f f f  (inlet 2: Wert 3 (kalt))  … bereits oben
 
 tgl #34
 └─▶ msg „steal \$1“  (inlet 0: Bang löst Ausgabe aus)
     └─▶ poly 4 1  (inlet 0: Note)
-        ├─▶ pack f f f  (inlet 0: Wert 1 (heiß, löst Ausgabe aus))  … bereits oben
-        ├─▶ pack f f f  (inlet 1: Wert 2 (kalt))  … bereits oben
-        └─▶ pack f f f  (inlet 2: Wert 3 (kalt))  … bereits oben
 
 floatatom [1–100]
 └─▶ msg „resize \$1“  (inlet 0: Bang löst Ausgabe aus)
     └─▶ poly 4 1  (inlet 0: Note)
-        ├─▶ pack f f f  (inlet 0: Wert 1 (heiß, löst Ausgabe aus))  … bereits oben
-        ├─▶ pack f f f  (inlet 1: Wert 2 (kalt))  … bereits oben
-        └─▶ pack f f f  (inlet 2: Wert 3 (kalt))  … bereits oben
 
 tgl #42
 └─▶ msg „81 \$1“  (inlet 0: Bang löst Ausgabe aus)
     └─▶ listbox #41  (inlet 0: Liste)
         └─▶ poly 4 1  (inlet 0: Note)
-            ├─▶ pack f f f  (inlet 0: Wert 1 (heiß, löst Ausgabe aus))  … bereits oben
-            ├─▶ pack f f f  (inlet 1: Wert 2 (kalt))  … bereits oben
-            └─▶ pack f f f  (inlet 2: Wert 3 (kalt))  … bereits oben
 
 tgl #43
-└─▶ msg „72 \$1“  (inlet 0: Bang löst Ausgabe aus)
-    └─▶ listbox #41  (inlet 0: Liste)
-        └─▶ poly 4 1  (inlet 0: Note)  … bereits oben
-
-tgl #44
-└─▶ msg „74 \$1“  (inlet 0: Bang löst Ausgabe aus)
-    └─▶ listbox #41  (inlet 0: Liste)
-        └─▶ poly 4 1  (inlet 0: Note)  … bereits oben
-
-tgl #45
-└─▶ msg „77 \$1“  (inlet 0: Bang löst Ausgabe aus)
-    └─▶ listbox #41  (inlet 0: Liste)
-        └─▶ poly 4 1  (inlet 0: Note)  … bereits oben
 ```
 
-## Objekte
-
-- `poly` ×2
-- `makenote`
-- `poly 4 1` ×2
-- `stop`
-- `clear`
-- `13 0 0 0 - - - 0` ×2
-- `pack f f f` ×2
-- `cnv 1 550 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `cnv 5 450 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 450 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 450 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 450 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 450 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0` ×2
-- `cnv 1 450 1 empty empty 1st: 8 12 0 13 #7c7c7c #000000 0` ×2
-- `cnv 1 450 1 empty empty 3rd: 8 12 0 13 #7c7c7c #000000 0`
-- `route 1 2 3 4, f 39`
-- `7 0 0 0 - - - 0` ×5
-- `print v1`
-- `print v2`
-- `print v3`
-- `print v4`
-- `output~` ×2
-- `declare -stdpath ./, f 11`
-- `clone -s 1 clone-abs-c 4`
-- `makenote 55 1500`
-- `60`
-- `62`
-- `65`
-- `69`
-- `5 0 0 0 - - - 0`
-- `notein` ×3
-- `resize \$1` ×2
-- `5 1 100 0 - - - 0` ×2
-- `clone`
-- `osc~`
-- `*~`
-- `mtof`
-- `pow~ 4`
-- `/ 127`
-- `line~`
-- `\$1 150`
-- `poly 1 1`
-- `tgl 19 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000 0 64` ×9
-- `72 \$1` ×2
-- `77 \$1` ×2
-- `81 \$1` ×2
-- `10 0 0 0 - - - 0` ×2
-- `74 \$1` ×2
-- `steal \$1`
+_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
 

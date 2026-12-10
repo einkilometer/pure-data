@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 2.control.examples · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/2.control.examples/sendnumber.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/2.control.examples/sendnumber.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 7 |
-| Verbindungen | 2 |
-| Verschachtelungstiefe | 0 |
-| Canvas-Ebenen | 1 |
+_7 Objekte · 2 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -32,10 +25,4 @@ inlet
 └─▶ float \$1  (inlet 0: setzen und ausgeben (heiß))
     └─▶ send \$2  (inlet 0: Nachricht)
 ```
-
-## Objekte
-
-- `inlet`
-- `float \$1`
-- `send \$2`
 

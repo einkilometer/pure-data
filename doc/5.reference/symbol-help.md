@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/symbol-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/symbol-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 52 |
-| Verbindungen | 12 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 2 |
+_52 Objekte · 12 Verbindungen · Tiefe 1 · 2 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -53,11 +46,9 @@ msg „symbol bar“
 
 symbolatom #7
 └─▶ symbol foo  (inlet 1)
-    └─▶ symbolatom #5  (inlet 0: Symbol)  … bereits oben
 
 msg „zorglub“
 └─▶ symbol foo  (inlet 0: Symbol)
-    └─▶ symbolatom #5  (inlet 0: Symbol)  … bereits oben
 
 symbolatom #11
 └─▶ symbol cis boom bah  (inlet 1)
@@ -66,44 +57,14 @@ symbolatom #11
 
 msg „symbol hey\\,\\ stop“
 └─▶ symbol cis boom bah  (inlet 0: Symbol)
-    └─▶ symbolatom #10  (inlet 0: Symbol)  … bereits oben
 
 bng #14
 └─▶ symbol cis boom bah  (inlet 0: Symbol)
-    └─▶ symbolatom #10  (inlet 0: Symbol)  … bereits oben
 
 msg „hi there“
 └─▶ symbol cis boom bah  (inlet 0: Symbol)
-    └─▶ symbolatom #10  (inlet 0: Symbol)  … bereits oben
 
 bng #32
 └─▶ symbol foo  (inlet 0: Symbol)
-    └─▶ symbolatom #5  (inlet 0: Symbol)  … bereits oben
 ```
-
-## Objekte
-
-- `symbol foo`
-- `symbol bar`
-- `10 0 0 0 - - - 0` ×2
-- `zorglub`
-- `16 0 0 0 - - - 0` ×2
-- `symbol cis\ boom\ bah`
-- `symbol hey\\\,\\\ stop`
-- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000` ×2
-- `print` ×2
-- `hi\ there`
-- `symbol` ×2
-- `float`
-- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
-- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #9f9f9f #000000 0`
-- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENT: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 550 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0`
-- `cnv 1 800 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `int`
-- `list store`
-- `makefilename`
-- `expr`
 

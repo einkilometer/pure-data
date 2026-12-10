@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/nbx-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/nbx-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 330 |
-| Verbindungen | 194 |
-| Verschachtelungstiefe | 4 |
-| Canvas-Ebenen | 22 |
+_330 Objekte · 194 Verbindungen · Tiefe 4 · 22 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -143,96 +136,9 @@ bng
 
 floatatom #4
 └─▶ nbx  (inlet 0: Wert)
-    └─▶ floatatom #0  (inlet 0: Wert)  … bereits oben
 
 floatatom #5
 └─▶ msg „set \$1“  (inlet 0: Bang löst Ausgabe aus)
     └─▶ nbx  (inlet 0: Wert)
-        └─▶ floatatom #0  (inlet 0: Wert)  … bereits oben
 ```
-
-## Objekte
-
-- `7 0 0 0 - - - 0`
-- `set \$1`
-- `bng 19 250 50 0 empty empty empty 8 -8 0 10 #dfdfdf #000000 #000000`
-- `print nbx`
-- `5 0 0 0 - - - 0` ×10
-- `nbx 5 18 -100 100 0 0 empty empty Number\ box 80 10 0 14 #dcdcdc #000000 #740000 0 256`
-- `nbx 5 18 -1e+37 1e+37 0 0 empty empty empty 0 -8 0 12 #fcfcfc #000000 #000000 0 256` ×2
-- `4 0 1000 0 - - - 0`
-- `t b f` ×21
-- `5 0 500 0 - - - 0`
-- `pos \$1 \$2`
-- `delta 1 0`
-- `delta -1 0`
-- `delta 0 1`
-- `delta 0 -1`
-- `delta 1 1`
-- `delta -1 -1`
-- `nbx 5 18 -1e+37 1e+37 0 0 empty empty empty 0 -8 0 12 #dfdfdf #000000 #000000 0 256` ×4
-- `pack 265 350`
-- `3 0 29 0 - - - 0` ×3
-- `color \$1 \$2 \$3` ×3
-- `pack 0 22 22, f 20`
-- `9 0 0 0 - - - 0` ×3
-- `t b s` ×2
-- `loadbang` ×6
-- `pack symbol symbol symbol` ×2
-- `list #ffffff #000000 #000000, f 7`
-- `nbx 5 24 0 127 0 0 empty empty Label 33 -13 0 20 #ffffff #000000 #000000 0 10` ×2
-- `vsl 15 128 0 255 0 0 empty empty empty 0 -9 0 10 #0800fc #fcfcfc #000000 0 1` ×6
-- `vsl 15 128 0 255 0 0 empty empty empty 0 -9 0 10 #00fc00 #000000 #000000 0 1` ×6
-- `pack s s s` ×2
-- `vsl 15 128 0 255 0 0 empty empty empty 0 -9 0 10 #fc0000 #000000 #000000 0 1` ×6
-- `makefilename %02x` ×9
-- `outlet` ×7
-- `symbol #\$1\$2\$3` ×3
-- `0` ×2
-- `set 255` ×2
-- `route set`
-- `expr -($f1 * 65536 + $f2 * 256 + $f3 + 1)` ×3
-- `255 255 255`
-- `color -1.67772e+07 -1 -1`
-- `inlet` ×3
-- `pack float -1 -1, f 24`
-- `list prepend set`
-- `list trim`
-- `t b a`
-- `4 1 20 0 - - - 0`
-- `4 10 150 0 - - - 0`
-- `size \$1 \$2`
-- `pack 5 18, f 11`
-- `init \$1`
-- `tgl 19 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000 0 1`
-- `print nbx-init`
-- `savestate`
-- `receive empty`
-- `send empty`
-- `receive \\\$0-nbx_rcv`
-- `send \\\$0-nbx_snd`
-- `s \$0-nbx_rcv`
-- `r \$0-nbx_snd`
-- `nbx 5 18 -1e+37 1e+37 0 0 \$0-nbx \$0-nbx empty 0 -8 0 12 #dfdfdf #000000 #000000 0 256`
-- `r \$0-nbx`
-- `s \$0-nbx`
-- `lin`
-- `log`
-- `nbx 5 22 20 20000 1 0 empty empty empty 0 -8 0 14 #dfdfdf #000000 #000000 0 256`
-- `log_height \$1`
-- `5 32 512 0 - - - 0`
-- `nbx 7 22 110 1760 1 0 empty empty empty 0 -8 0 14 #dfdfdf #000000 #000000 0 256`
-- `nbx 7 22 0.5 2 1 0 empty empty empty 0 -8 0 14 #dfdfdf #000000 #000000 0 256`
-- `hsl 162 19 0 127 0 0 empty empty empty -2 -10 0 12 #fcfcfc #000000 #000000 0 1`
-- `4 -127 0 0 - - - 0`
-- `5 0 127 0 - - - 0`
-- `range \$1 \$2`
-- `pack 0 127, f 11`
-- `nbx 5 18 0 127 0 0 empty empty empty 0 -8 0 12 #dfdfdf #000000 #000000 0 256`
-- `label \$1`
-- `4 0 3 0 - - - 0`
-- `5 5 50 0 - - - 0`
-- `label_font \$1 \$2`
-
-_… 28 weitere Objekt-Typen (siehe Rohtext/txt)_
 

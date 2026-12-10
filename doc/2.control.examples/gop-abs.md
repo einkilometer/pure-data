@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 2.control.examples · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/2.control.examples/gop-abs.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/2.control.examples/gop-abs.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 11 |
-| Verbindungen | 5 |
-| Verschachtelungstiefe | 0 |
-| Canvas-Ebenen | 1 |
+_11 Objekte · 5 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -37,15 +30,5 @@ loadbang
 └─▶ msg „args“  (inlet 0: Bang löst Ausgabe aus)
     └─▶ pdcontrol  (inlet 0: Befehl)
         └─▶ listbox  (inlet 0: Liste)
-            └─▶ outlet  (inlet 0: Wert)  … bereits oben
 ```
-
-## Objekte
-
-- `inlet`
-- `outlet`
-- `pdcontrol`
-- `args`
-- `loadbang`
-- `8 0 0 0 - - - 16`
 

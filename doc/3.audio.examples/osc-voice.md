@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 3.audio.examples · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/3.audio.examples/osc-voice.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/3.audio.examples/osc-voice.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 41 |
-| Verbindungen | 34 |
-| Verschachtelungstiefe | 0 |
-| Canvas-Ebenen | 1 |
+_41 Objekte · 34 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -51,10 +44,8 @@ r amp\$1
     │   │   └─▶ floatatom #18  (inlet 0: Wert)
     │   │       └─▶ s amp\$1  (inlet 0: Nachricht)
     │   └─▶ pack  (inlet 1: Wert 2 (kalt))
-    │       └─▶ line~ #1  (inlet 0: Zielwert)  … bereits oben
     └─▶ f 30  (inlet 0: setzen und ausgeben (heiß))
         └─▶ pack  (inlet 1: Wert 2 (kalt))
-            └─▶ line~ #1  (inlet 0: Zielwert)  … bereits oben
 
 r pit\$1
 └─▶ unpack  (inlet 0: Liste)
@@ -66,36 +57,10 @@ r pit\$1
     │               │   ├─▶ *~ #14  (inlet 0: Signal)
     │               │   │   └─▶ osc~  (inlet 0: Frequenz)
     │               │   └─▶ *~ #14  (inlet 1: Faktor)
-    │               │       └─▶ osc~  (inlet 0: Frequenz)  … bereits oben
     │               └─▶ *~ #13  (inlet 1: Faktor)
-    │                   ├─▶ *~ #14  (inlet 0: Signal)  … bereits oben
-    │                   └─▶ *~ #14  (inlet 1: Faktor)  … bereits oben
     ├─▶ msg „set \$1“ #21  (inlet 0: Bang löst Ausgabe aus)
     │   └─▶ floatatom #20  (inlet 0: Wert)
     │       └─▶ s pit\$1  (inlet 0: Nachricht)
     └─▶ line~ #0  (inlet 1: Dauer in ms)
-        ├─▶ *~ #13  (inlet 0: Signal)  … bereits oben
-        └─▶ *~ #13  (inlet 1: Faktor)  … bereits oben
 ```
-
-## Objekte
-
-- `line~` ×2
-- `*~` ×5
-- `dbtorms`
-- `t l b, f 8`
-- `pack`
-- `unpack`
-- `osc~`
-- `mtof`
-- `sqrt` ×4
-- `outlet~`
-- `5 0 0 0 - - - 0` ×2
-- `set \$1` ×2
-- `unpack f f`
-- `f 30`
-- `r amp\$1`
-- `s amp\$1`
-- `s pit\$1`
-- `r pit\$1`
 

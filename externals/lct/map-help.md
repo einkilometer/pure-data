@@ -6,14 +6,7 @@ Live Coding Toolkit for Pure Data (lct) · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/externals/lct/map-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/externals/lct/map-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 8 |
-| Verbindungen | 6 |
-| Verschachtelungstiefe | 0 |
-| Canvas-Ebenen | 1 |
+_8 Objekte · 6 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -34,25 +27,5 @@ ctlin 80
     └─▶ map 0 127 60 250  (inlet 0: Wert)
         └─▶ floatatom „Mapped“  (inlet 0: Wert)
             └─▶ tempo 84 0.25  (inlet 1: BPM (kalt))
-                └─▶ bng  (inlet 0: beliebige Nachricht → Bang)  … bereits oben
 ```
-
-**Beteiligte Klassen**
-
-- `bng` — Bang-Button (UI-Auslöser) · Inlets: 0: beliebige Nachricht → Bang
-- `ctlin` — empfängt MIDI-Controller · Inlets: —
-- `floatatom` — Zahlenfeld (Eingabe/Anzeige) · Inlets: 0: Wert
-- `map` — bildet einen Eingangsbereich auf einen Ausgangsbereich ab · Inlets: 0: Wert · 1: Eingang min · 2: Eingang max · 3: Ausgang min · 4: Ausgang max
-- `tempo` — Taktgeber: gibt einen gleichmäßigen Bang-Strom aus (BPM, Taktart) · Inlets: 0: Start/Stopp · 1: BPM (kalt) · 2: Taktart (kalt)
-- `tgl` — Toggle-Schalter (UI, 0/1) · Inlets: 0: 0/1
-
-## Objekte
-
-- `tgl 15 0 empty empty empty 17 7 0 10 #fcfcfc #000000 #000000`
-- `tempo 84 0.25`
-- `ctlin 80`
-- `5 0 0 1 MIDI\ value - - 0`
-- `5 0 0 1 Mapped\ value - - 0`
-- `map 0 127 60 250`
-- `bng 15 250 50 0 empty empty empty 17 7 0 10 #fcfcfc #000000`
 

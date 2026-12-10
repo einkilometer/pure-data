@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/swap-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/swap-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 42 |
-| Verbindungen | 12 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 2 |
+_42 Objekte · 12 Verbindungen · Tiefe 1 · 2 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -49,44 +42,17 @@ floatatom #1
 
 floatatom #2
 └─▶ swap 6.5, f 10  (inlet 1: Wert B)
-    ├─▶ floatatom #0  (inlet 0: Wert)  … bereits oben
-    └─▶ floatatom #8  (inlet 0: Wert)  … bereits oben
 
 floatatom #13
 └─▶ swap, f 6  (inlet 1: Wert B)
     ├─▶ -  (inlet 0: Wert (heiß))
     │   └─▶ floatatom #12  (inlet 0: Wert)
     └─▶ -  (inlet 1: Subtrahend (kalt))
-        └─▶ floatatom #12  (inlet 0: Wert)  … bereits oben
 
 floatatom #14
 └─▶ swap, f 6  (inlet 0: Wert A)
-    ├─▶ -  (inlet 0: Wert (heiß))  … bereits oben
-    └─▶ -  (inlet 1: Subtrahend (kalt))  … bereits oben
 
 bng
 └─▶ swap 6.5, f 10  (inlet 0: Wert A)
-    ├─▶ floatatom #0  (inlet 0: Wert)  … bereits oben
-    └─▶ floatatom #8  (inlet 0: Wert)  … bereits oben
 ```
-
-## Objekte
-
-- `6 0 0 0 - - - 0` ×2
-- `4 0 0 0 - - - 0` ×4
-- `swap` ×2
-- `swap 6.5, f 10`
-- `swap, f 6`
-- `-`
-- `5 0 0 0 - - - 0`
-- `print L`
-- `print R`
-- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENT: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 550 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0` ×2
-- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #7c7c7c #000000 0` ×2
-- `cnv 1 490 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000`
 

@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/binops-other-tilde-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/binops-other-tilde-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 133 |
-| Verbindungen | 69 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 3 |
+_133 Objekte · 69 Verbindungen · Tiefe 1 · 3 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -71,17 +64,13 @@ floatatom #16
 └─▶ sig~ 5 #13  (inlet 0: Zahl)
     ├─▶ >~ #63  (inlet 1: Schwelle)
     │   └─▶ snapshot~ #18  (inlet 0: Signal)
-    │       └─▶ floatatom #19  (inlet 0: Wert)  … bereits oben
     └─▶ >=~ #64  (inlet 1: Schwelle)
         └─▶ snapshot~ #14  (inlet 0: Signal)
-            └─▶ floatatom #15  (inlet 0: Wert)  … bereits oben
 
 floatatom #17
 └─▶ sig~ 10 #12  (inlet 0: Zahl)
     ├─▶ >~ #63  (inlet 0: Signal)
-    │   └─▶ snapshot~ #18  (inlet 0: Signal)  … bereits oben
     └─▶ >=~ #64  (inlet 0: Signal)
-        └─▶ snapshot~ #14  (inlet 0: Signal)  … bereits oben
 
 r bang #20
 ├─▶ snapshot~ #23  (inlet 0: Signal)
@@ -92,96 +81,7 @@ r bang #20
 floatatom #25
 └─▶ sig~ 5 #22  (inlet 0: Zahl)
     ├─▶ <~ #65  (inlet 1: Schwelle)
-    │   └─▶ snapshot~ #27  (inlet 0: Signal)
-    │       └─▶ floatatom #28  (inlet 0: Wert)  … bereits oben
-    └─▶ <=~ #66  (inlet 1: Schwelle)
-        └─▶ snapshot~ #23  (inlet 0: Signal)
-            └─▶ floatatom #24  (inlet 0: Wert)  … bereits oben
-
-floatatom #26
-└─▶ sig~ 10 #21  (inlet 0: Zahl)
-    ├─▶ <~ #65  (inlet 0: Signal)
-    │   └─▶ snapshot~ #27  (inlet 0: Signal)  … bereits oben
-    └─▶ <=~ #66  (inlet 0: Signal)
-        └─▶ snapshot~ #23  (inlet 0: Signal)  … bereits oben
-
-r bang #29
-├─▶ snapshot~ #32  (inlet 0: Signal)
-│   └─▶ floatatom #33  (inlet 0: Wert)
-└─▶ snapshot~ #36  (inlet 0: Signal)
-    └─▶ floatatom #37  (inlet 0: Wert)
-
-floatatom #34
-└─▶ sig~ 5 #31  (inlet 0: Zahl)
-    ├─▶ ==~ #67  (inlet 1: Schwelle)
-    │   └─▶ snapshot~ #36  (inlet 0: Signal)
-    │       └─▶ floatatom #37  (inlet 0: Wert)  … bereits oben
-    └─▶ !=~ #68  (inlet 1: Schwelle)
-        └─▶ snapshot~ #32  (inlet 0: Signal)
-            └─▶ floatatom #33  (inlet 0: Wert)  … bereits oben
-
-floatatom #35
-└─▶ sig~ 10 #30  (inlet 0: Zahl)
-    ├─▶ ==~ #67  (inlet 0: Signal)
-    │   └─▶ snapshot~ #36  (inlet 0: Signal)  … bereits oben
-    └─▶ !=~ #68  (inlet 0: Signal)
-        └─▶ snapshot~ #32  (inlet 0: Signal)  … bereits oben
-
-r bang #38
-├─▶ snapshot~ #39  (inlet 0: Signal)
-│   └─▶ floatatom #40  (inlet 0: Wert)
-└─▶ snapshot~ #43  (inlet 0: Signal)
-    └─▶ floatatom #44  (inlet 0: Wert)
-
-floatatom #41
-└─▶ sig~ 0.5  (inlet 0: Zahl)
-    ├─▶ &&~ #69  (inlet 1: Signal B)
-    │   └─▶ snapshot~ #43  (inlet 0: Signal)
-    │       └─▶ floatatom #44  (inlet 0: Wert)  … bereits oben
 ```
 
-_(Darstellung gekürzt — der Patch hat mehr als 90 Kanten)_
-
-## Objekte
-
-- `5 0 0 0 - - - 0` ×16
-- `cos~`
-- `abs~`
-- `expr~`
-- `cnv 5 570 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
-- `cnv 1 570 1 empty empty 1st: 8 12 0 13 #9f9f9f #000000 0`
-- `cnv 2 570 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 570 2 empty empty ARGUMENT: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 570 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 570 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0`
-- `>~` ×3
-- `>=~` ×3
-- `<~` ×4
-- `<=~` ×3
-- `==~` ×3
-- `!=~` ×3
-- `&&~` ×3
-- `||~` ×3
-- `cnv 1 830 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `loadbang`
-- `metro 100`
-- `s bang`
-- `r bang` ×6
-- `sig~ 10` ×3
-- `sig~ 5` ×3
-- `snapshot~` ×10
-- `6 0 0 0 - - - 0` ×8
-- `\; pd dsp \$1` ×2
-- `set-dsp-tgl` ×2
-- `sig~ 2 5, f 9`
-- `10 0 0 0 - - - 0` ×2
-- `sig~ 3 5`
-- `sig~ 2 9`
-- `>=~ 5`
-- `clip~`
-- `>~ 5`
-- `+~`
-- `>`
-- `sig~ 0.5`
-- `sig~ 1`
+_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
 

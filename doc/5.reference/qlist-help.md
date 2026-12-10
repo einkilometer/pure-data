@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/qlist-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/qlist-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 72 |
-| Verbindungen | 16 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 2 |
+_72 Objekte · 16 Verbindungen · Tiefe 1 · 2 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -72,88 +65,33 @@ msg „rewind“
 
 msg „next“
 └─▶ qlist #0  (inlet 0: Bang/Tempo)
-    ├─▶ floatatom  (inlet 0: Wert)  … bereits oben
-    └─▶ bng #32  (inlet 0: beliebige Nachricht → Bang)  … bereits oben
 
 msg „tempo 1“
 └─▶ qlist #0  (inlet 0: Bang/Tempo)
-    ├─▶ floatatom  (inlet 0: Wert)  … bereits oben
-    └─▶ bng #32  (inlet 0: beliebige Nachricht → Bang)  … bereits oben
 
 msg „read qlist.txt“
 └─▶ qlist #0  (inlet 0: Bang/Tempo)
-    ├─▶ floatatom  (inlet 0: Wert)  … bereits oben
-    └─▶ bng #32  (inlet 0: beliebige Nachricht → Bang)  … bereits oben
 
 msg „write /tmp/qlist.txt“
 └─▶ qlist #0  (inlet 0: Bang/Tempo)
-    ├─▶ floatatom  (inlet 0: Wert)  … bereits oben
-    └─▶ bng #32  (inlet 0: beliebige Nachricht → Bang)  … bereits oben
 
 msg „clear“
 └─▶ qlist #0  (inlet 0: Bang/Tempo)
-    ├─▶ floatatom  (inlet 0: Wert)  … bereits oben
-    └─▶ bng #32  (inlet 0: beliebige Nachricht → Bang)  … bereits oben
 
 msg „add 500 this is another message“
 └─▶ qlist #0  (inlet 0: Bang/Tempo)
-    ├─▶ floatatom  (inlet 0: Wert)  … bereits oben
-    └─▶ bng #32  (inlet 0: beliebige Nachricht → Bang)  … bereits oben
 
 msg „add2 that“
 └─▶ qlist #0  (inlet 0: Bang/Tempo)
-    ├─▶ floatatom  (inlet 0: Wert)  … bereits oben
-    └─▶ bng #32  (inlet 0: beliebige Nachricht → Bang)  … bereits oben
 
 msg „next 1“
 └─▶ qlist #0  (inlet 0: Bang/Tempo)
-    ├─▶ floatatom  (inlet 0: Wert)  … bereits oben
-    └─▶ bng #32  (inlet 0: beliebige Nachricht → Bang)  … bereits oben
 
 msg „print“
 └─▶ qlist #0  (inlet 0: Bang/Tempo)
-    ├─▶ floatatom  (inlet 0: Wert)  … bereits oben
-    └─▶ bng #32  (inlet 0: beliebige Nachricht → Bang)  … bereits oben
 
 r this
-└─▶ print this  (inlet 0: beliebige Nachricht)
-
-r that
-└─▶ print that  (inlet 0: beliebige Nachricht)
-
-bng #45
-└─▶ qlist #0  (inlet 0: Bang/Tempo)
-    ├─▶ floatatom  (inlet 0: Wert)  … bereits oben
-    └─▶ bng #32  (inlet 0: beliebige Nachricht → Bang)  … bereits oben
 ```
 
-## Objekte
-
-- `qlist` ×3
-- `rewind`
-- `next`
-- `5 0 0 0 - - - 0`
-- `print done`
-- `tempo 1`
-- `read qlist.txt`
-- `write /tmp/qlist.txt`
-- `textfile`
-- `clear`
-- `add 500 this is another message`
-- `add2 that`
-- `next 1`
-- `print`
-- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000` ×2
-- `text sequence`
-- `r this`
-- `r that`
-- `print that`
-- `print this`
-- `cnv 1 975 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `cnv 5 550 5 empty empty INLET: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 550 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0`
-- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #7c7c7c #000000 0`
+_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
 

@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/savestate-ex2.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/savestate-ex2.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 31 |
-| Verbindungen | 24 |
-| Verschachtelungstiefe | 0 |
-| Canvas-Ebenen | 1 |
+_31 Objekte · 24 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -42,9 +35,7 @@ r \$0-set-amp
 └─▶ listbox #3  (inlet 0: Liste)
     └─▶ t b l #9  (inlet 0: Wert)
         ├─▶ list #6  (inlet 0: beliebige Nachricht)
-        │   └─▶ outlet #10  (inlet 0: Wert)  … bereits oben
         ├─▶ list #6  (inlet 1)
-        │   └─▶ outlet #10  (inlet 0: Wert)  … bereits oben
         └─▶ list prepend amp  (inlet 0: beliebige Nachricht)
             └─▶ Kommentar „text set \$0-data 0“  (inlet 0)
 
@@ -52,33 +43,8 @@ r \$0-set-freq
 └─▶ listbox #2  (inlet 0: Liste)
     └─▶ t b l #12  (inlet 0: Wert)
         ├─▶ list #11  (inlet 0: beliebige Nachricht)
-        │   └─▶ outlet #13  (inlet 0: Wert)  … bereits oben
         ├─▶ list #11  (inlet 1)
-        │   └─▶ outlet #13  (inlet 0: Wert)  … bereits oben
         └─▶ list prepend freq  (inlet 0: beliebige Nachricht)
             └─▶ Kommentar „text set \$0-data 1“  (inlet 0)
 ```
-
-## Objekte
-
-- `savestate`
-- `12 0 0 0 - - - 0` ×2
-- `list` ×2
-- `loadbang`
-- `t b b`
-- `t b l` ×2
-- `outlet` ×2
-- `text define \$0-data`
-- `text set \$0-data 0`
-- `list prepend amp`
-- `text set \$0-data 1`
-- `list prepend freq`
-- `list trim`
-- `route amp freq`
-- `s \$0-set-freq`
-- `s \$0-set-amp`
-- `r \$0-set-amp`
-- `r \$0-set-freq`
-- `text sequence \$0-data`
-- `line 0 \, bang`
 

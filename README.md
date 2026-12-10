@@ -106,10 +106,10 @@ A new external is just a folder:
 | `pd-externals-build-all.sh` | runs all steps for all externals | `EXTERNAL`, `OUT_DIR`, `FORCE_PDF=1`, `PDF_FALLBACK=1` |
 | `pd-externals-to-txt.sh` | `<patch>.pd` → `<patch>.pd.txt` | byte identical, `TXT_EXT` changes the suffix |
 | `pd-externals-to-json.sh` | object graph as JSON | needs `pdtk`; keeps `online_pdf` first for link rendering |
-| `pd-externals-to-md.sh` | markdown per patch | header links, numbers, comments, `## Ablauf`, object list |
+| `pd-externals-to-md.sh` | markdown per patch | header links, numbers, comments, `## Ablauf`; `SLIM=1` (default) leaves out the object list and the class table, `SLIM=0` gives the full version, `MAX_TRACE_LINES` caps the trace |
 | `pd-externals-ps2pdf.sh` | `<patch>.pd.ps` → `<patch>.pdf` | Ghostscript with `-dEPSCrop`; `SKIP_EXISTING=1` keeps old PDFs |
 | `pd-externals-to-pdf.sh` | fallback: schematic PDF from the `.pd` | needs `pd-render-svg.py` and `rsvg-convert`; only with `PDF_FALLBACK=1` |
-| `pd-trace.py` | flow trace text for one patch | `--no-classes` omits the class table |
+| `pd-trace.py` | flow trace text for one patch | `--no-classes`, `--no-repeats`, `--max-lines N` |
 | `pd_class_semantics.py` | role and port semantics per class | data file, 319 classes |
 
 ### The doc folder
@@ -121,6 +121,15 @@ A new external is just a folder:
 | `doc-classes-md.sh` | writes `doc/pd-klassen.md`, the class reference used by the markdown files |
 | `doc-fill-pdfs.sh` | fills missing doc PDFs from a `ps/` folder (not part of the repository at the moment) |
 | `pd2json.sh`, `html2md.sh` | older generators used for the first version of the doc folder |
+
+### Output size matters for retrieval
+
+The markdown is written for a vector index, so it stays small: one header with
+the three links, one line of numbers, the patch comments and a trace of at most
+`MAX_TRACE_LINES` (40) steps. The object list and the class table are left out
+on purpose — the object list repeats the `.pd.txt`, and the class semantics are
+in `doc/pd-klassen.md` once. Both would otherwise produce hundreds of nearly
+identical chunks.
 
 ### Output is reproducible
 

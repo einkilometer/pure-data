@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/int-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/int-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 77 |
-| Verbindungen | 21 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 3 |
+_77 Objekte · 21 Verbindungen · Tiefe 1 · 3 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -61,65 +54,25 @@ floatatom #2
 
 msg „send int-help“
 └─▶ int 6  (inlet 0: setzen und ausgeben (heiß))
-    └─▶ floatatom #0  (inlet 0: Wert)  … bereits oben
 
 msg „9.6“
 └─▶ floatatom #1  (inlet 0: Wert)
     └─▶ int 6  (inlet 0: setzen und ausgeben (heiß))
-        └─▶ floatatom #0  (inlet 0: Wert)  … bereits oben
 
 msg „-9.6“
 └─▶ floatatom #1  (inlet 0: Wert)
-    └─▶ int 6  (inlet 0: setzen und ausgeben (heiß))  … bereits oben
 
 r int-help
 └─▶ floatatom #11  (inlet 0: Wert)
 
 msg „3 10 a“
 └─▶ int 6  (inlet 0: setzen und ausgeben (heiß))
-    └─▶ floatatom #0  (inlet 0: Wert)  … bereits oben
 
 bng #34
 └─▶ int 6  (inlet 0: setzen und ausgeben (heiß))
-    └─▶ floatatom #0  (inlet 0: Wert)  … bereits oben
 
 bng #39
 └─▶ v int-help  (inlet 0: Wert)
     └─▶ floatatom #12  (inlet 0: Wert)
 ```
-
-## Objekte
-
-- `5 0 0 0 - - - 0` ×7
-- `int 6`
-- `send int-help`
-- `9.6`
-- `-9.6`
-- `5 0 0 0 - int-help - 0`
-- `r int-help`
-- `v int-help`
-- `send \$1-x`
-- `f \$0`
-- `value \$0-x`
-- `5 0 0 0 - \$0-x - 0`
-- `send \$1`
-- `symbol \$0-y`
-- `receive \$0-y`
-- `int 15`
-- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000` ×5
-- `print float`
-- `3 10 a`
-- `value`
-- `send`
-- `int` ×2
-- `float`
-- `i` ×2
-- `cnv 1 580 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
-- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #9f9f9f #000000 0`
-- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENT: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 550 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0`
-- `expr int($f1)`
 

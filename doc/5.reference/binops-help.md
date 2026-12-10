@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/binops-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/binops-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 101 |
-| Verbindungen | 51 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 2 |
+_101 Objekte · 51 Verbindungen · Tiefe 1 · 2 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -71,102 +64,22 @@ floatatom #13
     ├─▶ pow #44  (inlet 0: Basis (heiß))
     │   └─▶ floatatom #41  (inlet 0: Wert)
     ├─▶ + #17  (inlet 1: Summand (kalt))
-    │   └─▶ floatatom #29  (inlet 0: Wert)  … bereits oben
     ├─▶ - #18  (inlet 1: Subtrahend (kalt))
-    │   └─▶ floatatom #28  (inlet 0: Wert)  … bereits oben
     ├─▶ * #19  (inlet 1: Faktor (kalt))
-    │   └─▶ floatatom #10  (inlet 0: Wert)  … bereits oben
     ├─▶ / #20  (inlet 1: Divisor (kalt))
-    │   └─▶ floatatom #11  (inlet 0: Wert)  … bereits oben
     ├─▶ max #21  (inlet 1: Vergleichswert (kalt))
-    │   └─▶ floatatom #16  (inlet 0: Wert)  … bereits oben
     ├─▶ min #22  (inlet 1: Vergleichswert (kalt))
-    │   └─▶ floatatom #12  (inlet 0: Wert)  … bereits oben
     ├─▶ log #43  (inlet 1)
-    │   └─▶ floatatom #42  (inlet 0: Wert)  … bereits oben
     └─▶ pow #44  (inlet 1: Exponent (kalt))
-        └─▶ floatatom #41  (inlet 0: Wert)  … bereits oben
 
 floatatom #23
 ├─▶ + #17  (inlet 0: Wert (heiß))
-│   └─▶ floatatom #29  (inlet 0: Wert)  … bereits oben
 ├─▶ - #18  (inlet 0: Wert (heiß))
-│   └─▶ floatatom #28  (inlet 0: Wert)  … bereits oben
 ├─▶ * #19  (inlet 0: Wert (heiß))
-│   └─▶ floatatom #10  (inlet 0: Wert)  … bereits oben
 ├─▶ / #20  (inlet 0: Wert (heiß))
-│   └─▶ floatatom #11  (inlet 0: Wert)  … bereits oben
 ├─▶ max #21  (inlet 0: Wert (heiß))
-│   └─▶ floatatom #16  (inlet 0: Wert)  … bereits oben
 ├─▶ min #22  (inlet 0: Wert (heiß))
-│   └─▶ floatatom #12  (inlet 0: Wert)  … bereits oben
-├─▶ log #43  (inlet 0: Wert (heiß))
-│   └─▶ floatatom #42  (inlet 0: Wert)  … bereits oben
-└─▶ pow #44  (inlet 0: Basis (heiß))
-    └─▶ floatatom #41  (inlet 0: Wert)  … bereits oben
-
-floatatom #33
-└─▶ min 20  (inlet 0: Wert (heiß))
-    └─▶ floatatom #30  (inlet 0: Wert)
-
-floatatom #34
-└─▶ * 3  (inlet 0: Wert (heiß))
-    └─▶ floatatom #32  (inlet 0: Wert)
-
-floatatom #35
-└─▶ + 3  (inlet 0: Wert (heiß))
-    └─▶ floatatom #31  (inlet 0: Wert)
-
-floatatom #50
-└─▶ log 2  (inlet 0: Wert (heiß))
-    └─▶ floatatom #46  (inlet 0: Wert)
-
-floatatom #51
-└─▶ pow 3  (inlet 0: Basis (heiß))
-    └─▶ floatatom #47  (inlet 0: Wert)
-
-floatatom [1–100]
-└─▶ msg „1 \$1“  (inlet 0: Bang löst Ausgabe aus)
-    └─▶ listbox  (inlet 0: Liste)
-        ├─▶ / #65  (inlet 0: Wert (heiß))
-        │   └─▶ floatatom #66  (inlet 0: Wert)
-        ├─▶ + #69  (inlet 0: Wert (heiß))
-        │   └─▶ floatatom #68  (inlet 0: Wert)
-        └─▶ - #71  (inlet 0: Wert (heiß))
-            └─▶ floatatom #70  (inlet 0: Wert)
 ```
 
-## Objekte
-
-- `+` ×4
-- `+~`
-- `min 20`
-- `-` ×4
-- `*` ×3
-- `/` ×4
-- `max` ×3
-- `min` ×3
-- `>`
-- `5 0 0 0 - - - 0` ×15
-- `8 0 0 0 - - - 0` ×8
-- `t b f`
-- `expr`
-- `sin`
-- `+ 3`
-- `* 3`
-- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
-- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #9f9f9f #000000 0`
-- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENT: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 550 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0`
-- `log` ×3
-- `pow` ×3
-- `cnv 1 800 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `log 2`
-- `pow 3`
-- `abs`
-- `1 \$1`
-- `5 1 100 0 - - - 0`
-- `6 0 0 0 - - - 0`
+_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
 

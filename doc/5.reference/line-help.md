@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/line-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/line-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 50 |
-| Verbindungen | 9 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 2 |
+_50 Objekte · 9 Verbindungen · Tiefe 1 · 2 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -55,52 +48,21 @@ msg „39“
 
 msg „stop“
 └─▶ line 0 100  (inlet 0: Zielwert)
-    └─▶ floatatom #0  (inlet 0: Wert)  … bereits oben
 
 msg „set 5“
 └─▶ line 0 100  (inlet 0: Zielwert)
-    └─▶ floatatom #0  (inlet 0: Wert)  … bereits oben
 
 floatatom [1–100]
 └─▶ line 0 100  (inlet 2: Startwert)
-    └─▶ floatatom #0  (inlet 0: Wert)  … bereits oben
 
 floatatom #13
 └─▶ line 0 100  (inlet 1: Dauer in ms)
-    └─▶ floatatom #0  (inlet 0: Wert)  … bereits oben
 
 tgl
 └─▶ msg „\$1 1000“  (inlet 0: Bang löst Ausgabe aus)
     └─▶ line 0 100  (inlet 0: Zielwert)
-        └─▶ floatatom #0  (inlet 0: Wert)  … bereits oben
 
 msg „0 , 1 1000 100“
 └─▶ line 0 100  (inlet 0: Zielwert)
-    └─▶ floatatom #0  (inlet 0: Wert)  … bereits oben
 ```
-
-## Objekte
-
-- `8 0 0 0 - - - 0`
-- `39`
-- `line` ×2
-- `line~`
-- `stop`
-- `line 0 100`
-- `set 5`
-- `vline~`
-- `5 1 100 0 - - - 0`
-- `5 0 0 0 - - - 0`
-- `\; pd compatibility 0.47`
-- `\$1 1000`
-- `tgl 19 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000 0 1`
-- `0 \, 1 1000 100`
-- `cnv 1 600 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #9f9f9f #000000 0`
-- `cnv 1 550 1 empty empty 2nd: 8 12 0 13 #9f9f9f #000000 0`
-- `cnv 1 550 1 empty empty 3rd: 8 12 0 13 #9f9f9f #000000 0`
 

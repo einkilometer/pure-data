@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/scalar-object-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/scalar-object-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 72 |
-| Verbindungen | 14 |
-| Verschachtelungstiefe | 2 |
-| Canvas-Ebenen | 4 |
+_72 Objekte · 14 Verbindungen · Tiefe 2 · 4 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -52,39 +45,4 @@ Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, 
 ```text
 (keine Quellen mit ausgehenden Kanten gefunden)
 ```
-
-## Objekte
-
-- `5 0 0 0 - - - 0` ×4
-- `read scalar-object-help.txt`
-- `r scalar-send` ×2
-- `struct scalar-template float x float y`
-- `drawpolygon 0 3 0 0 0 30 30 30 30 0 0 0`
-- `set scalar-template x y`
-- `send scalar-send`
-- `scalar define -k scalar-template`
-- `get scalar-template x y` ×2
-- `scalar define` ×3
-- `cnv 1 700 1 empty empty empty 8 12 0 13 #000000 #000000 0`
-- `cnv 5 550 5 empty empty INLET: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
-- `cnv 1 550 1 empty empty flags: 8 12 0 13 #9f9f9f #000000 0`
-- `cnv 1 550 1 empty empty args: 8 12 0 13 #7c7c7c #000000 0`
-- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000`
-- `t b f`
-- `5 0 500 0 - - - 0` ×2
-- `text`
-- `scalar` ×2
-- `array`
-- `list`
-- `cnv 1 590 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `get`
-- `set`
-- `getsize`
-- `setsize`
-- `element`
-- `pointer`
-- `struct`
 

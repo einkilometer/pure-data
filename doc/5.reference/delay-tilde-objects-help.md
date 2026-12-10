@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/delay-tilde-objects-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/delay-tilde-objects-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 123 |
-| Verbindungen | 26 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 4 |
+_123 Objekte · 26 Verbindungen · Tiefe 1 · 4 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -98,7 +91,6 @@ floatatom
 
 msg „1000“ #32
 └─▶ delread~ \$0-delay 500  (inlet 0: Verzögerungszeit)
-    └─▶ output~ #17  (inlet 0: Signal)  … bereits oben
 
 msg „500“ #33
 └─▶ pack f 1000  (inlet 0: Wert 1 (heiß, löst Ausgabe aus))
@@ -108,54 +100,5 @@ msg „500“ #33
 
 msg „1000“ #34
 └─▶ pack f 1000  (inlet 0: Wert 1 (heiß, löst Ausgabe aus))
-    └─▶ line~  (inlet 0: Zielwert)  … bereits oben
 ```
-
-## Objekte
-
-- `delread4~` ×2
-- `vd~` ×2
-- `delread4~ \$0-delay`
-- `delwrite~ \$0-delay 1000`
-- `line~`
-- `osc~ 440` ×2
-- `output~` ×2
-- `pack f 1000`
-- `declare -stdpath ./`
-- `clear`
-- `delwrite~` ×2
-- `delread~` ×2
-- `500` ×2
-- `fexpr~`
-- `cnv 1 935 1 empty empty empty 8 12 0 13 #000000 #000000 0`
-- `cnv 1 570 1 empty empty empty 8 12 0 13 #000000 #000000 0`
-- `cnv 5 550 5 empty empty INLET: 8 18 0 13 #202020 #000000 0` ×2
-- `cnv 2 550 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0` ×2
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0` ×2
-- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `5 0 0 0 - - - 0`
-- `1000` ×2
-- `cnv 1 1 100 empty empty empty 8 12 0 13 #000000 #000000 0`
-- `send~`
-- `block~`
-- `../3.audio.examples/G05.execution.order`
-- `snapshot~` ×2
-- `metro 250` ×2
-- `loadbang` ×2
-- `clone`
-- `snake~`
-- `channels 1`
-- `channels 2`
-- `\; pd dsp \$1`
-- `set-dsp-tgl`
-- `21 0 0 0 - - - 0`
-- `snake~ in 2`
-- `noise~`
-- `delwrite~ cat 500 2`
-- `40 0 0 0 - - - 0`
-- `delread4~ cat`
-- `sig~ 100 200 300 400`
-- `delread~ cat 100`
-- `delread~ \$0-delay 500`
 

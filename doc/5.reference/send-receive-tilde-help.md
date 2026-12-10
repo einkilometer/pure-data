@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/send-receive-tilde-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/send-receive-tilde-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 109 |
-| Verbindungen | 32 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 5 |
+_109 Objekte · 32 Verbindungen · Tiefe 1 · 5 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -77,13 +70,11 @@ floatatom #12
 msg „set signal“
 └─▶ receive~ \$0-signal  (inlet 0)
     └─▶ snapshot~ #2  (inlet 0: Signal)
-        └─▶ floatatom #0  (inlet 0: Wert)  … bereits oben
 
 bng
 └─▶ f \$0  (inlet 0: setzen und ausgeben (heiß))
     └─▶ msg „set \$1-signal“  (inlet 0: Bang löst Ausgabe aus)
         └─▶ receive~ \$0-signal  (inlet 0)
-            └─▶ snapshot~ #2  (inlet 0: Signal)  … bereits oben
 
 floatatom #23
 └─▶ sig~ 25  (inlet 0: Zahl)
@@ -91,68 +82,11 @@ floatatom #23
 
 r~ signal
 └─▶ snapshot~ #14  (inlet 0: Signal)
-    └─▶ floatatom #13  (inlet 0: Wert)  … bereits oben
 
 set-dsp-tgl
 └─▶ msg „; pd dsp \$1“  (inlet 0: Bang löst Ausgabe aus)
 
 msg „set“
 └─▶ receive~ \$0-signal  (inlet 0)
-    └─▶ snapshot~ #2  (inlet 0: Signal)  … bereits oben
 ```
-
-## Objekte
-
-- `5 0 0 0 - - - 0` ×6
-- `sig~ 50`
-- `snapshot~` ×3
-- `metro 200`
-- `sig~ 25`
-- `tabsend~`
-- `s~`
-- `r~`
-- `throw~`
-- `loadbang` ×2
-- `send~ x`
-- `receive~ x`
-- `send~ \$0-signal`
-- `send~ signal`
-- `set signal`
-- `set \$1-signal`
-- `f \$0`
-- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000`
-- `../3.audio.examples/G05.execution.order`
-- `receive~ \$0-signal`
-- `cnv 5 550 5 empty empty INLET: 8 18 0 13 #202020 #000000 0` ×2
-- `cnv 2 550 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0` ×2
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0` ×2
-- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `send~ y`
-- `receive~ y`
-- `cnv 1 580 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `r~ signal`
-- `metro 250`
-- `clone`
-- `send~ cat 2`
-- `snake~`
-- `receive~ cat`
-- `channels 1`
-- `channels 2`
-- `\; pd dsp \$1` ×2
-- `set-dsp-tgl` ×2
-- `sig~ 1.1 2.2`
-- `11 0 0 0 - - - 0`
-- `*~ 0.1`
-- `r~ \$0-fb`
-- `s~ \$0-fb`
-- `noise~`
-- `+~`
-- `block~ 1`
-- `print~`
-- `rpole~`
-- `delread~`
-- `block~`
-- `send`
-- `set`
 

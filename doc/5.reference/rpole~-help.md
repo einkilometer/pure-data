@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/rpole~-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/rpole~-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 83 |
-| Verbindungen | 17 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 4 |
+_83 Objekte · 17 Verbindungen · Tiefe 1 · 4 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -74,46 +67,4 @@ msg „set 1“
 bng
 └─▶ Unterpatch #29  (inlet 0: je nach Inhalt)
 ```
-
-## Objekte
-
-- `4 0 0 0 - - - 0`
-- `osc~ 100`
-- `clear`
-- `rpole~` ×4
-- `set 1` ×2
-- `rpole~ 0.9`
-- `osc~`
-- `5 0 0 0 - - - 0` ×2
-- `env~ 16384`
-- `tgl 19 0 empty empty empty 0 -6 0 8 #dfdfdf #000000 #000000 0 1`
-- `*~`
-- `4 -100 100 0 - - - 0`
-- `/ 100`
-- `output~`
-- `declare -stdpath ./`
-- `lop~`
-- `rzero~`
-- `cpole~`
-- `rzero_rev~`
-- `czero~`
-- `czero_rev~`
-- `hip~`
-- `bp~`
-- `vcf~`
-- `bob~`
-- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000`
-- `inlet`
-- `pdcontrol`
-- `browse http://msp.ucsd.edu/techniques/latest/book-html/node127.html`
-- `biquad~`
-- `fexpr~`
-- `slop~, f 7`
-- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
-- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #9f9f9f #000000 0`
-- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENT: 8 12 0 13 #202020 #000000 0`
-- `cnv 1 550 1 empty empty 2nd: 8 12 0 13 #9f9f9f #000000 0`
-- `cnv 1 520 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
 

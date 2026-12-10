@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/vsnapshot~-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/vsnapshot~-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 28 |
-| Verbindungen | 4 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 2 |
+_28 Objekte · 4 Verbindungen · Tiefe 1 · 2 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -42,24 +35,8 @@ noise~
 
 bng
 └─▶ vsnapshot~ #11  (inlet 0: Signal)
-    └─▶ floatatom  (inlet 0: Wert)  … bereits oben
 
 set-dsp-tgl
 └─▶ msg „; pd dsp \$1“  (inlet 0: Bang löst Ausgabe aus)
 ```
-
-## Objekte
-
-- `vsnapshot~` ×3
-- `snapshot~`
-- `cnv 5 550 5 empty empty INLET: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 610 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `9 0 0 0 - - - 12`
-- `noise~`
-- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000`
-- `\; pd dsp \$1`
-- `set-dsp-tgl`
 

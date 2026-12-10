@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/value-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/value-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 98 |
-| Verbindungen | 34 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 3 |
+_98 Objekte · 34 Verbindungen · Tiefe 1 · 3 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -78,7 +71,6 @@ msg „symbol help-value1“
 
 msg „symbol help-value2“
 └─▶ value #25  (inlet 1)
-    └─▶ floatatom #24  (inlet 0: Wert)  … bereits oben
 
 msg „send x“
 └─▶ v help-value1  (inlet 0: Wert)
@@ -90,70 +82,7 @@ receive x
 └─▶ floatatom #32  (inlet 0: Wert)
 
 floatatom #36
-└─▶ v help-value1  (inlet 0: Wert)
-
-bng #52
-└─▶ value help-value1 #7  (inlet 0: Wert)
-    └─▶ floatatom #6  (inlet 0: Wert)  … bereits oben
-
-bng #53
-└─▶ value help-value2  (inlet 0: Wert)
-    └─▶ floatatom #9  (inlet 0: Wert)  … bereits oben
-
-bng #54
-└─▶ value help-value1 #3  (inlet 0: Wert)
-    └─▶ floatatom #1  (inlet 0: Wert)  … bereits oben
-
-bng #55
-└─▶ expr z  (inlet 0: variabler Eingang 1)
-    └─▶ floatatom #15  (inlet 0: Wert)
-
-bng #56
-└─▶ value y #17  (inlet 0: Wert)
-    └─▶ floatatom #20  (inlet 0: Wert)
-
-bng #57
-└─▶ value y #34  (inlet 0: Wert)
-    └─▶ floatatom #35  (inlet 0: Wert)
-
-bng #58
-└─▶ value #25  (inlet 0: Wert)
-    └─▶ floatatom #24  (inlet 0: Wert)  … bereits oben
 ```
 
-## Objekte
-
-- `5 0 0 0 - - - 0` ×17
-- `value` ×4
-- `value help-value1` ×2
-- `v` ×2
-- `value help-value2`
-- `expr`
-- `value z`
-- `expr z`
-- `value y` ×2
-- `send y` ×2
-- `\; y 5`
-- `send`
-- `float`
-- `symbol help-value1`
-- `symbol help-value2`
-- `int`
-- `v help-value1`
-- `send x`
-- `receive x`
-- `receive \$0-y`
-- `f \$0`
-- `5 0 0 0 - \$0-y - 0`
-- `symbol \$0-x`
-- `value \$0-x`
-- `send \$1-y`
-- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000` ×10
-- `cnv 1 550 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
-- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #9f9f9f #000000 0`
-- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENT: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 550 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0`
+_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
 

@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/metro-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/metro-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 77 |
-| Verbindungen | 23 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 3 |
+_77 Objekte · 23 Verbindungen · Tiefe 1 · 3 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -67,15 +60,12 @@ floatatom #1
 
 msg „1, f 2“
 └─▶ metro 500 1 msec  (inlet 0: Start/Stopp (ungleich 0 startet))
-    └─▶ bng #42  (inlet 0: beliebige Nachricht → Bang)  … bereits oben
 
 msg „0, f 2“
 └─▶ metro 500 1 msec  (inlet 0: Start/Stopp (ungleich 0 startet))
-    └─▶ bng #42  (inlet 0: beliebige Nachricht → Bang)  … bereits oben
 
 msg „stop“
 └─▶ metro 500 1 msec  (inlet 0: Start/Stopp (ungleich 0 startet))
-    └─▶ bng #42  (inlet 0: beliebige Nachricht → Bang)  … bereits oben
 
 tgl
 └─▶ metro 1 120 permin, f 19  (inlet 0: Start/Stopp (ungleich 0 startet))
@@ -85,68 +75,20 @@ msg „0.5“
 └─▶ expr 1/$f1  (inlet 0: variabler Eingang 1)
     └─▶ floatatom #22  (inlet 0: Wert)
         └─▶ metro 1 120 permin, f 19  (inlet 1: Intervall in ms (kalt))
-            └─▶ bng #43  (inlet 0: beliebige Nachricht → Bang)  … bereits oben
 
 msg „1“
 └─▶ expr 1/$f1  (inlet 0: variabler Eingang 1)
-    └─▶ floatatom #22  (inlet 0: Wert)  … bereits oben
 
 msg „4“
 └─▶ expr 1/$f1  (inlet 0: variabler Eingang 1)
-    └─▶ floatatom #22  (inlet 0: Wert)  … bereits oben
 
 floatatom #16
 └─▶ msg „tempo \$1 permin“  (inlet 0: Bang löst Ausgabe aus)
     └─▶ metro 1 120 permin, f 19  (inlet 0: Start/Stopp (ungleich 0 startet))
-        └─▶ bng #43  (inlet 0: beliebige Nachricht → Bang)  … bereits oben
 
 msg „tempo 0.5 msec“
 └─▶ metro 500 1 msec  (inlet 0: Start/Stopp (ungleich 0 startet))
-    └─▶ bng #42  (inlet 0: beliebige Nachricht → Bang)  … bereits oben
-
-msg „tempo 2 permillisecond“
-└─▶ metro 500 1 msec  (inlet 0: Start/Stopp (ungleich 0 startet))
-    └─▶ bng #42  (inlet 0: beliebige Nachricht → Bang)  … bereits oben
-
-msg „tempo 0.001 second“
-└─▶ metro 500 1 msec  (inlet 0: Start/Stopp (ungleich 0 startet))
-    └─▶ bng #42  (inlet 0: beliebige Nachricht → Bang)  … bereits oben
-
-bng #39
-└─▶ metro 500 1 msec  (inlet 0: Start/Stopp (ungleich 0 startet))
-    └─▶ bng #42  (inlet 0: beliebige Nachricht → Bang)  … bereits oben
 ```
 
-## Objekte
-
-- `metro` ×3
-- `5 0 0 0 - - - 0` ×4
-- `1, f 2`
-- `0, f 2`
-- `stop`
-- `timer`
-- `metro 1 120 permin, f 19`
-- `tgl 19 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000 0 1`
-- `delay`
-- `0.5`
-- `1`
-- `4`
-- `tempo \$1 permin`
-- `tempo 0.5 msec`
-- `tempo 2 permillisecond`
-- `metro 500 1 msec`
-- `tempo 0.001 second`
-- `text sequence`
-- `cnv 1 625 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENT: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 550 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0`
-- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #7c7c7c #000000 0`
-- `expr 1/$f1`
-- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000` ×3
-- `expr random(500 \, 1001)`
-- `tgl 19 0 empty empty empty 0 -10 0 12 #dfdfdf #000000 #000000 0 1`
-- `bng 19 250 50 0 empty empty empty 0 -10 0 12 #dfdfdf #000000 #000000`
+_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
 

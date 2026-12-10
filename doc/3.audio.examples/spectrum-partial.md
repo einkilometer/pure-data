@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 3.audio.examples · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/3.audio.examples/spectrum-partial.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/3.audio.examples/spectrum-partial.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 30 |
-| Verbindungen | 19 |
-| Verschachtelungstiefe | 0 |
-| Canvas-Ebenen | 1 |
+_30 Objekte · 19 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -48,41 +41,17 @@ r poll-table
                 └─▶ + 50  (inlet 0: Wert (heiß))
                     └─▶ dbtorms  (inlet 0: dB)
                         └─▶ pack f 30  (inlet 0: Wert 1 (heiß, löst Ausgabe aus))
-                            └─▶ line~  (inlet 0: Zielwert)  … bereits oben
 
 r pitch
 └─▶ mtof  (inlet 0: MIDI-Note)
     └─▶ * \$1  (inlet 0: Wert (heiß))
         ├─▶ ftom  (inlet 0: Frequenz)
         │   └─▶ f  (inlet 1: nur setzen, ohne Ausgabe (kalt))
-        │       └─▶ -  (inlet 0: Wert (heiß))  … bereits oben
         └─▶ osc~  (inlet 0: Frequenz)
             └─▶ *~  (inlet 0: Signal)
                 └─▶ outlet~  (inlet 0: Audiosignal)
 
 r whammybar
 └─▶ -  (inlet 1: Subtrahend (kalt))
-    └─▶ tabread4 spectrum-tab  (inlet 0: Index)  … bereits oben
 ```
-
-## Objekte
-
-- `osc~`
-- `r poll-table`
-- `+ 50`
-- `dbtorms`
-- `0`
-- `line~`
-- `*~`
-- `r pitch`
-- `mtof`
-- `f`
-- `* \$1`
-- `ftom`
-- `-`
-- `r whammybar`
-- `tabread4 spectrum-tab`
-- `moses 1`
-- `outlet~`
-- `pack f 30`
 

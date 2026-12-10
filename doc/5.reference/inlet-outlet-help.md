@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/inlet-outlet-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/inlet-outlet-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 183 |
-| Verbindungen | 65 |
-| Verschachtelungstiefe | 2 |
-| Canvas-Ebenen | 11 |
+_183 Objekte · 65 Verbindungen · Tiefe 2 · 11 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -94,8 +87,6 @@ sig~ 12
 
 floatatom #6
 └─▶ Unterpatch #13  (inlet 0: je nach Inhalt)
-    ├─▶ floatatom #7  (inlet 0: Wert)  … bereits oben
-    └─▶ print~  (inlet 0: Signal)  … bereits oben
 
 bng #11
 └─▶ print~  (inlet 0: Signal)
@@ -115,60 +106,4 @@ bng #25
 set-dsp-tgl
 └─▶ msg „; pd dsp \$1“  (inlet 0: Bang löst Ausgabe aus)
 ```
-
-## Objekte
-
-- `inlet` ×3
-- `inlet~` ×5
-- `outlet` ×3
-- `outlet~` ×4
-- `print~`
-- `sig~ 12`
-- `5 0 0 0 - - - 0` ×8
-- `block~`
-- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000` ×9
-- `s \$0-tab`
-- `const 0 \, 0 0 1`
-- `tabreceive~ \$0-tab` ×2
-- `block~ 128 1 2`
-- `inlet~ pad`
-- `inlet~ hold`
-- `inlet~ lin`
-- `bng 17 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000` ×3
-- `print~ hold` ×2
-- `print~ pad` ×2
-- `print~ lin` ×2
-- `outlet~ lin`
-- `block~ 32 1 0.5`
-- `outlet~ pad`
-- `outlet~ hold`
-- `\; pd compatibility 0.43`
-- `print~ in`
-- `sig~ 34`
-- `print~ inlet~`
-- `1 2 3` ×2
-- `poodle 50` ×2
-- `print~ signal`
-- `print control messages`
-- `4 0 0 0 - - - 0`
-- `\; pd dsp \$1` ×2
-- `cnv 5 530 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
-- `cnv 5 530 5 empty empty empty 8 18 0 13 #202020 #000000 0` ×4
-- `cnv 5 530 5 empty empty OUTLET: 8 18 0 13 #202020 #000000 0` ×2
-- `cnv 5 530 5 empty empty ARGUMENTS: 8 18 0 13 #202020 #000000 0` ×4
-- `cnv 5 530 5 empty empty INLET: 8 18 0 13 #202020 #000000 0` ×3
-- `cnv 1 530 1 empty empty 1st: 8 12 0 13 #7c7c7c #000000 0`
-- `cnv 1 530 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0`
-- `cnv 5 530 5 empty empty OUTLETS: 8 18 0 13 #202020 #000000 0` ×2
-- `cnv 1 525 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `clone` ×2
-- `metro 250` ×2
-- `loadbang` ×2
-- `snapshot~` ×4
-- `11 0 0 0 - - - 0` ×2
-- `8 0 0 0 - - - 0` ×2
-- `snake~ out` ×2
-- `snake~ in`
-- `set-dsp-tgl` ×2
-- `snake~`
 

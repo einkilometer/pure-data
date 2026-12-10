@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 4.data.structures · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/4.data.structures/data-array.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/4.data.structures/data-array.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 31 |
-| Verbindungen | 36 |
-| Verschachtelungstiefe | 0 |
-| Canvas-Ebenen | 1 |
+_31 Objekte · 36 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -48,8 +41,6 @@ r delay-multiplier
 inlet
 └─▶ trigger bang bang pointer bang, f 42  (inlet 0: Wert)
     ├─▶ f  (inlet 0: setzen und ausgeben (heiß))
-    │   ├─▶ + 1  (inlet 0: Wert (heiß))  … bereits oben
-    │   └─▶ select  (inlet 0: Wert oder Symbol)  … bereits oben
     ├─▶ msg „0“ #4  (inlet 0: Bang löst Ausgabe aus)
     │   └─▶ element template-event \$1, f 17 #21  (inlet 0: Zeiger)
     │       └─▶ get template-\$1 y w  (inlet 0: Zeiger)
@@ -59,50 +50,13 @@ inlet
     │               └─▶ msg „0“ #18  (inlet 0: Bang löst Ausgabe aus)
     │                   └─▶ outlet #12  (inlet 0: Wert)
     ├─▶ element template-event \$1, f 17 #19  (inlet 1: Index)
-    │   └─▶ get template-\$1 y w x  (inlet 0: Zeiger)  … bereits oben
     ├─▶ element template-event \$1, f 17 #21  (inlet 1: Index)
-    │   └─▶ get template-\$1 y w  (inlet 0: Zeiger)  … bereits oben
     ├─▶ getsize template-event \$1, f 17  (inlet 0: Zeiger)
     │   └─▶ floatatom  (inlet 0: Wert)
     │       └─▶ select  (inlet 1)
-    │           └─▶ element template-event \$1, f 17 #19  (inlet 0: Zeiger)  … bereits oben
     ├─▶ msg „1“  (inlet 0: Bang löst Ausgabe aus)
     │   └─▶ f  (inlet 1: nur setzen, ohne Ausgabe (kalt))
-    │       ├─▶ + 1  (inlet 0: Wert (heiß))  … bereits oben
-    │       └─▶ select  (inlet 0: Wert oder Symbol)  … bereits oben
-    └─▶ msg „0“ #8  (inlet 0: Bang löst Ausgabe aus)
-        └─▶ -  (inlet 1: Subtrahend (kalt))
-            └─▶ *  (inlet 0: Wert (heiß))
-                ├─▶ outlet #12  (inlet 0: Wert)  … bereits oben
-                └─▶ delay  (inlet 0: Bang)  … bereits oben
-
-r reset
-└─▶ msg „stop“  (inlet 0: Bang löst Ausgabe aus)
-    └─▶ delay  (inlet 0: Bang)
-        └─▶ f  (inlet 0: setzen und ausgeben (heiß))  … bereits oben
 ```
 
-## Objekte
-
-- `0 0 0 0 - - - 0`
-- `f`
-- `+ 1`
-- `1`
-- `0` ×3
-- `*`
-- `t f f`
-- `-`
-- `r delay-multiplier`
-- `inlet`
-- `outlet` ×3
-- `t f b`
-- `select`
-- `trigger bang bang pointer bang, f 42`
-- `delay`
-- `element template-event \$1, f 17` ×2
-- `get template-\$1 y w x`
-- `get template-\$1 y w`
-- `getsize template-event \$1, f 17`
-- `stop`
-- `r reset`
+_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
 

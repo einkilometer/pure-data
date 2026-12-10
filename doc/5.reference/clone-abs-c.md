@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/clone-abs-c.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/clone-abs-c.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 11 |
-| Verbindungen | 10 |
-| Verschachtelungstiefe | 0 |
-| Canvas-Ebenen | 1 |
+_11 Objekte · 10 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -36,19 +29,5 @@ inlet
             └─▶ line~  (inlet 0: Zielwert)
                 └─▶ pow~ 4  (inlet 0: Signal)
                     └─▶ *~  (inlet 1: Faktor)
-                        └─▶ outlet~  (inlet 0: Audiosignal)  … bereits oben
 ```
-
-## Objekte
-
-- `osc~`
-- `outlet~`
-- `*~`
-- `mtof`
-- `pow~ 4`
-- `inlet`
-- `unpack, f 7`
-- `/ 127`
-- `line~`
-- `\$1 150`
 

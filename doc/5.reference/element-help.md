@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/element-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/element-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 63 |
-| Verbindungen | 13 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 5 |
+_63 Objekte · 13 Verbindungen · Tiefe 1 · 5 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -57,58 +50,22 @@ msg „traverse pd-element-data , next“
     │       └─▶ floatatom  (inlet 0: Wert)
     ├─▶ element #30  (inlet 1: Index)
     │   └─▶ get array6-template y  (inlet 0: Zeiger)
-    │       └─▶ floatatom  (inlet 0: Wert)  … bereits oben
     └─▶ element - array6  (inlet 1: Index)
         └─▶ get array6-template y  (inlet 0: Zeiger)
-            └─▶ floatatom  (inlet 0: Wert)  … bereits oben
 
 floatatom [-5–15] #10
 └─▶ element element-template array6  (inlet 0: Zeiger)
-    └─▶ get array6-template y  (inlet 0: Zeiger)  … bereits oben
 
 msg „set element-template array6“
 └─▶ element #30  (inlet 0: Zeiger)
-    └─▶ get array6-template y  (inlet 0: Zeiger)  … bereits oben
 
 msg „set - array6“
 └─▶ element #30  (inlet 0: Zeiger)
-    └─▶ get array6-template y  (inlet 0: Zeiger)  … bereits oben
 
 floatatom [-5–15] #35
 └─▶ element - array6  (inlet 0: Zeiger)
-    └─▶ get array6-template y  (inlet 0: Zeiger)  … bereits oben
 
 floatatom [-5–15] #36
 └─▶ element #30  (inlet 0: Zeiger)
-    └─▶ get array6-template y  (inlet 0: Zeiger)  … bereits oben
 ```
-
-## Objekte
-
-- `plot array6 500 1 10 15 20`
-- `struct element-template float x float y array array6 array6-template, f 44`
-- `filledpolygon 0 0 0 -5 0 0 5 5 0 0 -5`
-- `struct array6-template float y`
-- `element` ×3
-- `pointer` ×2
-- `getsize`
-- `setsize`
-- `traverse pd-element-data \, next`
-- `5 -5 15 0 - - - 0` ×3
-- `get array6-template y`
-- `5 0 0 0 - - - 0`
-- `plot`
-- `cnv 1 630 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #9f9f9f #000000 0`
-- `cnv 1 550 1 empty empty 2nd: 8 12 0 13 #9f9f9f #000000 0`
-- `element element-template array6`
-- `array`
-- `get`
-- `set element-template array6`
-- `set - array6`
-- `element - array6`
 

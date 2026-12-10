@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/framp~-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/framp~-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 45 |
-| Verbindungen | 15 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 2 |
+_45 Objekte · 15 Verbindungen · Tiefe 1 · 2 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -52,11 +45,8 @@ floatatom [0–63]
     │                   │   ├─▶ print~ frequency  (inlet 0: Signal)
     │                   │   └─▶ print~ amplitude  (inlet 0: Signal)
     │                   └─▶ framp~ #8  (inlet 1)
-    │                       ├─▶ print~ frequency  (inlet 0: Signal)  … bereits oben
-    │                       └─▶ print~ amplitude  (inlet 0: Signal)  … bereits oben
     └─▶ samplerate~  (inlet 0)
         └─▶ *  (inlet 1: Faktor (kalt))
-            └─▶ / 64  (inlet 0: Wert (heiß))  … bereits oben
 
 bng
 ├─▶ print~ frequency  (inlet 0: Signal)
@@ -65,29 +55,4 @@ bng
 set-dsp-tgl
 └─▶ msg „; pd dsp \$1“  (inlet 0: Bang löst Ausgabe aus)
 ```
-
-## Objekte
-
-- `7 0 0 0 - - - 0`
-- `5 0 63 0 - - - 0`
-- `rfft~`
-- `/ 64`
-- `framp~` ×3
-- `print~ frequency`
-- `print~ amplitude`
-- `osc~`
-- `t f b`
-- `samplerate~`
-- `*`
-- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000`
-- `cnv 1 667 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `cnv 5 430 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
-- `cnv 5 430 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 2 430 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0`
-- `cnv 1 430 1 empty empty 1st: 8 12 0 13 #9f9f9f #000000 0` ×2
-- `cnv 1 430 1 empty empty 2nd: 8 12 0 13 #9f9f9f #000000 0` ×2
-- `cnv 2 430 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
-- `sigmund~`
-- `\; pd dsp \$1`
-- `set-dsp-tgl`
 

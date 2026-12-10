@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/trace-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/trace-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 39 |
-| Verbindungen | 12 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 2 |
+_39 Objekte · 12 Verbindungen · Tiefe 1 · 2 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -50,38 +43,14 @@ msg „1“ #12
 
 msg „2“
 └─▶ floatatom #14  (inlet 0: Wert)
-    └─▶ trace #0  (inlet 1)  … bereits oben
 
 msg „5 , 8“
 └─▶ floatatom #15  (inlet 0: Wert)
     └─▶ trace #0  (inlet 0: beliebige Nachricht)
-        └─▶ + 3  (inlet 0: Wert (heiß))  … bereits oben
 
 bng #26
 └─▶ msg „1“ #2  (inlet 0: Bang löst Ausgabe aus)
     └─▶ + 2  (inlet 0: Wert (heiß))
         └─▶ floatatom #15  (inlet 0: Wert)
-            └─▶ trace #0  (inlet 0: beliebige Nachricht)  … bereits oben
 ```
-
-## Objekte
-
-- `trace` ×3
-- `1` ×2
-- `+ 2`
-- `+ 3`
-- `\; pd set-tracing \$1`
-- `tgl 19 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000 0 1`
-- `5 0 0 0 - - - 0`
-- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000` ×2
-- `2`
-- `3 0 0 0 - - - 0` ×2
-- `cnv 1 725 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 550 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0`
-- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #7c7c7c #000000 0`
-- `5 \, 8`
 

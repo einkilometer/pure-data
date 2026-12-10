@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/makefilename-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/makefilename-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 449 |
-| Verbindungen | 274 |
-| Verschachtelungstiefe | 3 |
-| Canvas-Ebenen | 23 |
+_449 Objekte · 274 Verbindungen · Tiefe 3 · 23 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -140,99 +133,11 @@ msg „symbol meat“
 
 msg „symbol hair“
 └─▶ makefilename dog %s.aif  (inlet 0: Zahl)
-    └─▶ symbolatom #7  (inlet 0: Symbol)  … bereits oben
 
 msg „set %d-zebra“
 └─▶ makefilename dog %d.aif  (inlet 0: Zahl)
-    └─▶ symbolatom #5  (inlet 0: Symbol)  … bereits oben
 
 msg „set cat %d.wav“
 └─▶ makefilename dog %d.aif  (inlet 0: Zahl)
-    └─▶ symbolatom #5  (inlet 0: Symbol)  … bereits oben
 ```
-
-## Objekte
-
-- `5 0 0 0 - - - 0` ×4
-- `symbol meat`
-- `symbol hair`
-- `makefilename` ×2
-- `set %d-zebra`
-- `14 0 0 0 - - - 0` ×13
-- `print Integer`
-- `print Symbol`
-- `symbol aif`
-- `symbol wav`
-- `set \$1`
-- `4 0 0 0 - - - 0`
-- `makefilename not-set-yet`
-- `print Multiple`
-- `makefilename dog\ %%d.%s`
-- `list fromsymbol`
-- `7 0 0 0 - - - 0` ×6
-- `64`
-- `123`
-- `makefilename [%c]`
-- `10 0 0 0 - - - 0` ×16
-- `15 0 0 0 - - - 0` ×2
-- `127` ×5
-- `-255` ×4
-- `1` ×15
-- `-1` ×2
-- `makefilename [%d]`
-- `12.9` ×2
-- `-1e+07` ×3
-- `makefilename [%i]`
-- `2e+09`
-- `18 0 0 0 - - - 0` ×22
-- `makefilename [%e]` ×2
-- `1.23456` ×7
-- `2.345e-05` ×9
-- `-18` ×6
-- `makefilename [%E]`
-- `12 0 0 0 - - - 0` ×11
-- `1.1e+08` ×3
-- `-1800` ×7
-- `179` ×4
-- `makefilename [%G]` ×2
-- `0.999999` ×2
-- `makefilename [%g]` ×2
-- `0.000123456` ×5
-- `8 0 0 0 - - - 0` ×8
-- `1.9` ×2
-- `9` ×4
-- `16` ×4
-- `1e+12` ×2
-- `1e+09` ×4
-- `makefilename [%o]`
-- `makefilename [%s]`
-- `symbol dog`
-- `1e-07`
-- `9 0 0 0 - - - 0` ×6
-- `makefilename [%u]`
-- `makefilename [%x]`
-- `255`
-- `9.9`
-- `makefilename [%X]`
-- `makefilename [%p]`
-- `0 0 0 0 - - - 0` ×3
-- `makefilename [%#o]`
-- `makefilename [%#x]`
-- `makefilename [%#X]`
-- `1e+08`
-- `makefilename [%#+g]`
-- `17 0 0 0 - - - 0`
-- `16 0 0 0 - - - 0`
-- `makefilename [%a]` ×3
-- `makefilename [%#a]`
-- `1.5`
-- `-1000` ×2
-- `10` ×3
-- `symbol abcde` ×3
-- `symbol a` ×2
-- `symbol abc` ×3
-- `-1e+06` ×4
-- `31` ×3
-
-_… 58 weitere Objekt-Typen (siehe Rohtext/txt)_
 

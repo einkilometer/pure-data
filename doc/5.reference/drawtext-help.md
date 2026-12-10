@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/drawtext-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/drawtext-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 66 |
-| Verbindungen | 2 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 4 |
+_66 Objekte · 2 Verbindungen · Tiefe 1 · 4 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -62,29 +55,4 @@ Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, 
 ```text
 (keine Quellen mit ausgehenden Kanten gefunden)
 ```
-
-## Objekte
-
-- `drawnumber`
-- `plot`
-- `drawpolygon`
-- `drawsymbol`
-- `drawtext` ×2
-- `1`
-- `0`
-- `struct drawtext-template float x float y float cat float dog symbol weasel text boom, f 47`
-- `drawnumber cat 0 0 0 cat=`
-- `drawnumber -e dog 0 15 cat dog\ (for\ editing):\`
-- `drawnumber -ne dog 0 30 900 dog\ (for\ scrolling):`
-- `drawsymbol weasel 0 45 0 weasel=`
-- `drawtext -e boom 0 60 0 boom=`
-- `set`
-- `cnv 1 570 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `cnv 5 550 5 empty empty INLET: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 550 1 empty empty flags: 8 12 0 13 #9f9f9f #000000 0`
-- `cnv 1 550 1 empty empty args: 8 12 0 13 #9f9f9f #000000 0`
-- `get`
 

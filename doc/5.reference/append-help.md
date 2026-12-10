@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/append-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/append-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 65 |
-| Verbindungen | 11 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 4 |
+_65 Objekte · 11 Verbindungen · Tiefe 1 · 4 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -77,33 +70,4 @@ msg „traverse pd-append-data , bang“ #22
 msg „set append-template x“
 └─▶ append #4  (inlet 0: Wert)
 ```
-
-## Objekte
-
-- `pointer` ×3
-- `5 0 150 0 - - - 0`
-- `5 0 250 0 - - - 0`
-- `append` ×3
-- `loadbang`
-- `get`
-- `set`
-- `getsize`
-- `setsize`
-- `element`
-- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
-- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #9f9f9f #000000 0`
-- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 550 1 empty empty 'n': 8 12 0 13 #7c7c7c #000000 0`
-- `cnv 1 550 1 empty empty rightmost: 8 12 0 13 #7c7c7c #000000 0`
-- `cnv 1 600 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `\; pd-append-data clear`
-- `traverse pd-append-data \, bang` ×2
-- `append append-template x y z`
-- `t f f`
-- `set append-template x`
-- `filledpolygon z z 0 0 0 20 0 20 30 0 30`
-- `struct append-template float x float y float z`
-- `struct`
 

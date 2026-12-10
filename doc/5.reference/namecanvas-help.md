@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/namecanvas-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/namecanvas-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 62 |
-| Verbindungen | 7 |
-| Verschachtelungstiefe | 1 |
-| Canvas-Ebenen | 5 |
+_62 Objekte · 7 Verbindungen · Tiefe 1 · 5 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -70,32 +63,4 @@ tgl #41
 └─▶ msg „vis \$1“ #14  (inlet 0: Bang löst Ausgabe aus)
     └─▶ s pd-pd-messages.pd  (inlet 0: Nachricht)
 ```
-
-## Objekte
-
-- `namecanvas` ×2
-- `namecanvas bonzo`
-- `namecanvas banzai`
-- `how are 'ya?`
-- `s pd-subpatch`
-- `namecanvas \$0-local-name`
-- `s pd-\$0-local-subpatch`
-- `s \$0-local-name`
-- `msg 320 170 wassup?`
-- `\; banzai msg 100 100 hello`
-- `vis \$1` ×2
-- `vis 1`
-- `vis 0`
-- `tgl 19 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000 0 1` ×2
-- `pd-messages`
-- `s pd-pd-messages.pd`
-- `cnv 1 888 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `cnv 2 460 2 empty empty ARGUMENT: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 460 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
-- `cnv 5 460 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 2 460 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0`
-- `\; bonzo msg 285 175 hey there`
-- `\; pd-namecanvas-help.pd msg 40 385 this is safer`
-- `\; pd-subpatch msg 100 150 how are 'ya?`
-- `pdcontrol`
 

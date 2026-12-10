@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/file-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/file-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 1098 |
-| Verbindungen | 328 |
-| Verschachtelungstiefe | 3 |
-| Canvas-Ebenen | 53 |
+_1098 Objekte · 328 Verbindungen · Tiefe 3 · 53 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -469,89 +462,4 @@ Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, 
 ```text
 (keine Quellen mit ausgehenden Kanten gefunden)
 ```
-
-## Objekte
-
-- `file handle` ×5
-- `open /tmp/test.c r`
-- `close` ×3
-- `1024`
-- `print data, f 5`
-- `seek 3` ×2
-- `1`
-- `open \$1`
-- `openpanel` ×6
-- `savepanel` ×3
-- `open \$1 w`
-- `open /tmp/test.c a`
-- `open /tmp/test.c c`
-- `104 101 108 108 111 32 119 111 114 108 100 13 10, f 26`
-- `file` ×7
-- `print INFO` ×2
-- `creationmode 0o600` ×2
-- `seek 3 start`
-- `seek 0 end`
-- `seek -1 end`
-- `seek 1 current`
-- `seek -1 relative`
-- `seek 10 end`
-- `seek 10 start`
-- `seek 10 current`
-- `t a a` ×8
-- `route bang seek`
-- `5 0 0 1 - - - 0`
-- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0` ×2
-- `cnv 2 550 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0` ×18
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0` ×20
-- `cnv 1 550 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0` ×18
-- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #7c7c7c #000000 0` ×18
-- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0` ×17
-- `cnv 1 550 1 empty empty flags: 8 12 0 13 #9f9f9f #000000 0` ×13
-- `cnv 1 1025 1 empty empty empty 8 12 0 13 #000000 #000000 0`
-- `bng 19 250 50 0 empty empty empty -35 10 0 10 #dfdfdf #000000 #000000` ×12
-- `file handle -q`
-- `file handle -v`
-- `file handle -m 0o600`
-- `verbose \$1` ×11
-- `tgl 19 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000 0 1` ×16
-- `file glob` ×7
-- `print DATA`
-- `print ERROR`
-- `symbol ~/*.*`
-- `symbol` ×6
-- `symbol .*` ×3
-- `symbol %WinDir%/*.exe`
-- `symbol *` ×3
-- `symbol .` ×9
-- `symbol /tmp/*.pd`
-- `symbol ../*/`
-- `openpanel 1` ×7
-- `t s` ×2
-- `\$2 \$1` ×2
-- `route 0 1` ×2
-- `print files`
-- `symbol \$1/*`
-- `symbol \$1/*.pd \, symbol \$1/*/`
-- `print pd-files`
-- `symbol ..` ×2
-- `symbol /tmp/*`
-- `symbol /*/foo`
-- `symbol file.txt`
-- `symbol *.txt`
-- `symbol fi?e.txt`
-- `symbol */`
-- `cnv 1 600 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×3
-- `cnv 5 550 5 empty empty INLET: 8 18 0 13 #202020 #000000 0` ×16
-- `file glob -q`
-- `file glob -v`
-- `file stat` ×5
-- `file which` ×5
-- `79 0 0 0 - - - 0`
-- `print found`
-- `print not!found`
-- `symbol hilbert~.pd`
-- `47 0 0 0 - - - 0`
-- `unpack s f`
-
-_… 161 weitere Objekt-Typen (siehe Rohtext/txt)_
 

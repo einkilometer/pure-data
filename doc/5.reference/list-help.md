@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/list-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/list-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 652 |
-| Verbindungen | 222 |
-| Verschachtelungstiefe | 2 |
-| Canvas-Ebenen | 27 |
+_652 Objekte · 222 Verbindungen · Tiefe 2 · 27 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -298,89 +291,4 @@ Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, 
 ```text
 (keine Quellen mit ausgehenden Kanten gefunden)
 ```
-
-## Objekte
-
-- `list` ×4
-- `print message`
-- `list x.wav 48000`
-- `read \$1 \$2`
-- `set x.wav 48000`
-- `x.wav 48000`
-- `list 48000 x.wav`
-- `48000 x.wav`
-- `print number-first`
-- `message`
-- `bng 19 250 50 0 empty empty empty 0 -10 0 12 #dfdfdf #000000 #000000`
-- `list append` ×4
-- `list prepend` ×4
-- `list trim` ×5
-- `list split` ×3
-- `1 2 3` ×8
-- `list cis boom bah` ×8
-- `walk the dog` ×7
-- `print trim` ×2
-- `1 x y` ×2
-- `55` ×2
-- `cnv 5 550 5 empty empty INLET: 8 18 0 13 #202020 #000000 0` ×4
-- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0` ×8
-- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0` ×11
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0` ×13
-- `cnv 1 500 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `10 0 0 0 - - - 0` ×10
-- `symbol cat`
-- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000` ×26
-- `5 0 0 0 - - - 0` ×12
-- `list x y z` ×3
-- `go dog go` ×3
-- `4 5 6 and 7` ×3
-- `35 0 0 0 - - - 0` ×5
-- `print append`
-- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0` ×7
-- `cnv 1 550 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0` ×10
-- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #7c7c7c #000000 0` ×10
-- `cnv 1 600 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `list append x y z`
-- `4 0 5 0 - - - 0`
-- `print split1`
-- `1 2` ×3
-- `1` ×4
-- `1 2 3 4` ×2
-- `1 2 so are you` ×3
-- `20 0 0 0 - - - 0` ×3
-- `cnv 2 550 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0` ×3
-- `cnv 1 550 1 empty empty 3rd: 8 12 0 13 #7c7c7c #000000 0`
-- `cnv 1 570 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×4
-- `symbol a` ×3
-- `route bang` ×3
-- `print split3`
-- `print split2`
-- `list split, f 15`
-- `print prepend`
-- `list prepend 1 2 3, f 19`
-- `250`
-- `500`
-- `750`
-- `1000`
-- `t l l` ×2
-- `print start` ×2
-- `list split 1, f 16`
-- `del` ×2
-- `print bang`
-- `0 250 250 500`
-- `print done` ×2
-- `list store, f 28`
-- `append \$1`
-- `50 0 0 0 - - - 0` ×2
-- `list append, f 14`
-- `t l`
-- `250 57`
-- `500 52`
-- `750 55`
-- `list split 2`
-- `print pitch`
-- `60 0 0 0 - - - 0` ×2
-- `unpack f f`
-
-_… 72 weitere Objekt-Typen (siehe Rohtext/txt)_
 

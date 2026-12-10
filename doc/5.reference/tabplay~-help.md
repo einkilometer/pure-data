@@ -6,14 +6,7 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/tabplay~-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/tabplay~-help.pd.txt#L1>
 
-## Kennzahlen
-
-| Kennzahl | Wert |
-|---|---|
-| Objekte | 112 |
-| Verbindungen | 36 |
-| Verschachtelungstiefe | 2 |
-| Canvas-Ebenen | 9 |
+_112 Objekte · 36 Verbindungen · Tiefe 2 · 9 Canvas-Ebene(n)_
 
 ## Beschreibung
 
@@ -70,23 +63,15 @@ msg „0 48000“
 
 msg „48000“
 └─▶ tabplay~ sample-table  (inlet 0: Tabellenname)
-    ├─▶ output~  (inlet 0: Signal)  … bereits oben
-    └─▶ bng #16  (inlet 0: beliebige Nachricht → Bang)  … bereits oben
 
 msg „48000 1000“
 └─▶ tabplay~ sample-table  (inlet 0: Tabellenname)
-    ├─▶ output~  (inlet 0: Signal)  … bereits oben
-    └─▶ bng #16  (inlet 0: beliebige Nachricht → Bang)  … bereits oben
 
 msg „stop“
 └─▶ tabplay~ sample-table  (inlet 0: Tabellenname)
-    ├─▶ output~  (inlet 0: Signal)  … bereits oben
-    └─▶ bng #16  (inlet 0: beliebige Nachricht → Bang)  … bereits oben
 
 msg „set sample“
 └─▶ tabplay~ sample-table  (inlet 0: Tabellenname)
-    ├─▶ output~  (inlet 0: Signal)  … bereits oben
-    └─▶ bng #16  (inlet 0: beliebige Nachricht → Bang)  … bereits oben
 
 loadbang
 └─▶ msg „read ../sound/bell.aiff sample-table“  (inlet 0: Bang löst Ausgabe aus)
@@ -94,58 +79,5 @@ loadbang
 
 bng #32
 └─▶ tabplay~ sample-table  (inlet 0: Tabellenname)
-    ├─▶ output~  (inlet 0: Signal)  … bereits oben
-    └─▶ bng #16  (inlet 0: beliebige Nachricht → Bang)  … bereits oben
 ```
-
-## Objekte
-
-- `tabwrite~`
-- `tabplay~` ×3
-- `soundfiler` ×4
-- `tabread4~`
-- `0 48000`
-- `48000`
-- `48000 1000`
-- `stop`
-- `bng 23 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000`
-- `set sample`
-- `output~` ×3
-- `declare -stdpath ./`
-- `loadbang` ×4
-- `array define \$0-x`
-- `f \$0`
-- `set \$1`
-- `symbol \$0-x`
-- `7 0 0 0 - - - 0`
-- `read -resize ../sound/bell.aiff \$1-x`
-- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000` ×2
-- `array`
-- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0`
-- `cnv 2 550 2 empty empty ARGUMENT: 8 12 0 13 #202020 #000000 0`
-- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
-- `cnv 1 550 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0`
-- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #7c7c7c #000000 0`
-- `cnv 1 850 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
-- `inlet`
-- `pdcontrol`
-- `dir`
-- `pack s s`
-- `\; pd open \$1 \$2`
-- `makefilename %s/../2.control.examples`
-- `15.array.pd`
-- `16.more.arrays.pd`
-- `bng 17 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000`
-- `tabread~`
-- `tabplay~ left right`
-- `bng 22 250 50 0 empty empty empty 0 -10 0 12 #dfdfdf #000000 #000000`
-- `snake~ out`
-- `set right left`
-- `set left right`
-- `bng 19 250 50 0 empty empty empty 0 -10 0 12 #dfdfdf #000000 #000000`
-- `read ../sound/bell.aiff left \, read ../sound/voice.wav right, f 29`
-- `cnv 19 248 98 empty empty empty 20 12 0 12 #e0e0e0 #404040 0` ×3
-- `read ../sound/bell.aiff sample-table`
-- `tabplay~ sample-table`
 
