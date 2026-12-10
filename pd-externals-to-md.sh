@@ -46,8 +46,24 @@ resolve_src_dir
 [ -x "$PDTK" ] || fail "pdtk nicht gefunden/ausführbar: $PDTK"
 command -v jq >/dev/null 2>&1 || fail "jq ist nicht installiert (brew install jq)"
 
-# Anzeigename: "<Titel aus README.md> (<slug>)" — zentral in pd-externals-common.sh
-TITLE="${TITLE:-$(title_for "$SRC_DIR")}"
+# Metadaten des Externals (Autor, Repository, Lizenz) — Datei external.json
+META="$SRC_DIR/external.json"
+meta_feld() {
+    [ -f "$META" ] || return 1
+    python3 -c 'import json,sys; d=json.load(open(sys.argv[1],encoding="utf-8")); print(d.get(sys.argv[2],""))' "$META" "$1" 2>/dev/null
+}
+META_AUTHOR="$(meta_feld author)"
+META_REPO="$(meta_feld repository)"
+META_LICENSE="$(meta_feld license)"
+META_HOMEPAGE="$(meta_feld homepage)"
+META_TITLE="$(meta_feld title)"
+
+# Anzeigename: "<Titel aus external.json bzw. README.md> (<slug>)"
+if [ -n "$META_TITLE" ]; then
+    TITLE="${TITLE:-$META_TITLE ($(basename "$SRC_DIR"))}"
+else
+    TITLE="${TITLE:-$(title_for "$SRC_DIR")}"
+fi
 url_prefix="$(url_prefix_for "$SRC_DIR")"
 
 echo "${BLUE}========================================${NC}"
@@ -139,6 +155,16 @@ while IFS= read -r -d '' file; do
     {
         printf '# %s\n\n' "$name"
         printf '%s · `%s`\n\n' "$group" "$kind"
+        if [ -n "$META_AUTHOR" ] || [ -n "$META_REPO" ]; then
+            printf '**Autor'
+            [ -n "$META_LICENSE" ] && printf '/Lizenz'
+            printf ':** %s' "${META_AUTHOR:-—}"
+            [ -n "$META_LICENSE" ] && printf ' (%s)' "$META_LICENSE"
+            if [ -n "$META_REPO" ]; then
+                printf ' · **Repository:** <%s>' "$META_REPO"
+            fi
+            printf '\n\n'
+        fi
 
         # ERSTER Link = PDF (Arcana-Augmentierung)
         printf '**PDF:** <%s>\n' "$BASE_URL${url_prefix:+/$url_prefix}/$rel_base.pdf#L1"

@@ -1,0 +1,11 @@
+{
+  "slug": "lct",
+  "title": "Live Coding Toolkit for Pure Data",
+  "abbreviation": "LCT",
+  "author": "Andrew R. Brown",
+  "repository": "https://github.com/algomusic/Live-Coding-Toolkit-for-Pure-Data",
+  "homepage": "https://www.explodingart.com/arb/",
+  "license": "MIT",
+  "license_file": "LICENSE",
+  "year": 2021
+}

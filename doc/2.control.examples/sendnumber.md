@@ -2,6 +2,8 @@
 
 Pure Data documentation (doc) / 2.control.examples · `External / Abstraktion`
 
+**Autor/Lizenz:** Miller Puckette and others (BSD) · **Repository:** <https://github.com/pure-data/pure-data>
+
 **PDF:** <https://github.com/einkilometer/pure-data/tree/main/doc/2.control.examples/sendnumber.pdf#L1>
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/2.control.examples/sendnumber.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/2.control.examples/sendnumber.pd.txt#L1>

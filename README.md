@@ -96,12 +96,31 @@ OUT_DIR=staging ./pd-externals-build-all.sh
 
 A new external is just a folder:
 
-1. `externals/<slug>/` with the patches and a `README.md` (its first heading
-   becomes the title in the generated markdown).
+1. `externals/<slug>/` with the patches and an `external.json` that names the
+   library, its author and the upstream repository (see below).
 2. Print the patches in Pure Data ("paste the subpatch to print as ps.pd") –
    the `.ps` files land next to the patches as `<patch>.pd.ps`.
 3. `./pd-externals-build-all.sh` – it converts the `.ps` to `.pdf`, writes
    `.pd.txt`, `.json` and `.md`, and prints a summary per external.
+
+### Externals, authors and upstream repositories
+
+Every external carries its provenance next to the patches in `external.json`:
+
+```json
+{
+  "slug": "lct",
+  "title": "Live Coding Toolkit for Pure Data",
+  "author": "Andrew R. Brown",
+  "repository": "https://github.com/algomusic/Live-Coding-Toolkit-for-Pure-Data",
+  "license": "MIT"
+}
+```
+
+`externals-index.sh` turns these files into [externals/README.md](externals/README.md),
+a table with abbreviation, library, author, repository, license and size.
+The author and repository also appear in the header of every generated
+markdown file.
 
 ### The individual steps
 
@@ -111,7 +130,7 @@ A new external is just a folder:
 | `pd-externals-to-txt.sh` | `<patch>.pd` → `<patch>.pd.txt` | byte identical, `TXT_EXT` changes the suffix |
 | `pd-externals-to-json.sh` | object graph as JSON | needs `pdtk`; keeps `online_pdf` first for link rendering |
 | `pd-externals-to-md.sh` | markdown per patch (reading version) | links, numbers, comments, `## Ablauf` with legend, class roles, object list; `SLIM=1` gives the lean variant for indexes, `MAX_TRACE_LINES` / `MAX_TRACE_LINES_FULL` cap the trace |
-| `pd-externals-ps2pdf.sh` | `<patch>.pd.ps` → `<patch>.pdf` | Ghostscript with `-dEPSCrop`; `SKIP_EXISTING=1` keeps old PDFs |
+| `pd-externals-ps2pdf.sh` | `<patch>.pd.ps` → `<patch>.pdf` | Ghostscript with `-dEPSCrop`; `SKIP_EXISTING=1` keeps old PDFs. The `.ps` files are **not** in this repository (`.gitignore`) — they stay local |
 | `pd-externals-to-pdf.sh` | fallback: schematic PDF from the `.pd` | needs `pd-render-svg.py` and `rsvg-convert`; only with `PDF_FALLBACK=1` |
 | `pd-trace.py` | flow trace text for one patch | `--no-classes`, `--no-repeats`, `--max-lines N` |
 | `pd_class_semantics.py` | role and port semantics per class | data file, 319 classes |
@@ -125,6 +144,7 @@ A new external is just a folder:
 | `doc-classes-md.sh` | writes `doc/pd-klassen.md`, the class reference used by the markdown files |
 | `doc-fill-pdfs.sh` | fills missing doc PDFs from a `ps/` folder (not part of the repository at the moment) |
 | `pd2json.sh`, `html2md.sh` | older generators used for the first version of the doc folder |
+| `externals-index.sh` | writes `externals/README.md` from the `external.json` files |
 | `check-corpus.py` | verifies the whole corpus (missing or changed files, JSON, markdown sections); exit code 1 on errors |
 
 ### What the markdown is for

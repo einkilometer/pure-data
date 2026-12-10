@@ -25,8 +25,12 @@ brew install ghostscript
 # Quellen in den Ordner legen; der Ordnername ist der Slug und erscheint in allen URLs
 rsync -a ~/pd-inventory/externals/<Projekt>-main/ externals/<slug>/
 
+# external.json anlegen: Titel, Autor, Upstream-Repository, Lizenz
+# (siehe externals/lct/external.json als Vorlage)
+
 # Patches in Pure Data drucken ("paste the subpatch to print as ps.pd"),
 # die PostScript-Dateien landen als <patch>.pd.ps neben den Patches.
+# Sie sind bewusst NICHT im Repo (.gitignore: *.ps) — nur lokal als Vorlage.
 ```
 
 ## 2. Erzeugen
@@ -39,6 +43,7 @@ OUT_DIR=staging ./pd-externals-build-all.sh # in einen Staging-Ordner statt dane
 # doc-Baum: Markdown je Patch und die zentrale Klassenreferenz
 ./doc-to-md.sh
 ./doc-classes-md.sh
+./externals-index.sh        # externals/README.md mit Autor und Upstream-Repo
 
 # Einzelne Schritte, wenn nur eines nötig ist:
 EXTERNAL=lct ./pd-externals-to-txt.sh
@@ -106,6 +111,9 @@ Blob-Ansicht um; ein `curl -L` braucht es nur, wenn man den Endstatus sehen will
 
 ## 7. Bekannte Eigenheiten
 
+* Die `.ps`-Dateien sind nicht im Repo. Ein frischer Clone hat also keine
+  Druckvorlagen; die PDFs selbst liegen aber bei, und `build-all` überspringt
+  die PDF-Stufe, wenn keine `.ps` da sind.
 * Ghostscript schreibt nicht byte-deterministisch (Zeitstempel im PDF). Deshalb
   bleiben vorhandene PDFs liegen; `FORCE_PDF=1` erzeugt sie neu und macht den
   Arbeitsbaum „schmutzig", obwohl der Inhalt gleich ist.

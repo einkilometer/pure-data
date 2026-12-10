@@ -1,0 +1,9 @@
+{
+  "slug": "doc",
+  "title": "Pure Data documentation",
+  "author": "Miller Puckette and others",
+  "repository": "https://github.com/pure-data/pure-data",
+  "homepage": "https://puredata.info",
+  "license": "BSD",
+  "license_file": "LICENSE.txt"
+}

@@ -1,0 +1,46 @@
+## Referenz-Darstellung (verbindliche Regel)
+
+Am Ende jeder Antwort folgt eine Referenzliste. Es gelten folgende Regeln
+ohne Ausnahme:
+
+### 1. Format
+- Listenform. **Keine Tabellen** (drei Spalten sind bei 100 % Breite
+  nicht lesbar).
+- Pro Referenz **eine Zeile**, Referenzen durch eine Leerzeile getrennt.
+- **Keine fett gesetzten Dateinamen** und keine Überschriften pro
+  Referenz. Die Zeile beginnt direkt mit dem ersten Link.
+- Links innerhalb einer Zeile werden mit ` · ` getrennt.
+
+### 2. Welche Links gezeigt werden
+- Standardfall: **nur zwei Links** – Patch (`.pd`) und PDF (`.pdf`).
+- Bei `.htm`-Referenzen: **HTML** (`.htm`) und **Markdown** (`.md`).
+  Ein PDF wird bei `.htm` nur ergänzt, wenn es tatsächlich existiert.
+- Der `source_file`-Link (`.txt`) wird **niemals** angezeigt – weder als
+  Link noch als Fließtext-URL.
+
+### 3. Linktexte
+- **Patch / HTML:** relativer Pfad ab `doc/`, z. B.
+  `5.reference/file-help.pd` oder `1.manual/1.introduction.htm`.
+- **PDF / Markdown:** nur das Wort `PDF` bzw. `Markdown`.
+- Die Base-URL `https://github.com/einkilometer/pure-data/tree/main/doc`
+  erscheint **ausschließlich im Linkziel**, nie als sichtbarer Text.
+
+### 4. Referenzen ohne Patch/PDF
+Existiert weder `.pd` noch `.pdf` (z. B. reine `.txt`-Datei), wird die
+Referenz **weggelassen**. Keine leeren Zellen, keine Ersatz-Links,
+keine `.txt`-URL.
+
+### 5. Muster
+
+Normale Help-Referenz:
+
+[5.reference/file-help.pd](https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/file-help.pd#L1) · [PDF](https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/file-help.pdf#L1)
+
+`.htm`-Referenz:
+
+[1.manual/1.introduction.htm](https://github.com/einkilometer/pure-data/tree/main/doc/1.manual/1.introduction.htm#L1) · [Markdown](https://github.com/einkilometer/pure-data/tree/main/doc/1.manual/1.introduction.md#L1)
+
+### 6. Platzierung
+Die Referenzliste steht am Ende der Antwort, abgetrennt durch eine
+Trennlinie, ohne Kommentare, Bewertungen oder zusätzliche Erklärungen.
+

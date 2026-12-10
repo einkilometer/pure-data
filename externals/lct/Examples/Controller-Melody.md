@@ -2,6 +2,8 @@
 
 Live Coding Toolkit for Pure Data (lct) / Examples · `Beispiel-Patch`
 
+**Autor/Lizenz:** Andrew R. Brown (MIT) · **Repository:** <https://github.com/algomusic/Live-Coding-Toolkit-for-Pure-Data>
+
 **PDF:** <https://github.com/einkilometer/pure-data/tree/main/externals/lct/Examples/Controller-Melody.pdf#L1>
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/externals/lct/Examples/Controller-Melody.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/externals/lct/Examples/Controller-Melody.pd.txt#L1>

@@ -2,6 +2,8 @@
 
 Live Coding Toolkit for Pure Data (lct) · `External / Abstraktion`
 
+**Autor/Lizenz:** Andrew R. Brown (MIT) · **Repository:** <https://github.com/algomusic/Live-Coding-Toolkit-for-Pure-Data>
+
 **PDF:** <https://github.com/einkilometer/pure-data/tree/main/externals/lct/polysample~.pdf#L1>
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/externals/lct/polysample~.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/externals/lct/polysample~.pd.txt#L1>
