@@ -81,11 +81,19 @@ def load(pd_path):
     if not os.path.exists(json_path):
         return None, None
     data = json.load(open(json_path, encoding="utf-8"))
-    out = subprocess.run([PDTK, "list", "--depth", "0", pd_path, "--json"],
-                         capture_output=True, text=True)
-    if out.returncode != 0:
-        return None, None
-    return data, json.loads(out.stdout)
+    # pdtk kann unter Last sporadisch scheitern — ein Wiederholungsversuch
+    for versuch in range(2):
+        out = subprocess.run([PDTK, "list", "--depth", "0", pd_path, "--json"],
+                             capture_output=True, text=True)
+        if out.returncode == 0:
+            try:
+                return data, json.loads(out.stdout)
+            except json.JSONDecodeError:
+                pass
+        if versuch == 0:
+            import time
+            time.sleep(0.2)
+    return None, None
 
 
 def build(pd_path):
