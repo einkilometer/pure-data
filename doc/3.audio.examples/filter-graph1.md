@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 3.audio.examples · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/3.audio.examples/filter-graph1.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/3.audio.examples/filter-graph1.pd.txt#L1>
 
-_37 Objekte · 41 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 37 |
+| Verbindungen | 41 |
+| Verschachtelungstiefe | 0 |
+| Canvas-Ebenen | 1 |
 
 ## Beschreibung
 
@@ -16,6 +23,16 @@ fudge to estimate settling time
 This , together with its companion [filter-graph2] , measures a filter's frequency and phase response. Here we count from 0 to n-1 (where n is the table size) and output the index and a complex sinusoid at each frequency to test., f 50
 
 ## Ablauf
+
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
 
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
@@ -55,7 +72,46 @@ inlet
     └─▶ msg „; pd dsp 1“  (inlet 0: Bang löst Ausgabe aus)
 
 loadbang
+└─▶ bng  (inlet 0: beliebige Nachricht → Bang)
+    └─▶ t b b, f 6  (inlet 0: Wert)
+        ├─▶ f \$2  (inlet 0: setzen und ausgeben (heiß))
+        │   └─▶ /  (inlet 0: Wert (heiß))
+        │       ├─▶ floatatom #30  (inlet 0: Wert)
+        │       │   └─▶ *  (inlet 1: Faktor (kalt))
+        │       └─▶ expr max(50 , 40000/($f2*max($f1 , 1)))  (inlet 1: variabler Eingang 2)
+        └─▶ f \$1  (inlet 0: setzen und ausgeben (heiß))
+            └─▶ max 1  (inlet 0: Wert (heiß))
+                └─▶ /  (inlet 1: Divisor (kalt))
 ```
 
-_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
+## Objekte
+
+- `f`
+- `+ 1`
+- `t b b`
+- `0` ×3
+- `sel 1`
+- `1`
+- `7 0 0 0 - - - 0`
+- `phasor~`
+- `cos~` ×2
+- `-~ 0.25`
+- `inlet`
+- `outlet~` ×2
+- `t f f`
+- `outlet`
+- `\; pd dsp 1`
+- `>= \$1`
+- `metro`
+- `loadbang`
+- `t b b, f 6`
+- `max 1`
+- `f \$2`
+- `f \$1`
+- `/`
+- `*`
+- `5 0 0 0 - - - 0` ×2
+- `bng 19 250 50 0 empty empty empty 0 -6 0 8 #dfdfdf #000000 #000000`
+- `expr max(50 \, 40000/($f2*max($f1 \, 1)))`
+- `pack f f`
 

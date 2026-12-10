@@ -6,13 +6,30 @@ Live Coding Toolkit for Pure Data (lct) · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/externals/lct/polysample~.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/externals/lct/polysample~.pd.txt#L1>
 
-_115 Objekte · 144 Verbindungen · Tiefe 1 · 7 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 115 |
+| Verbindungen | 144 |
+| Verschachtelungstiefe | 1 |
+| Canvas-Ebenen | 7 |
 
 ## Beschreibung
 
 _(keine Kommentare im Patch)_
 
 ## Ablauf
+
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
 
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
@@ -53,7 +70,156 @@ loadbang #9
         └─▶ pack f f f f f f f f f f f  (inlet 4)
 
 inlet name
+└─▶ pack s f  (inlet 0: Wert 1 (heiß, löst Ausgabe aus))
+
+inlet start%
+└─▶ floatatom „0-1“ [0–1]  (inlet 0: Wert)
+
+inlet end%
+└─▶ floatatom [0–1]  (inlet 0: Wert)
+    └─▶ t b f #21  (inlet 0: Wert)
+        ├─▶ floatatom „samples“ [0–1]  (inlet 0: Wert)
+        └─▶ * 1  (inlet 1: Faktor (kalt))
+
+inlet speed
+└─▶ Unterpatch #54  (inlet 0: je nach Inhalt)
+    ├─▶ pack f f f f f f f f f f f  (inlet 0: Wert 1 (heiß, löst Ausgabe aus))
+    ├─▶ floatatom #51  (inlet 0: Wert)
+    ├─▶ f  (inlet 1: nur setzen, ohne Ausgabe (kalt))
+    │   └─▶ unpack 0 0 0 0 0 0 0 0  (inlet 0: Liste)
+    │       ├─▶ clip 0 108  (inlet 0: Wert)
+    │       │   └─▶ sel 0  (inlet 0: Wert)
+    │       │       └─▶ pack 0 100  (inlet 0: Wert 1 (heiß, löst Ausgabe aus))
+    │       │           └─▶ poly 8 1  (inlet 0: Note)
+    │       │               ├─▶ floatatom #35  (inlet 0: Wert)
+    │       │               ├─▶ floatatom #36  (inlet 0: Wert)
+    │       │               └─▶ floatatom #37  (inlet 0: Wert)
+    ├─▶ pack f f f f f f f f f f f  (inlet 5)
+    └─▶ pack f f f f f f f f f f f  (inlet 1: Wert 2 (kalt))
+
+inlet velocity
+└─▶ clip 0 127  (inlet 0: Wert)
+    └─▶ pack 0 100  (inlet 1: Wert 2 (kalt))
+
+inlet pitch
+├─▶ route list float bang  (inlet 0: Liste)
+│   ├─▶ unpack 0 0 0 0 0 0 0 0  (inlet 0: Liste)
+│   └─▶ f  (inlet 0: setzen und ausgeben (heiß))
+└─▶ bng #57  (inlet 0: beliebige Nachricht → Bang)
+    └─▶ random 6  (inlet 0: Bang (heiß))
+        └─▶ + 2  (inlet 0: Wert (heiß))
+            └─▶ / 10  (inlet 0: Wert (heiß))
+                └─▶ pack f f f f f f f f f f f  (inlet 8)
+
+bng #30
+└─▶ f \$0  (inlet 0: setzen und ausgeben (heiß))
+
+msg „clear“
+└─▶ poly 8 1  (inlet 0: Note)
+
+msg „stop“
+└─▶ poly 8 1  (inlet 0: Note)
+
+loadbang #48
+└─▶ msg „60“  (inlet 0: Bang löst Ausgabe aus)
+    └─▶ f  (inlet 1: nur setzen, ohne Ausgabe (kalt))
 ```
 
-_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
+## Klassen in diesem Patch
+
+Kurzrolle der beteiligten Klassen; die vollständige Referenz mit
+allen Inlets und Outlets steht in `doc/pd-klassen.md`.
+
+- `*` — Multiplikation · Inlets: 0: Wert (heiß) · 1: Faktor (kalt)
+- `+` — Addition · Inlets: 0: Wert (heiß) · 1: Summand (kalt)
+- `-` — Subtraktion · Inlets: 0: Wert (heiß) · 1: Subtrahend (kalt)
+- `/` — Division · Inlets: 0: Wert (heiß) · 1: Divisor (kalt)
+- `array` — Datenarray (Tabelle im Graph) · Inlets: —
+- `bng` — Bang-Button (UI-Auslöser) · Inlets: 0: beliebige Nachricht → Bang
+- `clip` — begrenzt Werte auf [min, max] · Inlets: 0: Wert · 1: untere Grenze · 2: obere Grenze
+- `clone` — mehrere Instanzen eines Unterpatches · Inlets: 0: je nach Inhalt
+- `expr` — berechnet einen Ausdruck · Inlets: 0: variabler Eingang 1 · 1: variabler Eingang 2
+- `f` — speichert einen Wert · Inlets: 0: setzen und ausgeben (heiß) · 1: nur setzen, ohne Ausgabe (kalt)
+- `floatatom` — Zahlenfeld (Eingabe/Anzeige) · Inlets: 0: Wert
+- `inlet` — Eingang eines Unterpatches · Inlets: —
+- `loadbang` — sendet beim Laden des Patches einen Bang · Inlets: —
+- `msg` — Message-Box: sendet ihren Text als Nachricht bei Bang · Inlets: 0: Bang löst Ausgabe aus
+- `outlet` — Ausgang eines Unterpatches · Inlets: 0: Wert
+- `outlet~` — Signal-Ausgang eines Unterpatches · Inlets: 0: Audiosignal
+- `pack` — bündelt Werte zu einer Liste · Inlets: 0: Wert 1 (heiß, löst Ausgabe aus) · 1: Wert 2 (kalt) · 2: Wert 3 (kalt)
+- `poly` — verteilt Noten auf Stimmen (MIDI-Polyfonie) · Inlets: 0: Note · 1: Velocity
+- `random` — Zufallszahl 0..N-1 · Inlets: 0: Bang (heiß) · 1: Bereich N (kalt)
+- `restore` — Unterpatch/Graph (Box, deren Inhalt separat liegt) · Inlets: 0: je nach Inhalt
+- `route` — verteilt Listen nach erstem Element auf Outlets · Inlets: 0: Liste
+- `sel` — vergleicht die Eingabe, feuert den passenden Outlet · Inlets: 0: Wert
+- `soundfiler` — lädt/speichert Audio-Dateien in ein Array · Inlets: 0: Dateiname (read) · 1: Array-Name · 2: max. Länge · 3: …
+- `spigot` — Tor: lässt Nachrichten durch oder blockiert · Inlets: 0: Nachricht · 1: 0 = blockiert, ungleich 0 = durch (kalt)
+- `stripnote` — unterdrückt Note-Off (Velocity 0) · Inlets: 0: Note · 1: Velocity
+- `t` — verteilt die Eingabe auf mehrere Outlets · Inlets: 0: Wert
+- `unpack` — vereinzelt eine Liste auf mehrere Outlets · Inlets: 0: Liste
+
+## Objekte
+
+- `soundfiler`
+- `8 0 0 2 \ Samples - - 0`
+- `8 0 0 2 \ Millis - - 0`
+- `5 0 0 2 samplerate - - 0`
+- `/ 44.1`
+- `f \$0`
+- `array define \$0-sampleData`
+- `pack s f`
+- `samples/hello.wav`
+- `loadbang` ×2
+- `* 0.001`
+- `inlet name`
+- `inlet start%`
+- `*`
+- `5 0 1 1 0-1 - - 0`
+- `8 0 0 0 - - - 0` ×2
+- `5 0 1 1 samples - - 0`
+- `inlet end%`
+- `inlet speed`
+- `t b f` ×2
+- `outlet~` ×2
+- `inlet velocity`
+- `clip 0 127`
+- `* 1`
+- `5 0 1 0 - - - 0`
+- `inlet pitch`
+- `symbol \$1`
+- `outlet` ×11
+- `list trim`
+- `pack s`
+- `inlet` ×4
+- `t b b`
+- `bng 15 250 50 0 empty empty empty 17 7 0 10 #fcfcfc #000000`
+- `+ 2`
+- `random 6`
+- `/ 10`
+- `5 0 0 0 - - - 0` ×8
+- `clear`
+- `stop`
+- `- 1`
+- `stripnote`
+- `spigot 0`
+- `poly 8 1`
+- `sel 0`
+- `unpack 0 0 0 0 0 0 0 0`
+- `pack 0 100`
+- `60`
+- `clone sample-wrapper 8`
+- `clip 0 108`
+- `until` ×3
+- `8` ×3
+- `f` ×7
+- `+ 1` ×3
+- `0` ×6
+- `t b b f` ×3
+- `t f b b` ×3
+- `route list float bang`
+- `bng 15 250 50 0 empty empty empty 17 7 0 10 #fcfcfc`
+- `read -resize \$1 \$2-sampleDataL \$2-sampleDataR`
+- `unpack f f f`
+- `expr if ($f1 == 1 \, 1 \, 2)`
+- `pack f f f f f f f f f f f`
 

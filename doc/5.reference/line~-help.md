@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/line~-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/line~-help.pd.txt#L1>
 
-_45 Objekte · 12 Verbindungen · Tiefe 1 · 2 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 45 |
+| Verbindungen | 12 |
+| Verschachtelungstiefe | 1 |
+| Canvas-Ebenen | 2 |
 
 ## Beschreibung
 
@@ -30,6 +37,16 @@ The [line~] object generates linear ramps whose levels and timing are determined
 Note that the [line~] is always bound to audio block boundaries. This means it always starts a ramp in the beginning of an audio block and finishes it at the end of an audio block as well. If you want better precision with ramps that are shorter than an audio block or ramps that start and stop in the middle of an audio blocks you can use [vline~] , which also has a delay parameter to schedule different ramps., f 85
 
 ## Ablauf
+
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
 
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
@@ -65,4 +82,30 @@ msg „0 , 1 1000“
 set-dsp-tgl
 └─▶ msg „; pd dsp \$1“  (inlet 0: Bang löst Ausgabe aus)
 ```
+
+## Objekte
+
+- `snapshot~`
+- `line~` ×3
+- `8 0 0 0 - - - 0`
+- `1 1000`
+- `2`
+- `stop`
+- `0`
+- `line`
+- `vline~`
+- `5 0 0 0 - - - 0`
+- `0 5000`
+- `metro 100`
+- `loadbang`
+- `\; pd dsp \$1`
+- `cnv 1 650 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
+- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
+- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
+- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
+- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
+- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #9f9f9f #000000 0`
+- `cnv 1 550 1 empty empty 2nd: 8 12 0 13 #9f9f9f #000000 0`
+- `0 \, 1 1000`
+- `set-dsp-tgl`
 

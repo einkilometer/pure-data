@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/block~-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/block~-help.pd.txt#L1>
 
-_88 Objekte · 16 Verbindungen · Tiefe 2 · 6 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 88 |
+| Verbindungen | 16 |
+| Verschachtelungstiefe | 2 |
+| Canvas-Ebenen | 6 |
 
 ## Beschreibung
 
@@ -63,6 +70,16 @@ updated for Pd version 0.56
 
 ## Ablauf
 
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
+
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
 ```text
@@ -70,4 +87,37 @@ Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, 
 set-dsp-tgl
 └─▶ msg „; pd dsp \$1“  (inlet 0: Bang löst Ausgabe aus)
 ```
+
+## Objekte
+
+- `fft~`
+- `bang~` ×2
+- `t b b`
+- `timer`
+- `8 0 0 0 - - - 0`
+- `tgl 19 0 empty empty empty 0 -6 0 8 #dfdfdf #000000 #000000 0 1`
+- `set 4096 1 1`
+- `set 4096 2 1`
+- `set 8192 1 1`
+- `set 4096 1 0.5`
+- `set 4096 1 2`
+- `bng 19 50 10 0 empty empty empty 0 -6 0 8 #dfdfdf #000000 #000000`
+- `switch~ 4096 1 1 0`
+- `set 4096 4 1 1024`
+- `noise~`
+- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000`
+- `tabwrite~ noise`
+- `switch~ 4096`
+- `cnv 19 254 138 empty empty empty 20 12 0 12 #ffffff #404040 0`
+- `../3.audio.examples/G04.control.blocksize`
+- `../3.audio.examples/J07.oversampling`
+- `\; pd dsp \$1`
+- `cnv 1 520 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
+- `cnv 5 550 5 empty empty INLET: 8 18 0 13 #202020 #000000 0`
+- `cnv 2 550 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0`
+- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
+- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
+- `block~`
+- `set-dsp-tgl`
+- `block~ 64 1 1 0`
 

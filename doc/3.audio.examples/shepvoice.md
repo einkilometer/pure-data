@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 3.audio.examples · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/3.audio.examples/shepvoice.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/3.audio.examples/shepvoice.pd.txt#L1>
 
-_29 Objekte · 20 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 29 |
+| Verbindungen | 20 |
+| Verschachtelungstiefe | 0 |
+| Canvas-Ebenen | 1 |
 
 ## Beschreibung
 
@@ -21,6 +28,16 @@ relative phase
 ('\$1' is the copy number , with 20 copies it goes from 0 to 9500), f 25
 
 ## Ablauf
+
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
 
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
@@ -56,4 +73,22 @@ loadbang
     └─▶ floatatom  (inlet 0: Wert)
         └─▶ +  (inlet 1: Summand (kalt))
 ```
+
+## Objekte
+
+- `line~` ×2
+- `*~`
+- `outlet~`
+- `mtof`
+- `osc~`
+- `pack f 50` ×2
+- `inlet` ×4
+- `expr exp(-$f1 * $f1 * $f2), f 32`
+- `/ 10`
+- `5 0 0 0 - - - 0`
+- `expr \$1 * 500`
+- `loadbang`
+- `+`
+- `expr fmod($f1 \, 10000) * 0.0002 - 1`
+- `expr $f3 + $f2 * $f1`
 

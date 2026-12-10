@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 3.audio.examples · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/3.audio.examples/sampvoice.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/3.audio.examples/sampvoice.pd.txt#L1>
 
-_49 Objekte · 59 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 49 |
+| Verbindungen | 59 |
+| Verschachtelungstiefe | 0 |
+| Canvas-Ebenen | 1 |
 
 ## Beschreibung
 
@@ -21,6 +28,16 @@ rise time (msec)
 decay time (msec)
 
 ## Ablauf
+
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
 
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
@@ -60,7 +77,45 @@ inlet
     │   └─▶ msg „0 5“  (inlet 0: Bang löst Ausgabe aus)
     │       └─▶ vline~ #40  (inlet 0: Zielwert, Dauer, Verzögerung als Liste)
     │           └─▶ *~ #0  (inlet 1: Faktor)
+    │               └─▶ *~ #8  (inlet 0: Signal)
+    │                   └─▶ outlet~  (inlet 0: Audiosignal)
+    ├─▶ f #16  (inlet 1: nur setzen, ohne Ausgabe (kalt))
+    ├─▶ del  (inlet 1: Verzögerung in ms)
+    ├─▶ f #15  (inlet 1: nur setzen, ohne Ausgabe (kalt))
+    ├─▶ f #14  (inlet 1: nur setzen, ohne Ausgabe (kalt))
+    ├─▶ f #13  (inlet 1: nur setzen, ohne Ausgabe (kalt))
+    └─▶ f #12  (inlet 1: nur setzen, ohne Ausgabe (kalt))
 ```
 
-_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
+## Objekte
+
+- `*~` ×4
+- `outlet~`
+- `makefilename sample%d`
+- `set \$1`
+- `dbtorms`
+- `unpack`
+- `sqrt` ×2
+- `delay 5`
+- `f` ×6
+- `mtof`
+- `/ 261.62`
+- `+`
+- `t b b b`
+- `+ 1`
+- `0 5`
+- `1 5`
+- `0 \, \$1 \$2`
+- `\$3 \, \$4 1e+07`
+- `\$5`
+- `0 \$1`
+- `inlet`
+- `vline~` ×3
+- `unpack f f f f f f f`
+- `pack f f f f f`
+- `del`
+- `tabread4~`
+- `bng 19 250 50 0 empty empty empty 0 -10 0 12 #dfdfdf #000000 #000000`
+- `* 48`
+- `* 4.8e+08`
 

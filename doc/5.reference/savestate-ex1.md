@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 5.reference · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/savestate-ex1.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/savestate-ex1.pd.txt#L1>
 
-_28 Objekte · 23 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 28 |
+| Verbindungen | 23 |
+| Verschachtelungstiefe | 0 |
+| Canvas-Ebenen | 1 |
 
 ## Beschreibung
 
@@ -17,6 +24,16 @@ This is an abstraction used by the [savestate] help file., f 29
 Here we build and send a single list of parameters we want to save. The next example shows how you can store more than a single list., f 32
 
 ## Ablauf
+
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
 
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
@@ -55,4 +72,29 @@ r \$0-freq #24
 r \$0-freq #25
 └─▶ f  (inlet 1: nur setzen, ohne Ausgabe (kalt))
 ```
+
+## Objekte
+
+- `osc~`
+- `7 0 10000 1 frequency - - 0`
+- `outlet~`
+- `7 0 10000 1 bandwidth - - 0`
+- `max 1`
+- `t b f`
+- `*~`
+- `expr~ exp(-$v1*$v1)`
+- `* 0.5`
+- `f`
+- `pack`
+- `savestate`
+- `unpack`
+- `/ 1`
+- `s \$0-bw`
+- `r \$0-bw`
+- `s \$0-set-bw`
+- `r \$0-set-bw`
+- `r \$0-set-freq`
+- `s \$0-freq`
+- `r \$0-freq` ×2
+- `s \$0-set-freq`
 

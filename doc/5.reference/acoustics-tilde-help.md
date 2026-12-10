@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/acoustics-tilde-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/acoustics-tilde-help.pd.txt#L1>
 
-_105 Objekte · 40 Verbindungen · Tiefe 1 · 3 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 105 |
+| Verbindungen | 40 |
+| Verschachtelungstiefe | 1 |
+| Canvas-Ebenen | 3 |
 
 ## Beschreibung
 
@@ -45,6 +52,16 @@ mutichannel signal support ----------->, f 20
 updated for Pd version 0.54
 
 ## Ablauf
+
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
 
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
@@ -85,7 +102,59 @@ floatatom #31
             └─▶ floatatom #24  (inlet 0: Wert)
 
 floatatom #32
+└─▶ sig~ #17  (inlet 0: Zahl)
+    └─▶ powtodb~ #20  (inlet 0: Signal)
+        └─▶ snapshot~ #13  (inlet 0: Signal)
+            └─▶ floatatom #14  (inlet 0: Wert)
+
+set-dsp-tgl
+└─▶ msg „; pd dsp \$1“  (inlet 0: Bang löst Ausgabe aus)
+
+r \$0-metro #68
+└─▶ snapshot~ #2  (inlet 0: Signal)
+
+r \$0-metro #69
+└─▶ snapshot~ #13  (inlet 0: Signal)
+
+r \$0-metro #70
+└─▶ snapshot~ #11  (inlet 0: Signal)
+
+r \$0-metro #71
+└─▶ snapshot~ #12  (inlet 0: Signal)
+
+r \$0-metro #72
+└─▶ snapshot~ #6  (inlet 0: Signal)
+
+r \$0-metro #73
+└─▶ snapshot~ #3  (inlet 0: Signal)
 ```
 
-_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
+## Objekte
+
+- `loadbang`
+- `mtof~` ×4
+- `snapshot~` ×7
+- `6 0 0 0 - - - 0` ×6
+- `ftom~` ×3
+- `dbtorms~` ×3
+- `sig~` ×6
+- `9 0 0 0 - - - 0` ×6
+- `rmstodb~` ×3
+- `dbtopow~` ×3
+- `powtodb~` ×3
+- `metro 100`
+- `\; pd dsp \$1` ×2
+- `mtof`
+- `expr~`
+- `cnv 5 550 5 empty empty INLET: 8 18 0 13 #202020 #000000 0`
+- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
+- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
+- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
+- `cnv 1 670 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
+- `set-dsp-tgl` ×2
+- `5 0 0 0 - - - 0` ×2
+- `r \$0-metro` ×7
+- `14 0 0 0 - - - 0`
+- `sig~ 60 69`
+- `s \$0-metro`
 

@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 7.stuff/tools · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/7.stuff/tools/testtone.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/7.stuff/tools/testtone.pd.txt#L1>
 
-_523 Objekte · 372 Verbindungen · Tiefe 3 · 19 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 523 |
+| Verbindungen | 372 |
+| Verschachtelungstiefe | 3 |
+| Canvas-Ebenen | 19 |
 
 ## Beschreibung
 
@@ -140,6 +147,16 @@ ch
 
 ## Ablauf
 
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
+
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
 ```text
@@ -174,4 +191,89 @@ floatatom [0–127] #79
 floatatom [1–64]
 └─▶ ctlout  (inlet 2: Kanal)
 ```
+
+## Objekte
+
+- `5 0 0 0 - - - 0` ×3
+- `notein`
+- `stripnote`
+- `4 0 0 0 - - - 0` ×6
+- `3 0 0 0 - - - 0` ×5
+- `ctlin`
+- `tgl 20 0 \$0-tone-ch1 \$0-tone-ch1 1 5 30 0 12 #dfdfdf #000000 #000000 0 1`
+- `tgl 20 0 \$0-tone-ch2 \$0-tone-ch2 2 5 30 0 12 #dfdfdf #000000 #000000 0 1`
+- `tgl 20 0 empty empty empty 20 8 0 8 #dfdfdf #000000 #000000 0 1`
+- `tgl 22 0 \$0-tone-hipass \$0-tone-hipass-set empty 23 8 0 12 #dfdfdf #000000 #000000 0 1`
+- `tgl 20 0 \$0-tone-ch3 \$0-tone-ch3 3 5 30 0 12 #dfdfdf #000000 #000000 0 1`
+- `tgl 20 0 \$0-tone-ch4 \$0-tone-ch4 4 5 30 0 12 #dfdfdf #000000 #000000 0 1`
+- `tgl 20 0 \$0-tone-ch5 \$0-tone-ch5 5 5 30 0 12 #dfdfdf #000000 #000000 0 1`
+- `tgl 20 0 \$0-tone-ch6 \$0-tone-ch6 6 5 30 0 12 #dfdfdf #000000 #000000 0 1`
+- `bng 19 250 50 0 \$0-tone-all \$0-tone-all empty 21 9 0 12 #dfdfdf #000000 #000000`
+- `bng 19 250 50 0 \$0-tone-none \$0-tone-none empty 21 9 0 12 #dfdfdf #000000 #000000`
+- `vradio 19 1 0 2 \$0-tone-type \$0-tone-type-set empty 0 -6 0 8 #dfdfdf #000000 #000000 0`
+- `vradio 19 1 0 3 \$0-tone-radio \$0-tone-radio-set empty 0 -6 0 8 #dfdfdf #000000 #000000 0`
+- `tgl 20 0 \$0-tone-ch7 \$0-tone-ch7 7 5 30 0 12 #dfdfdf #000000 #000000 0 1`
+- `tgl 20 0 \$0-tone-ch8 \$0-tone-ch8 8 5 30 0 12 #dfdfdf #000000 #000000 0 1`
+- `4 0 100 1 - \$0-tone-level-set \$0-tone-level 16`
+- `5 0 136 1 - \$0-tone-pitch-set \$0-tone-pitch 0`
+- `6 0 20000 1 - \$0-tone-hz-set \$0-tone-hz 0`
+- `bng 20 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000` ×2
+- `vradio 19 1 0 8 \$0-inch-sel \$0-inch-sel empty 0 -8 0 10 #dfdfdf #000000 #000000 0`
+- `vradio 19 1 0 8 \$0-outch-sel \$0-outch-sel empty 0 -8 0 10 #dfdfdf #000000 #000000 0`
+- `4 0 120 0 - \$0-input-monitor-gain-set \$0-input-monitor-gain 16`
+- `vu 19 120 \$0-vu1 empty -1 -10 0 12 #404040 #000000 0 0`
+- `vu 19 120 \$0-vu2 empty -1 -10 0 10 #404040 #000000 1 0`
+- `vu 19 120 \$0-vu3 empty -1 -10 0 12 #404040 #000000 0 0`
+- `vu 19 120 \$0-vu4 empty -1 -10 0 10 #404040 #000000 1 0`
+- `vu 19 120 \$0-vu5 empty -1 -10 0 12 #404040 #000000 0 0`
+- `vu 19 120 \$0-vu6 empty -1 -10 0 10 #404040 #000000 1 0`
+- `vu 19 120 \$0-vu7 empty -1 -10 0 12 #404040 #000000 0 0`
+- `vu 19 120 \$0-vu8 empty -1 -10 0 10 #404040 #000000 1 0`
+- `osc~`
+- `mtof`
+- `6 0 0 0 - - - 0` ×2
+- `r \$0-tone-pitch`
+- `noise~`
+- `+~` ×9
+- `- 1`
+- `* -1`
+- `line~` ×12
+- `*~` ×19
+- `\$1 20` ×2
+- `0 0 0 0 - - - 0`
+- `dbtorms` ×2
+- `s~ \$0-tone-osc`
+- `r \$0-tone-radio`
+- `0`
+- `80`
+- `60`
+- `r \$0-tone-type`
+- `r \$0-tone-level`
+- `s \$0-tone-level-set`
+- `set \$1` ×12
+- `s \$0-tone-pitch-set`
+- `r \$0-tone-hz`
+- `s \$0-tone-hz-set`
+- `ftom`
+- `select 0 1 2, f 15`
+- `pack f 50` ×2
+- `abs~` ×9
+- `snapshot~` ×9
+- `rmstodb` ×9
+- `inlet~` ×9
+- `- 100` ×18
+- `t f b` ×9
+- `slop~ 0 0 2 0 1e+09` ×9
+- `pack` ×9
+- `env~ 2048 512` ×9
+- `s \$0-test-vu`
+- `clip 0 100`
+- `sel 0 1 2 3 4 5 6 7` ×2
+- `s \$0-inchlist`
+- `r \$0-inch-sel`
+- `set 1 2 3 4 5 6 7 8` ×2
+- `set 9 10 11 12 13 14 15 16` ×2
+- `set 17 18 19 20 21 22 23 24` ×2
+
+_… 89 weitere Objekt-Typen (siehe .pd.txt)_
 

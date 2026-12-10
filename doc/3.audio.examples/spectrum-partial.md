@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 3.audio.examples · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/3.audio.examples/spectrum-partial.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/3.audio.examples/spectrum-partial.pd.txt#L1>
 
-_30 Objekte · 19 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 30 |
+| Verbindungen | 19 |
+| Verschachtelungstiefe | 0 |
+| Canvas-Ebenen | 1 |
 
 ## Beschreibung
 
@@ -24,6 +31,16 @@ Amplitude control via [pack] , [line~] , and [*~].
 Finally get the strength from the table. Note that we use the control object , [tabread4] , not [tabread4~].
 
 ## Ablauf
+
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
 
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
@@ -54,4 +71,25 @@ r pitch
 r whammybar
 └─▶ -  (inlet 1: Subtrahend (kalt))
 ```
+
+## Objekte
+
+- `osc~`
+- `r poll-table`
+- `+ 50`
+- `dbtorms`
+- `0`
+- `line~`
+- `*~`
+- `r pitch`
+- `mtof`
+- `f`
+- `* \$1`
+- `ftom`
+- `-`
+- `r whammybar`
+- `tabread4 spectrum-tab`
+- `moses 1`
+- `outlet~`
+- `pack f 30`
 

@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 3.audio.examples · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/3.audio.examples/filter-graph2.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/3.audio.examples/filter-graph2.pd.txt#L1>
 
-_59 Objekte · 57 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 59 |
+| Verbindungen | 57 |
+| Verschachtelungstiefe | 0 |
+| Canvas-Ebenen | 1 |
 
 ## Beschreibung
 
@@ -30,6 +37,16 @@ cutoff freq. for low-pass filters, f 16
 [filter-graph2]: measures frequency and phase response of a filter , which should be driven by a [filter-graph1] object. We need the three outputs of filter-graph1 , plus the filter output., f 64
 
 ## Ablauf
+
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
 
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
@@ -69,7 +86,57 @@ inlet
     │           └─▶ snapshot~ #4  (inlet 0: Signal)
     └─▶ expr 10000/$f1  (inlet 0: variabler Eingang 1)
         └─▶ floatatom #55  (inlet 0: Wert)
+            ├─▶ butterworth3~ 80 100000 0 #53  (inlet 1: Frequenz)
+            └─▶ butterworth3~ 80 100000 0 #6  (inlet 1: Frequenz)
+
+inlet~ #18
+├─▶ *~ #0  (inlet 0: Signal)
+│   └─▶ butterworth3~ 80 100000 0 #53  (inlet 0: Signal)
+└─▶ env~ 2048  (inlet 0: Signal)
+    └─▶ f #28  (inlet 1: nur setzen, ohne Ausgabe (kalt))
+        └─▶ dbtopow  (inlet 0: dB)
+            └─▶ expr sqrt($f1*$f1 + $f2*$f2)/$f3  (inlet 2)
+
+inlet~ #19
+└─▶ *~ #1  (inlet 0: Signal)
+    └─▶ butterworth3~ 80 100000 0 #6  (inlet 0: Signal)
+
+inlet~ #20
+├─▶ *~ #1  (inlet 1: Faktor)
+└─▶ *~ #0  (inlet 1: Faktor)
 ```
 
-_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
+## Objekte
+
+- `*~` ×2
+- `t b b` ×2
+- `atan2`
+- `snapshot~` ×2
+- `butterworth3~ 80 100000 0` ×2
+- `inlet`
+- `expr $f1 + 6.283 * ($f1 < -0.01)`
+- `t b f b`
+- `symbol \$2`
+- `symbol`
+- `0`
+- `1`
+- `sel symbol, f 11`
+- `5 0 0 0 - - - 0` ×2
+- `f` ×3
+- `inlet~` ×3
+- `spigot`
+- `t f b` ×2
+- `tabwrite \$1`
+- `tabwrite \$2`
+- `env~ 2048`
+- `t f f b`
+- `dbtopow`
+- `expr sqrt($f1*$f1 + $f2*$f2)/$f3`
+- `sel 0`
+- `- 1`
+- `unpack`
+- `expr 10000/$f1`
+- `swap`
+- `* -1`
+- `b`
 

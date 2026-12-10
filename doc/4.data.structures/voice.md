@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 4.data.structures · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/4.data.structures/voice.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/4.data.structures/voice.pd.txt#L1>
 
-_49 Objekte · 62 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 49 |
+| Verbindungen | 62 |
+| Verschachtelungstiefe | 0 |
+| Canvas-Ebenen | 1 |
 
 ## Beschreibung
 
@@ -18,6 +25,16 @@ noise source to filter, f 12
 amp and ramp time
 
 ## Ablauf
+
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
 
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
@@ -57,7 +74,53 @@ inlet
     │           └─▶ line~ #25  (inlet 0: Zielwert)
     │               ├─▶ *~ #26  (inlet 0: Signal)
     │               │   ├─▶ *~ #27  (inlet 0: Signal)
+    │               │   │   └─▶ vcf~ 10 #33  (inlet 1: Frequenz)
+    │               │   └─▶ *~ #27  (inlet 1: Faktor)
+    │               └─▶ *~ #26  (inlet 1: Faktor)
+    ├─▶ data-array amp  (inlet 0)
+    │   ├─▶ / 2  (inlet 0: Wert (heiß))
+    │   │   └─▶ sqrt #2  (inlet 0: Wert (heiß))
+    │   │       └─▶ pack #39  (inlet 0: Wert 1 (heiß, löst Ausgabe aus))
+    │   │           └─▶ line~ #1  (inlet 0: Zielwert)
+    │   │               ├─▶ *~ #3  (inlet 0: Signal)
+    │   │               │   ├─▶ *~ #4  (inlet 0: Signal)
+    │   │               │   └─▶ *~ #4  (inlet 1: Faktor)
+    │   │               └─▶ *~ #3  (inlet 1: Faktor)
+    │   └─▶ pack #39  (inlet 1: Wert 2 (kalt))
+    └─▶ + #10  (inlet 1: Summand (kalt))
+
+r reset
+└─▶ msg „0 20“  (inlet 0: Bang löst Ausgabe aus)
+    └─▶ line~ #1  (inlet 0: Zielwert)
+
+noise~
+├─▶ vcf~ 10 #33  (inlet 0: Signal)
+│   └─▶ *~ #41  (inlet 0: Signal)
+│       └─▶ outlet~  (inlet 0: Audiosignal)
+├─▶ vcf~ 10 #34  (inlet 0: Signal)
+│   └─▶ *~ #41  (inlet 0: Signal)
+└─▶ vcf~ 10 #35  (inlet 0: Signal)
+    └─▶ *~ #41  (inlet 0: Signal)
 ```
 
-_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
+## Objekte
+
+- `inlet`
+- `line~` ×4
+- `sqrt` ×7
+- `*~` ×9
+- `outlet~`
+- `mtof` ×3
+- `+` ×2
+- `pack` ×4
+- `r reset`
+- `0 20`
+- `noise~`
+- `-`
+- `vcf~ 10` ×3
+- `/ 2`
+- `data-array amp`
+- `data-array pitch`
+- `5 0 0 0 - - - 0`
+- `unpack p f`
 

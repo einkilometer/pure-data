@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 3.audio.examples · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/3.audio.examples/osc-voice.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/3.audio.examples/osc-voice.pd.txt#L1>
 
-_41 Objekte · 34 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 41 |
+| Verbindungen | 34 |
+| Verschachtelungstiefe | 0 |
+| Canvas-Ebenen | 1 |
 
 ## Beschreibung
 
@@ -25,6 +32,16 @@ amp ->
 pitch ->
 
 ## Ablauf
+
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
 
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
@@ -63,4 +80,25 @@ r pit\$1
     │       └─▶ s pit\$1  (inlet 0: Nachricht)
     └─▶ line~ #0  (inlet 1: Dauer in ms)
 ```
+
+## Objekte
+
+- `line~` ×2
+- `*~` ×5
+- `dbtorms`
+- `t l b, f 8`
+- `pack`
+- `unpack`
+- `osc~`
+- `mtof`
+- `sqrt` ×4
+- `outlet~`
+- `5 0 0 0 - - - 0` ×2
+- `set \$1` ×2
+- `unpack f f`
+- `f 30`
+- `r amp\$1`
+- `s amp\$1`
+- `s pit\$1`
+- `r pit\$1`
 

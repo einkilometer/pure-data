@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/vu-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/vu-help.pd.txt#L1>
 
-_308 Objekte · 181 Verbindungen · Tiefe 4 · 20 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 308 |
+| Verbindungen | 181 |
+| Verschachtelungstiefe | 4 |
+| Canvas-Ebenen | 20 |
 
 ## Beschreibung
 
@@ -117,6 +124,16 @@ click ->
 
 ## Ablauf
 
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
+
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
 ```text
@@ -129,4 +146,89 @@ floatatom [-100–12]
 floatatom #3
 └─▶ vu 16 120 foo7_rcv VU-Meter 60 0 0 10 #000000 #900000 1 0  (inlet 0: Pegel)
 ```
+
+## Objekte
+
+- `vu 15 160 empty empty -1 -8 0 12 #404040 #000000 1 0` ×5
+- `vu 16 120 foo7_rcv VU-Meter 60 0 0 10 #000000 #900000 1 0`
+- `5 -100 12 0 - - - 0` ×3
+- `5 0 0 0 - - - 0` ×5
+- `4 0 1000 0 - - - 0`
+- `t b f` ×17
+- `5 0 500 0 - - - 0`
+- `pos \$1 \$2`
+- `delta 1 0`
+- `delta -1 0`
+- `delta 0 1`
+- `delta 0 -1`
+- `delta 1 1`
+- `delta -1 -1`
+- `pack 265 350`
+- `3 0 29 0 - - - 0` ×6
+- `color \$1 \$2 \$3` ×4
+- `9 0 0 0 - - - 0` ×2
+- `t b s`
+- `loadbang` ×6
+- `pack symbol symbol symbol`
+- `vsl 15 128 0 255 0 0 empty empty empty 0 -9 0 10 #0800fc #fcfcfc #000000 0 1` ×4
+- `vsl 15 128 0 255 0 0 empty empty empty 0 -9 0 10 #00fc00 #000000 #000000 0 1` ×4
+- `pack s s s` ×2
+- `vsl 15 128 0 255 0 0 empty empty empty 0 -9 0 10 #fc0000 #000000 #000000 0 1` ×4
+- `makefilename %02x` ×6
+- `outlet` ×7
+- `symbol #\$1\$2\$3` ×2
+- `0`
+- `set 64` ×2
+- `route set`
+- `vu 15 160 empty Label -50 20 0 12 #404040 #000000 1 0` ×3
+- `expr -($f1 * 65536 + $f2 * 256 + $f3 + 1)` ×2
+- `color -4.21075e+06 0 -1`
+- `inlet` ×4
+- `list prepend set`
+- `list trim`
+- `t b a`
+- `pack -1 0 -1, f 14`
+- `64 64 64`
+- `list #404040 #000000 #000000, f 7`
+- `pack 2 0 22, f 12`
+- `color \$1 \$2`
+- `\; pd compatibility 0.46`
+- `\; pd compatibility 0.47`
+- `pack 2 22, f 19`
+- `pack 2 0 22, f 20`
+- `4 20 100 0 - - - 0`
+- `4 80 240 0 - - - 0`
+- `size \$1 \$2`
+- `vu 20 120 empty empty -1 -8 0 12 #404040 #000000 1 0`
+- `hradio 19 1 0 4 empty empty empty 0 -8 0 10 #dfdfdf #000000 #000000 0`
+- `expr ($f1+2) * 40`
+- `pack 20 120`
+- `label \$1`
+- `4 0 3 0 - - - 0`
+- `5 5 50 0 - - - 0`
+- `label_font \$1 \$2`
+- `vradio 19 1 0 3 empty empty empty 0 -8 0 10 #dfdfdf #000000 #000000 0`
+- `symbol empty`
+- `4 -200 100 0 - - - 0`
+- `5 -150 150 0 - - - 0`
+- `label_pos \$1 \$2`
+- `symbol label`
+- `symbol my\ label`
+- `vu 15 120 empty label 20 10 0 20 #404040 #000000 0 0`
+- `pack 20 10, f 11`
+- `pack 0 20, f 11`
+- `vu 15 160 empty \$0-Label -10 -18 0 12 #404040 #840000 1 0`
+- `receive empty`
+- `vu 15 160 \$0-vu_rcv empty -1 -8 0 12 #202020 #000000 1 0`
+- `receive \\\$0-vu_rcv`
+- `s \$0-vu_rcv`
+- `pack -50 -20`
+- `vu 15 160 empty empty -1 -8 0 12 #404040 #000000 0 0` ×2
+- `scale \$1`
+- `tgl 19 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000 0 1`
+- `env~ 1024`
+- `abs~`
+- `snapshot~`
+
+_… 30 weitere Objekt-Typen (siehe .pd.txt)_
 

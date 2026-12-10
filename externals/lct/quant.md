@@ -6,7 +6,14 @@ Live Coding Toolkit for Pure Data (lct) · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/externals/lct/quant.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/externals/lct/quant.pd.txt#L1>
 
-_101 Objekte · 124 Verbindungen · Tiefe 1 · 3 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 101 |
+| Verbindungen | 124 |
+| Verschachtelungstiefe | 1 |
+| Canvas-Ebenen | 3 |
 
 ## Beschreibung
 
@@ -20,6 +27,16 @@ empty list
 Andrew R. Brown , byron bay , 2017 , updated 2021
 
 ## Ablauf
+
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
 
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
@@ -59,7 +76,102 @@ loadbang
 │           └─▶ msg „0 2 4 5 7 9 0 0 0 0 0 0“ #36  (inlet 0: Bang löst Ausgabe aus)
 │               └─▶ Unterpatch #16  (inlet 0: je nach Inhalt)
 ├─▶ f \$3  (inlet 0: setzen und ausgeben (heiß))
+│   └─▶ pack 0 0 0 0 0 0 0 0 0 0 0 0  (inlet 2: Wert 3 (kalt))
+├─▶ f \$4  (inlet 0: setzen und ausgeben (heiß))
+│   └─▶ pack 0 0 0 0 0 0 0 0 0 0 0 0  (inlet 3)
+├─▶ f \$5  (inlet 0: setzen und ausgeben (heiß))
+│   └─▶ pack 0 0 0 0 0 0 0 0 0 0 0 0  (inlet 4)
+├─▶ f \$6  (inlet 0: setzen und ausgeben (heiß))
+│   └─▶ pack 0 0 0 0 0 0 0 0 0 0 0 0  (inlet 5)
+├─▶ f \$7  (inlet 0: setzen und ausgeben (heiß))
+│   └─▶ pack 0 0 0 0 0 0 0 0 0 0 0 0  (inlet 6)
+├─▶ f \$8  (inlet 0: setzen und ausgeben (heiß))
+│   └─▶ pack 0 0 0 0 0 0 0 0 0 0 0 0  (inlet 7)
+├─▶ f \$9  (inlet 0: setzen und ausgeben (heiß))
+│   └─▶ pack 0 0 0 0 0 0 0 0 0 0 0 0  (inlet 8)
+├─▶ f \$10  (inlet 0: setzen und ausgeben (heiß))
+│   └─▶ pack 0 0 0 0 0 0 0 0 0 0 0 0  (inlet 9)
+├─▶ f \$11  (inlet 0: setzen und ausgeben (heiß))
+│   └─▶ pack 0 0 0 0 0 0 0 0 0 0 0 0  (inlet 10)
+├─▶ f \$12  (inlet 0: setzen und ausgeben (heiß))
+│   └─▶ pack 0 0 0 0 0 0 0 0 0 0 0 0  (inlet 11)
+├─▶ f \$1  (inlet 0: setzen und ausgeben (heiß))
+│   └─▶ pack 0 0 0 0 0 0 0 0 0 0 0 0  (inlet 0: Wert 1 (heiß, löst Ausgabe aus))
+└─▶ msg „0 2 4 5 7 9 0 0 0 0 0 0“ #36  (inlet 0: Bang löst Ausgabe aus)
 ```
 
-_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
+## Klassen in diesem Patch
+
+Kurzrolle der beteiligten Klassen; die vollständige Referenz mit
+allen Inlets und Outlets steht in `doc/pd-klassen.md`.
+
+- `%` — Modulo (Rest) · Inlets: 0: Wert (heiß) · 1: Teiler (kalt)
+- `-` — Subtraktion · Inlets: 0: Wert (heiß) · 1: Subtrahend (kalt)
+- `bng` — Bang-Button (UI-Auslöser) · Inlets: 0: beliebige Nachricht → Bang
+- `f` — speichert einen Wert · Inlets: 0: setzen und ausgeben (heiß) · 1: nur setzen, ohne Ausgabe (kalt)
+- `floatatom` — Zahlenfeld (Eingabe/Anzeige) · Inlets: 0: Wert
+- `inlet` — Eingang eines Unterpatches · Inlets: —
+- `int` — speichert eine Ganzzahl (wie f, rundet) · Inlets: 0: setzen und ausgeben (heiß) · 1: nur setzen (kalt)
+- `loadbang` — sendet beim Laden des Patches einen Bang · Inlets: —
+- `msg` — Message-Box: sendet ihren Text als Nachricht bei Bang · Inlets: 0: Bang löst Ausgabe aus
+- `outlet` — Ausgang eines Unterpatches · Inlets: 0: Wert
+- `pack` — bündelt Werte zu einer Liste · Inlets: 0: Wert 1 (heiß, löst Ausgabe aus) · 1: Wert 2 (kalt) · 2: Wert 3 (kalt)
+- `restore` — Unterpatch/Graph (Box, deren Inhalt separat liegt) · Inlets: 0: je nach Inhalt
+- `sel` — vergleicht die Eingabe, feuert den passenden Outlet · Inlets: 0: Wert
+- `t` — verteilt die Eingabe auf mehrere Outlets · Inlets: 0: Wert
+
+## Objekte
+
+- `inlet pitch`
+- `inlet scale`
+- `outlet`
+- `inlet val`
+- `inlet list` ×2
+- `outlet 1or0`
+- `list trim` ×4
+- `list prepend set` ×4
+- `list length` ×2
+- `f` ×7
+- `until` ×2
+- `+ 1` ×2
+- `t b f` ×2
+- `list split 1` ×2
+- `bng 15 250 50 0 empty empty empty 17 7 0 10 #fcfcfc #000000` ×4
+- `5 0 0 0 - - - 0` ×4
+- `0` ×4
+- `t b b` ×2
+- `list split 0` ×2
+- `== 0`
+- `sel 1` ×2
+- `t b b f`
+- `1` ×2
+- `0 2 4 5 7 9 0 0 0 0 0 0` ×5
+- `% 12` ×2
+- `- 1`
+- `t f f`
+- `outlet new-list`
+- `t b l`
+- `bng 15 250 50 0 empty empty empty 17 7 0 10 #fcfcfc` ×3
+- `bang`
+- `t b b b`
+- `spigot 0`
+- `t b a` ×2
+- `list prepend`
+- `60 62 64 65 67`
+- `loadbang`
+- `f \$1`
+- `f \$2`
+- `f \$3`
+- `f \$4`
+- `f \$5`
+- `f \$6`
+- `f \$7`
+- `f \$8`
+- `f \$9`
+- `f \$10`
+- `f \$11`
+- `f \$12`
+- `pack 0 0 0 0 0 0 0 0 0 0 0 0`
+- `set \$1 \$2 \$3 \$4 \$5 \$6 \$7 \$8 \$9 \$10 \$11 \$12`
+- `int`
 

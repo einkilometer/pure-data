@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/binops-tilde-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/binops-tilde-help.pd.txt#L1>
 
-_135 Objekte · 69 Verbindungen · Tiefe 1 · 3 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 135 |
+| Verbindungen | 69 |
+| Verschachtelungstiefe | 1 |
+| Canvas-Ebenen | 3 |
 
 ## Beschreibung
 
@@ -44,6 +51,16 @@ updated for Pd version 0.54
 (etc.) - other binops
 
 ## Ablauf
+
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
 
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
@@ -83,7 +100,92 @@ r bang #32
 floatatom #37
 └─▶ sig~ 5 #34  (inlet 0: Zahl)
     ├─▶ *~ #41  (inlet 1: Faktor)
+    │   └─▶ snapshot~ #39  (inlet 0: Signal)
+    └─▶ /~ #42  (inlet 1: Divisor)
+        └─▶ snapshot~ #35  (inlet 0: Signal)
+
+floatatom #38
+└─▶ sig~ 10 #33  (inlet 0: Zahl)
+    ├─▶ *~ #41  (inlet 0: Signal)
+    └─▶ /~ #42  (inlet 0: Signal)
+
+r bang #43
+├─▶ snapshot~ #46  (inlet 0: Signal)
+│   └─▶ floatatom #47  (inlet 0: Wert)
+└─▶ snapshot~ #50  (inlet 0: Signal)
+    └─▶ floatatom #51  (inlet 0: Wert)
+
+floatatom #48
+└─▶ sig~ 5 #45  (inlet 0: Zahl)
+    ├─▶ max~ #52  (inlet 1: Signal)
+    │   └─▶ snapshot~ #50  (inlet 0: Signal)
+    └─▶ min~ #53  (inlet 1: Signal)
+        └─▶ snapshot~ #46  (inlet 0: Signal)
+
+floatatom #49
+└─▶ sig~ 10 #44  (inlet 0: Zahl)
+    ├─▶ max~ #52  (inlet 0: Signal)
+    └─▶ min~ #53  (inlet 0: Signal)
+
+r bang #54
+├─▶ snapshot~ #57  (inlet 0: Signal)
+│   └─▶ floatatom #58  (inlet 0: Wert)
+└─▶ snapshot~ #61  (inlet 0: Signal)
+    └─▶ floatatom #62  (inlet 0: Wert)
+
+floatatom #59
+└─▶ sig~ 5 #56  (inlet 0: Zahl)
+    ├─▶ pow~ #63  (inlet 1: Exponent)
+    │   └─▶ snapshot~ #57  (inlet 0: Signal)
+    └─▶ log~ #64  (inlet 1)
+        └─▶ snapshot~ #61  (inlet 0: Signal)
+
+floatatom #60
+└─▶ sig~ 10 #55  (inlet 0: Zahl)
+    ├─▶ pow~ #63  (inlet 0: Signal)
+    └─▶ log~ #64  (inlet 0: Signal)
+
+set-dsp-tgl
+└─▶ msg „; pd dsp \$1“  (inlet 0: Bang löst Ausgabe aus)
 ```
 
-_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
+## Objekte
+
+- `+~` ×4
+- `-~` ×3
+- `*~` ×3
+- `/~` ×3
+- `max~` ×3
+- `min~` ×3
+- `+~ 5` ×2
+- `+`
+- `5 0 0 0 - - - 0` ×16
+- `cos~`
+- `abs~`
+- `log~` ×3
+- `pow~` ×3
+- `expr~`
+- `cnv 5 570 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
+- `cnv 1 570 1 empty empty 1st: 8 12 0 13 #9f9f9f #000000 0`
+- `cnv 2 570 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
+- `cnv 2 570 2 empty empty ARGUMENT: 8 12 0 13 #202020 #000000 0`
+- `cnv 5 570 5 empty empty empty 8 18 0 13 #202020 #000000 0`
+- `cnv 1 570 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0`
+- `cnv 1 830 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
+- `loadbang`
+- `metro 100`
+- `s bang`
+- `r bang` ×6
+- `sig~ 10` ×4
+- `sig~ 5` ×4
+- `snapshot~` ×10
+- `6 0 0 0 - - - 0` ×8
+- `\; pd dsp \$1` ×2
+- `set-dsp-tgl` ×2
+- `sig~ 2 5, f 9`
+- `10 0 0 0 - - - 0` ×2
+- `sig~ 3 5`
+- `sig~ 2 9`
+- `clip~`
+- `>~`
 

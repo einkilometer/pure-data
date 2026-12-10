@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/cos~-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/cos~-help.pd.txt#L1>
 
-_78 Objekte · 29 Verbindungen · Tiefe 1 · 5 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 78 |
+| Verbindungen | 29 |
+| Verschachtelungstiefe | 1 |
+| Canvas-Ebenen | 5 |
 
 ## Beschreibung
 
@@ -37,6 +44,16 @@ updated for Pd version 0.55
 
 ## Ablauf
 
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
+
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
 ```text
@@ -54,4 +71,43 @@ set-dsp-tgl
 r bang
 └─▶ snapshot~  (inlet 0: Signal)
 ```
+
+## Objekte
+
+- `cos~` ×5
+- `snapshot~` ×2
+- `sig~`
+- `10 0 0 0 - - - 0` ×2
+- `osc~`
+- `tabread4~`
+- `cos`
+- `expr~`
+- `\; pd dsp \$1` ×2
+- `cnv 1 515 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
+- `cnv 5 550 5 empty empty INLET: 8 18 0 13 #202020 #000000 0`
+- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
+- `cnv 2 550 2 empty empty ARGUMENT: 8 12 0 13 #202020 #000000 0`
+- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
+- `hsl 162 19 0 1 0 0 empty empty empty -2 -10 0 12 #dfdfdf #000000 #000000 0 1` ×2
+- `set-dsp-tgl` ×2
+- `+~`
+- `output~`
+- `declare -stdpath ./`
+- `5 0 0 0 - - - 0` ×4
+- `phasor~ 400`
+- `osc~ 50`
+- `*~`
+- `line~`
+- `\$1 10`
+- `8 0 0 0 - - - 0`
+- `loadbang` ×2
+- `0.5`
+- `r bang`
+- `metro 100`
+- `s bang`
+- `20 0 0 0 - - - 0`
+- `sig~ 0.5 0.75`
+- `wrap~`
+- `\; pd compatibility 0.54`
+- `\; pd compatibility 0.55`
 

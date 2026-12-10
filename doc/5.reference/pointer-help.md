@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/pointer-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/pointer-help.pd.txt#L1>
 
-_230 Objekte · 78 Verbindungen · Tiefe 2 · 12 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 230 |
+| Verbindungen | 78 |
+| Verschachtelungstiefe | 2 |
+| Canvas-Ebenen | 12 |
 
 ## Beschreibung
 
@@ -99,6 +106,16 @@ output of "get" message or bang on empty pointer or end-of-list, f 33
 
 ## Ablauf
 
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
+
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
 ```text
@@ -137,7 +154,109 @@ msg „delete“
 
 bng #39
 └─▶ pointer, f 12  (inlet 0: Zeiger)
+
+msg „rewind“
+└─▶ pointer, f 12  (inlet 0: Zeiger)
+
+msg „nearest 40 50“
+└─▶ pointer, f 12  (inlet 0: Zeiger)
+
+msg „equal“
+└─▶ pointer, f 12  (inlet 0: Zeiger)
+
+msg „get x y“
+└─▶ pointer, f 12  (inlet 0: Zeiger)
+
+floatatom [20–300]
+└─▶ msg „set x \$1“  (inlet 0: Bang löst Ausgabe aus)
+    └─▶ pointer, f 12  (inlet 0: Zeiger)
+
+msg „window-name“
+└─▶ pointer, f 12  (inlet 0: Zeiger)
 ```
 
-_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
+## Objekte
+
+- `pointer` ×12
+- `filledpolygon z 0 1 0 0 20 0 20 30 0 30`
+- `struct template1 float x float y float z`
+- `filledcurve 909 0 0 0 0 30 30 60 0 30 -30 0 0`
+- `struct template2 float x float y`
+- `get`
+- `set`
+- `append`
+- `getsize`
+- `setsize`
+- `element`
+- `pointer, f 12`
+- `traverse pd-pointer-data` ×2
+- `next` ×7
+- `print out1`
+- `print out2`
+- `print template1`
+- `print template2`
+- `print other`
+- `print bangout`
+- `send pointer-help`
+- `r pointer-help`
+- `print pointer-help`
+- `send-window vis \$1`
+- `tgl 19 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000 0 1`
+- `delete`
+- `traverse pd-pointer-data \, bang` ×2
+- `equal \$1`
+- `pointer template1 template2` ×2
+- `print equal`
+- `print not-equal`
+- `loadbang`
+- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000` ×2
+- `cnv 5 595 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
+- `cnv 2 595 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0`
+- `cnv 2 595 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
+- `cnv 5 595 5 empty empty empty 8 18 0 13 #202020 #000000 0`
+- `cnv 1 595 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0`
+- `cnv 1 595 1 empty empty 1st: 8 12 0 13 #7c7c7c #000000 0`
+- `cnv 1 595 1 empty empty 'n': 8 12 0 13 #7c7c7c #000000 0`
+- `cnv 1 595 1 empty empty 'n'+1: 8 12 0 13 #7c7c7c #000000 0`
+- `cnv 1 595 1 empty empty rightmost: 8 12 0 13 #7c7c7c #000000 0`
+- `vpointer` ×3
+- `cnv 1 595 1 empty empty for\ [pointer] 8 12 0 13 #7c7c7c #000000 0`
+- `cnv 1 595 1 empty empty for\ [vpointer] 8 12 0 13 #7c7c7c #000000 0`
+- `cnv 1 900 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
+- `rewind`
+- `vpointer pointer-name`
+- `nearest 40 50`
+- `filledpolygon 900 0 1 0 0 20 0 20 30 0 30`
+- `drawtext list1 25 0 0 list1=`
+- `\; pd-set_and_get scalar pointer-template3 50 50 \\\;`
+- `plot array1 0 1 25 20`
+- `struct pointer-template3 float x float y float z array array1 pointer-template3-element list list1`
+- `struct pointer-template3-element float x float y list list2`
+- `drawtext list2 25 0 0 list2=`
+- `traverse pd-set_and_get \, next \, get list1, f 30`
+- `17 0 0 0 - - - 0`
+- `16 0 0 0 - - - 0`
+- `hradio 20 1 0 3 empty empty empty 0 -10 0 12 #dfdfdf #000000 #000000 0`
+- `traverse pd-set_and_get \, next \, get array1 \$1 list2`
+- `traverse pd-set_and_get \, next \, set list1 1 \$1 3 four five, f 30`
+- `5 0 0 0 - - - 0` ×6
+- `5 20 500 0 - - - 0`
+- `20 0 0 0 - - - 0` ×2
+- `traverse pd-set_and_get \, next \, get x y list1, f 30`
+- `5 -20 80 0 - - - 0`
+- `traverse pd-set_and_get \, next \, set array1 1 y \$1, f 30`
+- `traverse pd-set_and_get \, next \, set x \$1 list1 x is \$1, f 30`
+- `equal`
+- `traverse pd-pointer-data \, next` ×3
+- `pointer template1 template2, f 57`
+- `get template1 x y z, f 13`
+- `traverse pd-pointer-data \, next 2`
+- `traverse pd-pointer-data \, next 2 template1, f 25`
+- `get template2 x y, f 13`
+- `bng 20 250 50 0 empty empty empty 0 -10 0 12 #dfdfdf #000000 #000000` ×6
+- `traverse pd-pointer-data \, next 1 - 1, f 25`
+- `traverse pd-pointer-data \, vnext 1`
+- `struct`
+
+_… 8 weitere Objekt-Typen (siehe .pd.txt)_
 

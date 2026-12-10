@@ -6,7 +6,14 @@ Live Coding Toolkit for Pure Data (lct) · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/externals/lct/direct.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/externals/lct/direct.pd.txt#L1>
 
-_17 Objekte · 14 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 17 |
+| Verbindungen | 14 |
+| Verschachtelungstiefe | 0 |
+| Canvas-Ebenen | 1 |
 
 ## Beschreibung
 
@@ -15,6 +22,16 @@ Next route val
 Number Data in
 
 ## Ablauf
+
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
 
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
@@ -40,4 +57,32 @@ loadbang
 └─▶ f \$1  (inlet 0: setzen und ausgeben (heiß))
     └─▶ clip 0 3  (inlet 0: Wert)
 ```
+
+## Klassen in diesem Patch
+
+Kurzrolle der beteiligten Klassen; die vollständige Referenz mit
+allen Inlets und Outlets steht in `doc/pd-klassen.md`.
+
+- `clip` — begrenzt Werte auf [min, max] · Inlets: 0: Wert · 1: untere Grenze · 2: obere Grenze
+- `f` — speichert einen Wert · Inlets: 0: setzen und ausgeben (heiß) · 1: nur setzen, ohne Ausgabe (kalt)
+- `inlet` — Eingang eines Unterpatches · Inlets: —
+- `int` — speichert eine Ganzzahl (wie f, rundet) · Inlets: 0: setzen und ausgeben (heiß) · 1: nur setzen (kalt)
+- `loadbang` — sendet beim Laden des Patches einen Bang · Inlets: —
+- `outlet` — Ausgang eines Unterpatches · Inlets: 0: Wert
+- `pack` — bündelt Werte zu einer Liste · Inlets: 0: Wert 1 (heiß, löst Ausgabe aus) · 1: Wert 2 (kalt) · 2: Wert 3 (kalt)
+- `route` — verteilt Listen nach erstem Element auf Outlets · Inlets: 0: Liste
+- `t` — verteilt die Eingabe auf mehrere Outlets · Inlets: 0: Wert
+
+## Objekte
+
+- `t b f`
+- `f`
+- `pack`
+- `inlet` ×2
+- `route 0 1 2 3`
+- `outlet` ×4
+- `f \$1`
+- `loadbang`
+- `clip 0 3`
+- `int`
 

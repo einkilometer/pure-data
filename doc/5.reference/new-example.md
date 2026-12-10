@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 5.reference · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/new-example.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/new-example.pd.txt#L1>
 
-_376 Objekte · 166 Verbindungen · Tiefe 4 · 33 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 376 |
+| Verbindungen | 166 |
+| Verschachtelungstiefe | 4 |
+| Canvas-Ebenen | 33 |
 
 ## Beschreibung
 
@@ -133,6 +140,16 @@ updated for Pd version 0.56
 
 ## Ablauf
 
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
+
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
 ```text
@@ -147,4 +164,89 @@ tgl #28
 └─▶ msg „dsp \$1“  (inlet 0: Bang löst Ausgabe aus)
     └─▶ send pd #25  (inlet 0: Nachricht)
 ```
+
+## Objekte
+
+- `dsp \$1`
+- `\; pd dsp 0`
+- `\; pd dsp 1`
+- `\; pd compatibility 0.52`
+- `wrap~`
+- `trace`
+- `\; pd set-tracing \$1`
+- `tgl 19 0 empty empty empty 17 7 0 10 #dfdfdf #000000` ×8
+- `stop`
+- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf` ×4
+- `trigger float float bang, f 25`
+- `fast-forward \$1`
+- `send pd` ×4
+- `delay`
+- `5 0 8000 0 - - -, f 5`
+- `tabwrite~ fast-forward`
+- `noise~`
+- `*~`
+- `\; pd dsp \$1` ×2
+- `set-dsp-tgl` ×2
+- `5000`
+- `osc~ 0.25`
+- `pdcontrol` ×6
+- `dir` ×4
+- `\; pd verifyquit`
+- `cnv 15 300 80 empty empty empty 20 12 0 14 #f88c7c #404040`
+- `\; pd perf \$1`
+- `tgl 22 0 empty empty empty 0 -10 0 12 #dfdfdf #000000`
+- `\; pd open clone-abs-a.pd \$1`
+- `\; pd menunew new-patch.pd \$1`
+- `\; pd exit`
+- `cnv 15 198 45 empty empty empty 20 12 0 14 #f88c7c #404040`
+- `\; pd vis`
+- `\; pd quit`
+- `samplerate~` ×2
+- `send`
+- `namecanvas` ×2
+- `message`
+- `cnv 15 242 27 empty empty Messages\ you\ can\ send\ to\ Pd:`
+- `cnv 15 420 27 empty empty Messages\ you\ can\ send\ to\ Patch\ windows\ (canvases)`
+- `cnv 15 420 27 empty empty (aka\ Dynamic\ patching):`
+- `send pd-creating-boxes`
+- `obj 470 35 float 5`
+- `msg 470 80 a message box`
+- `floatatom 470 120 \, symbolatom 470 140 \, listbox 470`
+- `text 470 190 a comment`
+- `obj 470 225 bng`
+- `\; pd-creating-boxes floatatom 100 570 7 -40 40 3 label`
+- `clear`
+- `vis \$1` ×5
+- `plot bazoo 700 3 10 20 20`
+- `drawpolygon q 4 0 0 20 z z -5 10 20`
+- `struct template-toplevel float x float y float z float`
+- `drawpolygon 10 2 5 0 0 -5 -5 0 0 5 5 0`
+- `struct template-element float x float y float w`
+- `filledcurve 990 0 1 0 0 50 0 50 50 0 50`
+- `drawcurve 0 1 15 15 20 15 20 20 15 20 15 15`
+- `drawcurve 0 1 30 15 35 15 35 20 30 20 30 15`
+- `filledcurve 999 0 1 10 25 25 45 40 25 25 35 10 25`
+- `struct ds float x float y symbol sym`
+- `drawsymbol sym 55 25 0`
+- `scalar ds 225 225 -hi_there!!`
+- `read ds-text.txt`
+- `write ds-text-2.txt`
+- `loadbang` ×13
+- `s pd-\$0-DS-example`
+- `inlet` ×2
+- `\; pd open 01.introduction.pd \$1/../4.data.structures`
+- `send pd-connect-boxes`
+- `clear \, obj 70 40 bng \, obj 70 80 float 5 \, floatatom`
+- `connect 0 0 1 0`
+- `connect 1 0 2 0`
+- `clear \, vis 0` ×2
+- `disconnect 0 0 1 0 \, disconnect 1 0 2 0`
+- `menusave`
+- `menusaveas`
+- `menuclose`
+- `text 100 100 very nice`
+- `dirty \$1`
+- `bng 19 250 50 0 empty empty empty 0 -10 0 12 #dfdfdf` ×2
+
+_… 52 weitere Objekt-Typen (siehe .pd.txt)_
 

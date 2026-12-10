@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/metro-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/metro-help.pd.txt#L1>
 
-_77 Objekte · 23 Verbindungen · Tiefe 1 · 3 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 77 |
+| Verbindungen | 23 |
+| Verschachtelungstiefe | 1 |
+| Canvas-Ebenen | 3 |
 
 ## Beschreibung
 
@@ -50,6 +57,16 @@ Note: "0" or less time/tempo values become "1"!, f 17
 
 ## Ablauf
 
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
+
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
 ```text
@@ -88,7 +105,47 @@ floatatom #16
 
 msg „tempo 0.5 msec“
 └─▶ metro 500 1 msec  (inlet 0: Start/Stopp (ungleich 0 startet))
+
+msg „tempo 2 permillisecond“
+└─▶ metro 500 1 msec  (inlet 0: Start/Stopp (ungleich 0 startet))
+
+msg „tempo 0.001 second“
+└─▶ metro 500 1 msec  (inlet 0: Start/Stopp (ungleich 0 startet))
+
+bng #39
+└─▶ metro 500 1 msec  (inlet 0: Start/Stopp (ungleich 0 startet))
 ```
 
-_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
+## Objekte
+
+- `metro` ×3
+- `5 0 0 0 - - - 0` ×4
+- `1, f 2`
+- `0, f 2`
+- `stop`
+- `timer`
+- `metro 1 120 permin, f 19`
+- `tgl 19 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000 0 1`
+- `delay`
+- `0.5`
+- `1`
+- `4`
+- `tempo \$1 permin`
+- `tempo 0.5 msec`
+- `tempo 2 permillisecond`
+- `metro 500 1 msec`
+- `tempo 0.001 second`
+- `text sequence`
+- `cnv 1 625 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
+- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
+- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
+- `cnv 2 550 2 empty empty ARGUMENT: 8 12 0 13 #202020 #000000 0`
+- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
+- `cnv 1 550 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0`
+- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #7c7c7c #000000 0`
+- `expr 1/$f1`
+- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000` ×3
+- `expr random(500 \, 1001)`
+- `tgl 19 0 empty empty empty 0 -10 0 12 #dfdfdf #000000 #000000 0 1`
+- `bng 19 250 50 0 empty empty empty 0 -10 0 12 #dfdfdf #000000 #000000`
 

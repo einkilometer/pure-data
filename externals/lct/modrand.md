@@ -6,13 +6,30 @@ Live Coding Toolkit for Pure Data (lct) · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/externals/lct/modrand.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/externals/lct/modrand.pd.txt#L1>
 
-_16 Objekte · 16 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 16 |
+| Verbindungen | 16 |
+| Verschachtelungstiefe | 0 |
+| Canvas-Ebenen | 1 |
 
 ## Beschreibung
 
 _(keine Kommentare im Patch)_
 
 ## Ablauf
+
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
 
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
@@ -42,4 +59,33 @@ loadbang
 └─▶ f \$2  (inlet 0: setzen und ausgeben (heiß))
     └─▶ clip 1 4  (inlet 0: Wert)
 ```
+
+## Klassen in diesem Patch
+
+Kurzrolle der beteiligten Klassen; die vollständige Referenz mit
+allen Inlets und Outlets steht in `doc/pd-klassen.md`.
+
+- `clip` — begrenzt Werte auf [min, max] · Inlets: 0: Wert · 1: untere Grenze · 2: obere Grenze
+- `f` — speichert einen Wert · Inlets: 0: setzen und ausgeben (heiß) · 1: nur setzen, ohne Ausgabe (kalt)
+- `inlet` — Eingang eines Unterpatches · Inlets: —
+- `loadbang` — sendet beim Laden des Patches einen Bang · Inlets: —
+- `max` — größerer der beiden Werte · Inlets: 0: Wert (heiß) · 1: Vergleichswert (kalt)
+- `mod` — Modulo (Rest) · Inlets: 0: Wert (heiß) · 1: Teiler (kalt)
+- `outlet` — Ausgang eines Unterpatches · Inlets: 0: Wert
+- `random` — Zufallszahl 0..N-1 · Inlets: 0: Bang (heiß) · 1: Bereich N (kalt)
+- `sel` — vergleicht die Eingabe, feuert den passenden Outlet · Inlets: 0: Wert
+
+## Objekte
+
+- `sel 0 1 2 3`
+- `sel 0`
+- `outlet` ×4
+- `inlet` ×3
+- `clip 1 4`
+- `f \$1`
+- `f \$2`
+- `max 1`
+- `mod 1`
+- `loadbang`
+- `random 1`
 

@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 4.data.structures · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/4.data.structures/data-array.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/4.data.structures/data-array.pd.txt#L1>
 
-_31 Objekte · 36 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 31 |
+| Verbindungen | 36 |
+| Verschachtelungstiefe | 0 |
+| Canvas-Ebenen | 1 |
 
 ## Beschreibung
 
@@ -17,6 +24,16 @@ time to ramp to new values, f 13
 This is an abstraction used in the sequencer example and loaded inside the [voice] abstraction. Here we take a pointer to a scalar and sequence an array belonging to it , either the amplitude or the frequency (depending on the value of argument). Both arrays have x , y and w parameters. The array for amplitude does not use the y value , which represents pitch in the pitch array. The 'x' parameter is a time stamp and 'w' (width) is the amplitude value for the mplitude array and bandwidth for the pitch araay., f 78
 
 ## Ablauf
+
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
 
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
@@ -56,7 +73,36 @@ inlet
     │       └─▶ select  (inlet 1)
     ├─▶ msg „1“  (inlet 0: Bang löst Ausgabe aus)
     │   └─▶ f  (inlet 1: nur setzen, ohne Ausgabe (kalt))
+    └─▶ msg „0“ #8  (inlet 0: Bang löst Ausgabe aus)
+        └─▶ -  (inlet 1: Subtrahend (kalt))
+            └─▶ *  (inlet 0: Wert (heiß))
+
+r reset
+└─▶ msg „stop“  (inlet 0: Bang löst Ausgabe aus)
+    └─▶ delay  (inlet 0: Bang)
 ```
 
-_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
+## Objekte
+
+- `0 0 0 0 - - - 0`
+- `f`
+- `+ 1`
+- `1`
+- `0` ×3
+- `*`
+- `t f f`
+- `-`
+- `r delay-multiplier`
+- `inlet`
+- `outlet` ×3
+- `t f b`
+- `select`
+- `trigger bang bang pointer bang, f 42`
+- `delay`
+- `element template-event \$1, f 17` ×2
+- `get template-\$1 y w x`
+- `get template-\$1 y w`
+- `getsize template-event \$1, f 17`
+- `stop`
+- `r reset`
 

@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/route-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/route-help.pd.txt#L1>
 
-_159 Objekte · 95 Verbindungen · Tiefe 3 · 5 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 159 |
+| Verbindungen | 95 |
+| Verschachtelungstiefe | 3 |
+| Canvas-Ebenen | 5 |
 
 ## Beschreibung
 
@@ -49,6 +56,16 @@ There are exceptions though when we're dealing with special selectors that Pd de
 
 ## Ablauf
 
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
+
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
 ```text
@@ -88,7 +105,136 @@ msg „impeach ringo starr“
         └─▶ listbox #48  (inlet 0: Liste)
 
 msg „apple pie“
+└─▶ route big apple, f 27  (inlet 0: Liste)
+
+msg „1 2 3“ #11
+└─▶ route big apple, f 27  (inlet 0: Liste)
+
+msg „big apple pie“
+└─▶ route big apple, f 27  (inlet 0: Liste)
+
+msg „walk the dog“
+└─▶ route 23 54 1, f 34  (inlet 0: Liste)
+
+msg „1 2 3“ #20
+└─▶ route, f 10  (inlet 0: Liste)
+    ├─▶ listbox #51  (inlet 0: Liste)
+    │   └─▶ print f1  (inlet 0: beliebige Nachricht)
+    └─▶ listbox #52  (inlet 0: Liste)
+        └─▶ print f2  (inlet 0: beliebige Nachricht)
+
+msg „4 5 6“
+└─▶ route, f 10  (inlet 0: Liste)
+
+msg „hi there“
+└─▶ route hi, f 10  (inlet 0: Liste)
+    ├─▶ print s1  (inlet 0: beliebige Nachricht)
+    ├─▶ symbol  (inlet 0: Symbol)
+    │   └─▶ symbolatom #54  (inlet 0: Symbol)
+    ├─▶ print s2  (inlet 0: beliebige Nachricht)
+    └─▶ list #55  (inlet 0: beliebige Nachricht)
+        └─▶ listbox #56  (inlet 0: Liste)
+
+msg „see ya“
+└─▶ route hi, f 10  (inlet 0: Liste)
+
+msg „symbol see“
+└─▶ symbolatom #28  (inlet 0: Symbol)
+    └─▶ route hi, f 10  (inlet 1)
+
+msg „symbol hi“
+└─▶ symbolatom #28  (inlet 0: Symbol)
+
+msg „1“
+└─▶ floatatom #21  (inlet 0: Wert)
+    └─▶ route, f 10  (inlet 1)
+
+msg „4“
+└─▶ floatatom #21  (inlet 0: Wert)
 ```
 
-_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
+## Objekte
+
+- `print x1`
+- `print x2`
+- `print x3`
+- `route 23 54 1, f 34`
+- `234 345 456`
+- `23 34 45`
+- `54 43`
+- `1 foo bar`
+- `impeach ringo starr`
+- `route big apple, f 27`
+- `apple pie`
+- `1 2 3` ×3
+- `big apple pie`
+- `walk the dog`
+- `print y1`
+- `print y2`
+- `route` ×2
+- `5 0 0 0 - - - 0` ×5
+- `4 5 6`
+- `print rejected` ×2
+- `route hi, f 10`
+- `hi there`
+- `see ya`
+- `6 0 0 0 - - - 0`
+- `symbol see`
+- `print s1`
+- `print s2`
+- `5`
+- `symbol pie` ×2
+- `list a b c`
+- `route list symbol`
+- `print route-list`
+- `print route-float`
+- `route float list`
+- `symbol zorglub`
+- `print untrimmed`
+- `print trimmed`
+- `list` ×8
+- `list x y z`
+- `pie`
+- `route list float symbol bang pure, f 56`
+- `pure data`
+- `route a b`
+- `list trim` ×2
+- `list b 52`
+- `list a 3`
+- `3 0 0 0 - - - 0` ×2
+- `route pie`
+- `route 12`
+- `12`
+- `20 0 0 0 - - - 0` ×3
+- `1 2 3 4 5 6 7`
+- `8 0 0 0 - - - 0` ×5
+- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000` ×2
+- `symbol` ×2
+- `print [route 12]`
+- `print [route pie]`
+- `list apple`
+- `list 1`
+- `print list, f 5`
+- `print float, f 5`
+- `print symbol, f 6`
+- `print bang, f 5`
+- `print non-special, f 12`
+- `bng 17 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000`
+- `inlet`
+- `pdcontrol`
+- `dir`
+- `\; pd open 01.introduction.pd \$1/../4.data.structures`
+- `select`
+- `14 0 0 0 - - - 0`
+- `10 0 0 0 - - - 0` ×3
+- `print f1`
+- `print f2`
+- `7 0 0 0 - - - 0` ×3
+- `symbol hi`
+- `cnv 1 1020 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
+- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
+- `cnv 2 550 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0`
+- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
+
+_… 8 weitere Objekt-Typen (siehe .pd.txt)_
 

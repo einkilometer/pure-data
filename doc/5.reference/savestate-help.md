@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/savestate-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/savestate-help.pd.txt#L1>
 
-_54 Objekte · 10 Verbindungen · Tiefe 1 · 2 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 54 |
+| Verbindungen | 10 |
+| Verschachtelungstiefe | 1 |
+| Canvas-Ebenen | 2 |
 
 ## Beschreibung
 
@@ -40,6 +47,16 @@ updated for Pd version 0.56-0
 
 ## Ablauf
 
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
+
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
 ```text
@@ -66,4 +83,21 @@ savestate-ex3 #31
 ├─▶ listbox #24  (inlet 0: Liste)
 └─▶ listbox #25  (inlet 0: Liste)
 ```
+
+## Objekte
+
+- `savestate` ×2
+- `cnv 5 580 5 empty empty INLET: 8 18 0 13 #202020 #000000 0`
+- `cnv 2 580 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0`
+- `cnv 2 580 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
+- `cnv 5 580 5 empty empty empty 8 18 0 13 #202020 #000000 0`
+- `cnv 1 580 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0`
+- `cnv 1 580 1 empty empty 1st: 8 12 0 13 #7c7c7c #000000 0`
+- `cnv 1 805 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
+- `savestate-ex1` ×2
+- `output~`
+- `savestate-ex2` ×2
+- `12 0 0 0 - - - 0` ×8
+- `savestate-ex3` ×2
+- `clone`
 

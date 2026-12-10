@@ -6,7 +6,14 @@ Live Coding Toolkit for Pure Data (lct) · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/externals/lct/periodic-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/externals/lct/periodic-help.pd.txt#L1>
 
-_20 Objekte · 14 Verbindungen · Tiefe 1 · 2 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 20 |
+| Verbindungen | 14 |
+| Verschachtelungstiefe | 1 |
+| Canvas-Ebenen | 2 |
 
 ## Beschreibung
 
@@ -17,6 +24,16 @@ Stepped simple harmonic motion
 Count or bang
 
 ## Ablauf
+
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
 
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
@@ -44,4 +61,33 @@ msg „12“
 msg „8“
 └─▶ periodic 16 60 24  (inlet 1: Mitte)
 ```
+
+## Klassen in diesem Patch
+
+Kurzrolle der beteiligten Klassen; die vollständige Referenz mit
+allen Inlets und Outlets steht in `doc/pd-klassen.md`.
+
+- `array` — Datenarray (Tabelle im Graph) · Inlets: —
+- `floatatom` — Zahlenfeld (Eingabe/Anzeige) · Inlets: 0: Wert
+- `mod` — Modulo (Rest) · Inlets: 0: Wert (heiß) · 1: Teiler (kalt)
+- `msg` — Message-Box: sendet ihren Text als Nachricht bei Bang · Inlets: 0: Bang löst Ausgabe aus
+- `periodic` — periodische Wellenform um eine Mitte · Inlets: 0: Bereich · 1: Mitte
+- `restore` — Unterpatch/Graph (Box, deren Inhalt separat liegt) · Inlets: 0: je nach Inhalt
+- `tempo` — Taktgeber: gibt einen gleichmäßigen Bang-Strom aus (BPM, Taktart) · Inlets: 0: Start/Stopp · 1: BPM (kalt) · 2: Taktart (kalt)
+- `tgl` — Toggle-Schalter (UI, 0/1) · Inlets: 0: 0/1
+
+## Objekte
+
+- `5 0 15 0 - - - 0`
+- `5 0 0 0 - - - 0` ×2
+- `tgl 15 0 empty empty empty 17 7 0 10 #fcfcfc #000000`
+- `periodic 16 60 24`
+- `array set array1`
+- `mod 16`
+- `periodic 8 1 0.2`
+- `84`
+- `12`
+- `8`
+- `tempo 140 0.5`
+- `5 0 0 1 Glide - - 0`
 

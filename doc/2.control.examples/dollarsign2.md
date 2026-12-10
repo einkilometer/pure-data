@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 2.control.examples · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/2.control.examples/dollarsign2.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/2.control.examples/dollarsign2.pd.txt#L1>
 
-_37 Objekte · 22 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 37 |
+| Verbindungen | 22 |
+| Verschachtelungstiefe | 0 |
+| Canvas-Ebenen | 1 |
 
 ## Beschreibung
 
@@ -20,6 +27,16 @@ You can also use [pdcontrol] , which is better suited for abstractions that can 
 <-- click
 
 ## Ablauf
+
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
 
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
@@ -59,4 +76,27 @@ bng #36
     └─▶ f \$2  (inlet 0: setzen und ausgeben (heiß))
         └─▶ pack symbol float  (inlet 1: Wert 2 (kalt))
 ```
+
+## Objekte
+
+- `send \$1`
+- `+ \$2`
+- `0 0 0 0 - - - 0`
+- `print` ×4
+- `blah \$1`
+- `symbol \$1` ×2
+- `float \$2` ×2
+- `5 0 0 0 - - - 0` ×2
+- `10 0 0 0 - - - 0`
+- `five \$1`
+- `f \$2`
+- `pack symbol float`
+- `six \$1 \$2`
+- `trigger bang bang`
+- `args`
+- `pdcontrol`
+- `list prepend six`
+- `list trim`
+- `15 0 0 0 - - - 0`
+- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000` ×4
 

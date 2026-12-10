@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 5.reference · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/help-intro.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/help-intro.pd.txt#L1>
 
-_524 Objekte · 0 Verbindungen · Tiefe 0 · 2 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 524 |
+| Verbindungen | 0 |
+| Verschachtelungstiefe | 0 |
+| Canvas-Ebenen | 2 |
 
 ## Beschreibung
 
@@ -245,9 +252,104 @@ click and open for all Graphical User Interface (GUI) objects in Pd, f 48
 
 ## Ablauf
 
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
+
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
 ```text
 (keine Quellen mit ausgehenden Kanten gefunden)
 ```
+
+## Objekte
+
+- `delay`
+- `metro`
+- `line`
+- `timer`
+- `cputime`
+- `realtime`
+- `pipe`
+- `random`
+- `max`
+- `min`
+- `clip`
+- `notein`
+- `ctlin`
+- `pgmin`
+- `bendin`
+- `touchin`
+- `polytouchin`
+- `midiin`
+- `sysexin`
+- `noteout`
+- `ctlout`
+- `pgmout`
+- `bendout`
+- `touchout`
+- `polytouchout`
+- `midiout`
+- `makenote`
+- `stripnote`
+- `tabread`
+- `tabread4`
+- `tabwrite`
+- `soundfiler`
+- `loadbang`
+- `qlist`
+- `poly`
+- `clip~`
+- `wrap~`
+- `framp~`
+- `dac~`
+- `adc~`
+- `sig~`
+- `line~`
+- `vline~`
+- `snapshot~`
+- `vsnapshot~`
+- `bang~`
+- `samplerate~`
+- `send~`
+- `receive~`
+- `throw~`
+- `catch~`
+- `block~`
+- `readsf~`
+- `writesf~`
+- `phasor~`
+- `cos~`
+- `osc~`
+- `tabwrite~`
+- `tabplay~`
+- `tabread~`
+- `tabread4~`
+- `tabosc4~`
+- `tabsend~`
+- `tabreceive~`
+- `vcf~`
+- `noise~`
+- `env~`
+- `hip~`
+- `lop~`
+- `bp~`
+- `biquad~`
+- `samphold~`
+- `print~`
+- `rpole~`
+- `rzero~`
+- `rzero_rev~`
+- `cpole~`
+- `czero~`
+- `delwrite~`
+- `delread~`
+
+_… 210 weitere Objekt-Typen (siehe .pd.txt)_
 

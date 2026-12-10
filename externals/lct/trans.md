@@ -6,13 +6,30 @@ Live Coding Toolkit for Pure Data (lct) · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/externals/lct/trans.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/externals/lct/trans.pd.txt#L1>
 
-_43 Objekte · 63 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 43 |
+| Verbindungen | 63 |
+| Verschachtelungstiefe | 0 |
+| Canvas-Ebenen | 1 |
 
 ## Beschreibung
 
 _(keine Kommentare im Patch)_
 
 ## Ablauf
+
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
 
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
@@ -52,7 +69,107 @@ loadbang #20
     └─▶ floatatom  (inlet 0: Wert)
 
 inlet #22
+└─▶ quant 0 1 2 3 4 5 6 7 8 9 10 11  (inlet 1: Tonklassenliste)
+    └─▶ msg „append \$1“  (inlet 0: Bang löst Ausgabe aus)
+        └─▶ list store 1 2, f 16  (inlet 0: beliebige Nachricht)
+
+loadbang #23
+├─▶ f \$2  (inlet 0: setzen und ausgeben (heiß))
+│   └─▶ pipe 10  (inlet 0: Wert (heiß))
+│       └─▶ spigot 0  (inlet 0: Nachricht)
+│           └─▶ t b f  (inlet 0: Wert)
+│               ├─▶ msg „0 0 0 0 0 0 0 0 0 0 0 0“  (inlet 0: Bang löst Ausgabe aus)
+│               │   └─▶ quant 0 1 2 3 4 5 6 7 8 9 10 11  (inlet 1: Tonklassenliste)
+│               └─▶ pack 0 0 0 0 0 0 0 0 0 0 0 0  (inlet 0: Wert 1 (heiß, löst Ausgabe aus))
+│                   └─▶ msg „set \$1 \$2 \$3 \$4 \$5 \$6 \$7 \$8 \$9 “  (inlet 0: Bang löst Ausgabe aus)
+│                       └─▶ msg „0 0 0 0 0 0 0 0 0 0 0 0“  (inlet 0: Bang löst Ausgabe aus)
+├─▶ f \$3  (inlet 0: setzen und ausgeben (heiß))
+│   └─▶ sel 0  (inlet 0: Wert)
+│       ├─▶ spigot 0  (inlet 1: 0 = blockiert, ungleich 0 = durch (kalt))
+│       └─▶ pack 0 0 0 0 0 0 0 0 0 0 0 0  (inlet 1: Wert 2 (kalt))
+├─▶ f \$4  (inlet 0: setzen und ausgeben (heiß))
+│   └─▶ pack 0 0 0 0 0 0 0 0 0 0 0 0  (inlet 2: Wert 3 (kalt))
+├─▶ f \$5  (inlet 0: setzen und ausgeben (heiß))
+│   └─▶ pack 0 0 0 0 0 0 0 0 0 0 0 0  (inlet 3)
+├─▶ f \$6  (inlet 0: setzen und ausgeben (heiß))
+│   └─▶ pack 0 0 0 0 0 0 0 0 0 0 0 0  (inlet 4)
+├─▶ f \$7  (inlet 0: setzen und ausgeben (heiß))
+│   └─▶ pack 0 0 0 0 0 0 0 0 0 0 0 0  (inlet 5)
+├─▶ f \$8  (inlet 0: setzen und ausgeben (heiß))
+│   └─▶ pack 0 0 0 0 0 0 0 0 0 0 0 0  (inlet 6)
+├─▶ f \$9  (inlet 0: setzen und ausgeben (heiß))
+│   └─▶ pack 0 0 0 0 0 0 0 0 0 0 0 0  (inlet 7)
+├─▶ f \$10  (inlet 0: setzen und ausgeben (heiß))
+│   └─▶ pack 0 0 0 0 0 0 0 0 0 0 0 0  (inlet 8)
+├─▶ f \$11  (inlet 0: setzen und ausgeben (heiß))
+│   └─▶ pack 0 0 0 0 0 0 0 0 0 0 0 0  (inlet 9)
+├─▶ f \$12  (inlet 0: setzen und ausgeben (heiß))
+│   └─▶ pack 0 0 0 0 0 0 0 0 0 0 0 0  (inlet 10)
+└─▶ f \$13  (inlet 0: setzen und ausgeben (heiß))
+    └─▶ pack 0 0 0 0 0 0 0 0 0 0 0 0  (inlet 11)
 ```
 
-_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
+## Klassen in diesem Patch
+
+Kurzrolle der beteiligten Klassen; die vollständige Referenz mit
+allen Inlets und Outlets steht in `doc/pd-klassen.md`.
+
+- `+` — Addition · Inlets: 0: Wert (heiß) · 1: Summand (kalt)
+- `f` — speichert einen Wert · Inlets: 0: setzen und ausgeben (heiß) · 1: nur setzen, ohne Ausgabe (kalt)
+- `floatatom` — Zahlenfeld (Eingabe/Anzeige) · Inlets: 0: Wert
+- `inlet` — Eingang eines Unterpatches · Inlets: —
+- `list` — prüft, ob die Eingabe eine Liste ist · Inlets: 0: beliebige Nachricht
+- `listbox` — Listenfeld (Eingabe/Anzeige) · Inlets: 0: Liste
+- `loadbang` — sendet beim Laden des Patches einen Bang · Inlets: —
+- `msg` — Message-Box: sendet ihren Text als Nachricht bei Bang · Inlets: 0: Bang löst Ausgabe aus
+- `outlet` — Ausgang eines Unterpatches · Inlets: 0: Wert
+- `pack` — bündelt Werte zu einer Liste · Inlets: 0: Wert 1 (heiß, löst Ausgabe aus) · 1: Wert 2 (kalt) · 2: Wert 3 (kalt)
+- `pipe` — hält Werte eine Zeit lang zurück und gibt sie dann aus · Inlets: 0: Wert (heiß) · 1: Verzögerung in ms
+- `quant` — quantisiert Pitches auf eine Tonklassenliste · Inlets: 0: Pitch · 1: Tonklassenliste
+- `route` — verteilt Listen nach erstem Element auf Outlets · Inlets: 0: Liste
+- `sel` — vergleicht die Eingabe, feuert den passenden Outlet · Inlets: 0: Wert
+- `spigot` — Tor: lässt Nachrichten durch oder blockiert · Inlets: 0: Nachricht · 1: 0 = blockiert, ungleich 0 = durch (kalt)
+- `t` — verteilt die Eingabe auf mehrere Outlets · Inlets: 0: Wert
+- `until` — wiederholt einen Bang N-mal · Inlets: 0: Anzahl · 1: Start-Bang
+
+## Objekte
+
+- `until`
+- `list store`
+- `f`
+- `+ 1`
+- `0, f 2`
+- `get \$1 1`
+- `inlet` ×3
+- `append \$1`
+- `bang` ×2
+- `list store 1 2, f 16`
+- `35 0 0 0 - - - 0`
+- `outlet`
+- `t b b b l`
+- `+ 0` ×2
+- `5 0 0 0 - - - 0`
+- `route float list`
+- `f \$1`
+- `loadbang` ×2
+- `quant 0 1 2 3 4 5 6 7 8 9 10 11`
+- `pack 0 0 0 0 0 0 0 0 0 0 0 0`
+- `set \$1 \$2 \$3 \$4 \$5 \$6 \$7 \$8 \$9 \$10 \$11 \$12`
+- `0 0 0 0 0 0 0 0 0 0 0 0`
+- `f \$2`
+- `f \$3`
+- `f \$4`
+- `f \$5`
+- `f \$6`
+- `f \$7`
+- `f \$8`
+- `f \$9`
+- `f \$10`
+- `f \$11`
+- `f \$12`
+- `f \$13`
+- `pipe 10`
+- `t b f`
+- `spigot 0`
+- `sel 0`
 

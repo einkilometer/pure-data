@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/pipe-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/pipe-help.pd.txt#L1>
 
-_83 Objekte · 34 Verbindungen · Tiefe 1 · 2 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 83 |
+| Verbindungen | 34 |
+| Verschachtelungstiefe | 1 |
+| Canvas-Ebenen | 2 |
 
 ## Beschreibung
 
@@ -47,6 +54,16 @@ A float value can be used to set a float type and also initialize its value. In 
 
 ## Ablauf
 
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
+
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
 ```text
@@ -86,7 +103,66 @@ floatatom #39
 └─▶ pipe 2000  (inlet 1: Verzögerung in ms)
 
 floatatom #40
+└─▶ pipe 2000  (inlet 0: Wert (heiß))
+
+floatatom #41
+└─▶ t f f b, f 12  (inlet 0: Wert)
+    ├─▶ pipe f f s 1000, f 19  (inlet 0: Wert (heiß))
+    ├─▶ + 1 #26  (inlet 0: Wert (heiß))
+    │   └─▶ pipe f f s 1000, f 19  (inlet 1: Verzögerung in ms)
+    └─▶ msg „symbol stop“  (inlet 0: Bang löst Ausgabe aus)
+        └─▶ pipe f f s 1000, f 19  (inlet 2)
+
+floatatom #48
+└─▶ t f f f  (inlet 0: Wert)
+    ├─▶ pipe 5 6 7 1000  (inlet 0: Wert (heiß))
+    │   ├─▶ floatatom #44  (inlet 0: Wert)
+    │   ├─▶ floatatom #45  (inlet 0: Wert)
+    │   └─▶ floatatom #46  (inlet 0: Wert)
+    ├─▶ + 1 #1  (inlet 0: Wert (heiß))
+    │   └─▶ pipe 5 6 7 1000  (inlet 1: Verzögerung in ms)
+    └─▶ + 2  (inlet 0: Wert (heiß))
+        └─▶ pipe 5 6 7 1000  (inlet 2)
+
+bng #55
+└─▶ pipe 5 6 7 1000  (inlet 0: Wert (heiß))
+
+msg „2 3 4“
+└─▶ pipe 5 6 7 1000  (inlet 0: Wert (heiß))
 ```
 
-_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
+## Objekte
+
+- `t f f f`
+- `+ 1` ×2
+- `+ 2`
+- `pipe 2000`
+- `flush`
+- `clear`
+- `delay`
+- `timer`
+- `pipe` ×2
+- `print pipe`
+- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000` ×2
+- `13 0 0 0 - - - 0`
+- `symbol ahoy`
+- `symbol cheers`
+- `print`
+- `pipe 5 6 7 1000`
+- `t f f b, f 12`
+- `symbol stop`
+- `10 0 0 0 - - - 0`
+- `5 0 0 0 - - - 0` ×12
+- `pipe s 1000, f 20`
+- `pipe f f s 1000, f 19`
+- `50 70 hey`
+- `cnv 1 780 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
+- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
+- `cnv 2 550 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0`
+- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
+- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
+- `cnv 1 550 1 empty empty rightmost: 8 12 0 13 #7c7c7c #000000 0`
+- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #7c7c7c #000000 0`
+- `cnv 1 550 1 empty empty n: 8 12 0 13 #7c7c7c #000000 0` ×2
+- `2 3 4`
 

@@ -123,6 +123,16 @@ def render(pd_path, include_classes=True, max_lines=MAX_LINES, no_repeats=False)
     labels, class_of, out_edges, in_edges = built
 
     lines = ["## Ablauf", "",
+             "> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —",
+             "> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den",
+             "> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung",
+             "> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann",
+             "> mehrere Ausgänge haben, deshalb entstehen Bäume.",
+             ">",
+             "> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem",
+             "> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der",
+             "> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.",
+             "",
              "Ketten in Flussrichtung, ausgehend von den Quellen "
              "(Bedienelemente, `loadbang`, Zahlenfelder):", "", "```text"]
 
@@ -175,7 +185,9 @@ def render(pd_path, include_classes=True, max_lines=MAX_LINES, no_repeats=False)
 
     # Beteiligte Klassen mit Rolle
     used = sorted({class_of[i] for i in labels if class_of.get(i) not in ("text", None)})
-    lines += ["", "**Beteiligte Klassen**", ""]
+    lines += ["", "## Klassen in diesem Patch", "",
+              "Kurzrolle der beteiligten Klassen; die vollständige Referenz mit",
+              "allen Inlets und Outlets steht in `doc/pd-klassen.md`.", ""]
     for cls in used:
         k = info(cls)
         ins = " · ".join(f"{n}: {t}" for n, t in enumerate(k["in"])) if k["in"] else "—"

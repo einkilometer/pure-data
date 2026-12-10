@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/qlist-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/qlist-help.pd.txt#L1>
 
-_72 Objekte · 16 Verbindungen · Tiefe 1 · 2 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 72 |
+| Verbindungen | 16 |
+| Verschachtelungstiefe | 1 |
+| Canvas-Ebenen | 2 |
 
 ## Beschreibung
 
@@ -53,6 +60,16 @@ You can also record textual messages and save them to a file. Send "clear" to em
 
 ## Ablauf
 
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
+
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
 ```text
@@ -91,7 +108,42 @@ msg „print“
 └─▶ qlist #0  (inlet 0: Bang/Tempo)
 
 r this
+└─▶ print this  (inlet 0: beliebige Nachricht)
+
+r that
+└─▶ print that  (inlet 0: beliebige Nachricht)
+
+bng #45
+└─▶ qlist #0  (inlet 0: Bang/Tempo)
 ```
 
-_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
+## Objekte
+
+- `qlist` ×3
+- `rewind`
+- `next`
+- `5 0 0 0 - - - 0`
+- `print done`
+- `tempo 1`
+- `read qlist.txt`
+- `write /tmp/qlist.txt`
+- `textfile`
+- `clear`
+- `add 500 this is another message`
+- `add2 that`
+- `next 1`
+- `print`
+- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000` ×2
+- `text sequence`
+- `r this`
+- `r that`
+- `print that`
+- `print this`
+- `cnv 1 975 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
+- `cnv 5 550 5 empty empty INLET: 8 18 0 13 #202020 #000000 0`
+- `cnv 2 550 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0`
+- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
+- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
+- `cnv 1 550 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0`
+- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #7c7c7c #000000 0`
 

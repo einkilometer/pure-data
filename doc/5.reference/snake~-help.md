@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/snake~-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/snake~-help.pd.txt#L1>
 
-_206 Objekte · 75 Verbindungen · Tiefe 2 · 10 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 206 |
+| Verbindungen | 75 |
+| Verschachtelungstiefe | 2 |
+| Canvas-Ebenen | 10 |
 
 ## Beschreibung
 
@@ -76,9 +83,70 @@ For counting number of channels , see:
 
 ## Ablauf
 
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
+
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
 ```text
 (keine Quellen mit ausgehenden Kanten gefunden)
 ```
+
+## Objekte
+
+- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0` ×7
+- `cnv 2 550 2 empty empty ARGUMENT: 8 12 0 13 #202020 #000000 0` ×3
+- `snake~` ×2
+- `send~`
+- `inlet~`
+- `clone`
+- `throw~`
+- `cnv 1 575 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×3
+- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0` ×4
+- `cnv 2 550 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0`
+- `cnv 5 550 5 empty empty INLET: 8 18 0 13 #202020 #000000 0` ×2
+- `snake~ in` ×3
+- `snake~ out` ×3
+- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0` ×3
+- `cnv 1 550 1 empty empty 'n': 8 12 0 13 #9f9f9f #000000 0` ×2
+- `5 0 0 0 - - - 0` ×15
+- `snapshot~` ×12
+- `\; pd dsp \$1` ×4
+- `set-dsp-tgl` ×4
+- `sig~ 1`
+- `sig~ 2`
+- `sig~ 3 4`
+- `snake~ in 3, f 16`
+- `12 0 0 0 - - - 0`
+- `snake~ out 4, f 16`
+- `metro 200` ×4
+- `loadbang` ×4
+- `snake~ pick` ×4
+- `snake~ sum` ×4
+- `cnv 1 550 1 empty empty args: 8 12 0 13 #7c7c7c #000000 0` ×3
+- `cnv 1 625 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×3
+- `sig~ 1 2`
+- `cnv 1 550 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0` ×3
+- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #7c7c7c #000000 0` ×3
+- `10 0 0 0 - - - 0` ×8
+- `snake~ pick 1 0`
+- `snake~ pick 2 0 1`
+- `sig~ 1 2 3, f 21` ×2
+- `2 1 0`
+- `bng 19 250 50 0 empty empty empty 0 -10 0 12 #dfdfdf #000000 #000000`
+- `channels 2`
+- `channels 1 0`
+- `channels`
+- `snake~ split` ×4
+- `snake~ split 2`
+- `5 0 3 0 - - - 0` ×3
+- `index \$1`
+- `siginfo~`
 

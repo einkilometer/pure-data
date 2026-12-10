@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 3.audio.examples · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/3.audio.examples/adsr.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/3.audio.examples/adsr.pd.txt#L1>
 
-_56 Objekte · 29 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 56 |
+| Verbindungen | 29 |
+| Verschachtelungstiefe | 0 |
+| Canvas-Ebenen | 1 |
 
 ## Beschreibung
 
@@ -42,6 +49,16 @@ then recall peak level and pack with attack time and send to [line~], f 24
 peak level, f 5
 
 ## Ablauf
+
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
 
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
@@ -81,7 +98,35 @@ inlet #9
 └─▶ pack f \$3  (inlet 1: Wert 2 (kalt))
 
 inlet #10
+└─▶ f \$4  (inlet 1: nur setzen, ohne Ausgabe (kalt))
+
+inlet #11
+└─▶ pack 0 \$5  (inlet 1: Wert 2 (kalt))
+
+r \$0-line
+└─▶ line~  (inlet 0: Zielwert)
+    └─▶ outlet~  (inlet 0: Audiosignal)
 ```
 
-_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
+## Objekte
+
+- `inlet` ×6
+- `sel 0`
+- `f \$1`
+- `del \$2`
+- `line~`
+- `f \$4`
+- `stop`
+- `pack 0 \$5`
+- `* \$1`
+- `outlet~`
+- `* 0.01`
+- `moses`
+- `t b b`
+- `0`
+- `b`
+- `pack f \$2`
+- `pack f \$3`
+- `s \$0-line` ×3
+- `r \$0-line`
 

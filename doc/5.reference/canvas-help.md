@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/canvas-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/canvas-help.pd.txt#L1>
 
-_117 Objekte · 11 Verbindungen · Tiefe 2 · 15 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 117 |
+| Verbindungen | 11 |
+| Verschachtelungstiefe | 2 |
+| Canvas-Ebenen | 15 |
 
 ## Beschreibung
 
@@ -75,6 +82,16 @@ or
 
 ## Ablauf
 
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
+
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
 ```text
@@ -85,4 +102,39 @@ msg „15.array.pd“
 msg „16.more.arrays.pd“
 └─▶ Unterpatch #23  (inlet 0: je nach Inhalt)
 ```
+
+## Objekte
+
+- `table` ×2
+- `table help-tab1 25`
+- `array`
+- `inlet` ×4
+- `outlet` ×2
+- `inlet~`
+- `outlet~`
+- `bng 30 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000`
+- `5 0 0 0 - - - 16`
+- `namecanvas`
+- `pd-messages`
+- `cnv 1 990 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
+- `cnv 2 590 2 empty empty ARGUMENT: 8 12 0 13 #202020 #000000 0`
+- `cnv 5 590 5 empty empty INLETS/OUTLETS: 8 18 0 13 #202020 #000000 0`
+- `cnv 5 590 5 empty empty empty 8 18 0 13 #202020 #000000 0`
+- `cnv 2 700 2 empty empty METHODS: 8 12 0 13 #202020 #000000 0`
+- `cnv 5 700 5 empty empty empty 8 18 0 13 #202020 #000000 0`
+- `cnv 5 700 5 empty empty INLETS/OUTLETS: 8 18 0 13 #202020 #000000 0`
+- `cnv 2 460 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
+- `cnv 5 460 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
+- `cnv 5 460 5 empty empty empty 8 18 0 13 #202020 #000000 0`
+- `cnv 2 460 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0`
+- `pdcontrol`
+- `dir`
+- `pack s s`
+- `loadbang`
+- `\; pd open \$1 \$2`
+- `makefilename %s/../2.control.examples`
+- `15.array.pd`
+- `16.more.arrays.pd`
+- `all_guis`
+- `cnv 19 198 138 empty empty empty 20 12 0 12 #e0e0e0 #404040 0`
 

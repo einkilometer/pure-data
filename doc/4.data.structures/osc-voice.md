@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 4.data.structures · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/4.data.structures/osc-voice.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/4.data.structures/osc-voice.pd.txt#L1>
 
-_38 Objekte · 41 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 38 |
+| Verbindungen | 41 |
+| Verschachtelungstiefe | 0 |
+| Canvas-Ebenen | 1 |
 
 ## Beschreibung
 
@@ -16,6 +23,16 @@ when done , send track id back to poly object so it can reuse us, f 22
 This abstraction is used inside [clone] for the 17.partialtracer example and reads tracks information from [sigmund~] recorded into data structures to feed an oscillator bank., f 46
 
 ## Ablauf
+
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
 
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
@@ -55,7 +72,51 @@ r osc-tick
 └─▶ f  (inlet 0: setzen und ausgeben (heiß))
 
 r osc-speed
+└─▶ pack float float  (inlet 1: Wert 2 (kalt))
+    └─▶ line~  (inlet 0: Zielwert)
+        └─▶ *~  (inlet 1: Faktor)
+            └─▶ outlet~  (inlet 0: Audiosignal)
+
+r osc-stop #32
+└─▶ msg „0“ #33  (inlet 0: Bang löst Ausgabe aus)
+    └─▶ moses  (inlet 1: Schwelle (kalt))
+
+r osc-stop #36
+└─▶ msg „0 10“  (inlet 0: Bang löst Ausgabe aus)
+    └─▶ line~  (inlet 0: Zielwert)
 ```
 
-_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
+## Objekte
+
+- `element trace-template partial`
+- `getsize trace-template partial`
+- `line~`
+- `inlet`
+- `dbtorms`
+- `mtof`
+- `*~`
+- `f`
+- `+ 1`
+- `moses`
+- `get point-template y amp`
+- `0` ×3
+- `r osc-tick`
+- `get trace-template y`
+- `+`
+- `osc~`
+- `r osc-speed`
+- `- 1`
+- `>=`
+- `sel 1`
+- `route 1`
+- `s osc-noteoff`
+- `unpack float pointer`
+- `float`
+- `trigger bang pointer, f 40`
+- `outlet~`
+- `pack f 0`
+- `change`
+- `pack float float`
+- `r osc-stop` ×2
+- `0 10`
 

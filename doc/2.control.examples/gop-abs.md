@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 2.control.examples · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/2.control.examples/gop-abs.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/2.control.examples/gop-abs.pd.txt#L1>
 
-_11 Objekte · 5 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 11 |
+| Verbindungen | 5 |
+| Verschachtelungstiefe | 0 |
+| Canvas-Ebenen | 1 |
 
 ## Beschreibung
 
@@ -17,6 +24,16 @@ Graph on parent, f 8
 <-----------------
 
 ## Ablauf
+
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
 
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
@@ -31,4 +48,13 @@ loadbang
     └─▶ pdcontrol  (inlet 0: Befehl)
         └─▶ listbox  (inlet 0: Liste)
 ```
+
+## Objekte
+
+- `inlet`
+- `outlet`
+- `pdcontrol`
+- `args`
+- `loadbang`
+- `8 0 0 0 - - - 16`
 

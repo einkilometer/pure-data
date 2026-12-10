@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/midi-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/midi-help.pd.txt#L1>
 
-_416 Objekte · 104 Verbindungen · Tiefe 2 · 10 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 416 |
+| Verbindungen | 104 |
+| Verschachtelungstiefe | 2 |
+| Canvas-Ebenen | 10 |
 
 ## Beschreibung
 
@@ -176,6 +183,16 @@ MIDI OUTPUTS: Port number is encoded as the channel number in the same way as th
 
 ## Ablauf
 
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
+
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
 ```text
@@ -214,7 +231,134 @@ ctlin
 notein 1
 ├─▶ floatatom [0–127] #64  (inlet 0: Wert)
 └─▶ floatatom [1–64] #89  (inlet 0: Wert)
+
+ctlin 4
+├─▶ floatatom #28  (inlet 0: Wert)
+└─▶ floatatom #31  (inlet 0: Wert)
+
+bendin, f 7
+├─▶ floatatom #2  (inlet 0: Wert)
+└─▶ floatatom [1–64] #91  (inlet 0: Wert)
+
+ctlin 7 17
+└─▶ floatatom #22  (inlet 0: Wert)
+
+floatatom [1–64] #61
+└─▶ noteout  (inlet 2: Kanal)
+
+floatatom #62
+└─▶ bendout  (inlet 0: Wert)
+
+floatatom [0–127] #77
+└─▶ ctlout 3 38  (inlet 0: Wert)
+
+floatatom [0–127] #78
+└─▶ ctlout 7  (inlet 0: Wert)
+
+floatatom [0–127] #79
+└─▶ ctlout  (inlet 1: Controller)
+
+floatatom [0–127] #80
+└─▶ ctlout  (inlet 0: Wert)
+
+floatatom [0–127] #81
+└─▶ noteout  (inlet 1: Velocity)
+
+floatatom [0–127] #82
+└─▶ noteout  (inlet 0: Note)
+
+floatatom [0–127] #83
+└─▶ pgmout  (inlet 0: Programm)
+
+floatatom [0–127] #84
+└─▶ touchout  (inlet 0: Wert)
+
+floatatom [0–127] #85
+└─▶ polytouchout  (inlet 0: Note)
+
+floatatom [0–127] #86
+└─▶ polytouchout  (inlet 1: Wert)
+
+floatatom [1–64] #87
+└─▶ ctlout  (inlet 2: Kanal)
+
+pgmin 2
+└─▶ floatatom [0–127] #69  (inlet 0: Wert)
+
+msg „144 , 68 , 120“
+└─▶ floatatom #107  (inlet 0: Wert)
+    └─▶ midiout  (inlet 0: Byte)
+
+msg „128 68 100“
+└─▶ midiout  (inlet 0: Byte)
+
+msg „60 127 5“
+└─▶ noteout  (inlet 0: Note)
 ```
 
-_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
+## Objekte
+
+- `pgmout` ×3
+- `bendout` ×3
+- `5 0 0 0 - - - 0` ×3
+- `ctlout` ×3
+- `touchout` ×3
+- `polytouchout` ×3
+- `midiin` ×3
+- `sysexin` ×3
+- `midiout` ×3
+- `midirealtimein` ×3
+- `touchin` ×5
+- `polytouchin` ×3
+- `notein` ×5
+- `ctlin` ×5
+- `0 0 0 0 - - - 0` ×3
+- `notein 1`
+- `ctlin 4`
+- `ctlout 7`
+- `bendin, f 7`
+- `ctlin 7 17`
+- `ctlout 3 38`
+- `4 0 127 0 - - - 0` ×25
+- `0 1 64 0 - - - 0` ×8
+- `pgmin 2`
+- `cnv 1 540 1 empty empty empty 8 12 0 13 #000000 #000000 0`
+- `cnv 1 1055 1 empty empty empty 8 12 0 13 #000000 #000000 0`
+- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0` ×14
+- `cnv 2 550 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0` ×14
+- `cnv 2 550 2 empty empty ARGUMENT: 8 12 0 13 #202020 #000000 0` ×13
+- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0` ×14
+- `cnv 1 550 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0` ×14
+- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #7c7c7c #000000 0` ×14
+- `cnv 1 550 1 empty empty 3rd: 8 12 0 13 #7c7c7c #000000 0` ×6
+- `noteout` ×3
+- `bendin` ×4
+- `pgmin` ×2
+- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
+- `cnv 1 1 35 empty empty empty 8 12 0 13 #000000 #000000 0`
+- `4 0 0 0 - - - 0`
+- `144 \, 68 \, 120`
+- `128 68 100`
+- `list prepend` ×6
+- `12 0 0 0 - - - 0`
+- `route 74`
+- `swap` ×4
+- `11 0 0 0 - - - 0` ×6
+- `pack` ×6
+- `9 0 0 0 - - - 0` ×4
+- `poly` ×2
+- `route note cc touch bend`
+- `clone` ×2
+- `14 0 0 0 - - - 0`
+- `list append note`
+- `list append cc`
+- `list append touch`
+- `list append bend`
+- `route 2 3 4 5, f 14`
+- `route 2 3 4 5, f 30`
+- `route 2 3 4 5` ×2
+- `route 2`
+- `6 0 0 0 - - - 0` ×3
+- `makenote`
+- `60 127 5`
 

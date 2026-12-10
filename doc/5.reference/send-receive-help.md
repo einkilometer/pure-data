@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/send-receive-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/send-receive-help.pd.txt#L1>
 
-_155 Objekte · 48 Verbindungen · Tiefe 2 · 6 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 155 |
+| Verbindungen | 48 |
+| Verschachtelungstiefe | 2 |
+| Canvas-Ebenen | 6 |
 
 ## Beschreibung
 
@@ -55,6 +62,16 @@ Without an argument , [send] is assigned to an empty symbol and sends to a [rece
 
 ## Ablauf
 
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
+
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
 ```text
@@ -93,7 +110,78 @@ r help-send2
 tgl
 └─▶ msg „dsp \$1“  (inlet 0: Bang löst Ausgabe aus)
     └─▶ s pd  (inlet 0: Nachricht)
+
+r pd-dsp-stopped
+└─▶ bng #40  (inlet 0: beliebige Nachricht → Bang)
+
+msg „symbol help-send1“ #51
+└─▶ r #50  (inlet 0)
+    └─▶ floatatom #53  (inlet 0: Wert)
+
+msg „symbol help-send2“ #52
+└─▶ r #50  (inlet 0)
 ```
 
-_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
+## Objekte
+
+- `send` ×3
+- `send help-send1` ×2
+- `receive help-send1`
+- `receive help-send2`
+- `5 0 0 0 - - - 0` ×18
+- `s` ×3
+- `symbol help-send1` ×2
+- `symbol help-send2` ×2
+- `12 0 0 0 - - - 0`
+- `send~`
+- `r` ×3
+- `receive` ×2
+- `receive~`
+- `send \$0-x`
+- `receive \$0-x`
+- `10 0 0 0 - - - 0` ×2
+- `symbol \$0-y`
+- `\; \$1-y 80`
+- `receive \$0-y`
+- `float \$0`
+- `float 1.5` ×2
+- `send \$1-x`
+- `f \$0`
+- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000` ×9
+- `value \$0-x`
+- `send \$0-array`
+- `sinesum 512 1`
+- `5 0 0 0 - \$0-x - 0`
+- `cnv 19 126 76 empty empty empty 20 12 0 12 #e0e0e0 #404040 0`
+- `message`
+- `pd-messages`
+- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
+- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #9f9f9f #000000 0`
+- `cnv 2 550 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0`
+- `cnv 2 550 2 empty empty ARGUMENT: 8 12 0 13 #202020 #000000 0` ×2
+- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0` ×2
+- `cnv 1 550 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0`
+- `cnv 5 550 5 empty empty INLET: 8 18 0 13 #202020 #000000 0`
+- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
+- `cnv 1 870 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
+- `r pd-dsp-started`
+- `s help-send2`
+- `r help-send2`
+- `s pd`
+- `dsp \$1`
+- `tgl 19 0 empty empty empty 0 -10 0 12 #dfdfdf #000000 #000000 0 1`
+- `r pd-dsp-stopped`
+- `\; help-send1 34 \; help-send2 67`
+- `value y` ×2
+- `send y` ×3
+- `list store 1 2 3`
+- `int 10`
+- `send x` ×4
+- `receive x`
+- `5 0 0 0 - x z 0`
+- `send array`
+- `0 -1 0 1 0 -1 0 1, f 9`
+- `value z`
+- `hsl 162 19 0 127 0 0 empty empty empty -2 -10 0 12 #dfdfdf #000000 #000000 0 1`
+- `cnv 19 98 48 empty empty empty 20 12 0 12 #e0e0e0 #404040 0`
 

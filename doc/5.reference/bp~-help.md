@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/bp~-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/bp~-help.pd.txt#L1>
 
-_49 Objekte · 7 Verbindungen · Tiefe 1 · 2 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 49 |
+| Verbindungen | 7 |
+| Verschachtelungstiefe | 1 |
+| Canvas-Ebenen | 2 |
 
 ## Beschreibung
 
@@ -33,6 +40,16 @@ NOTE: the maximum center frequency is sample rate divided by 6.28 , or about 12k
 
 ## Ablauf
 
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
+
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
 ```text
@@ -52,4 +69,33 @@ hsl #30
 └─▶ floatatom [1–50]  (inlet 0: Wert)
     └─▶ bp~ 500 10  (inlet 2: Q)
 ```
+
+## Objekte
+
+- `7 0 0 0 - - - 0`
+- `clear`
+- `5 1 50 0 - - - 0`
+- `output~`
+- `noise~`
+- `declare -stdpath ./`
+- `bp~ 500 10`
+- `bp~` ×2
+- `vcf~`
+- `bob~`
+- `lop~`
+- `hip~`
+- `cnv 1 470 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
+- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
+- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #9f9f9f #000000 0`
+- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
+- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
+- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
+- `cnv 1 550 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0`
+- `cnv 1 550 1 empty empty 3rd: 8 12 0 13 #7c7c7c #000000 0`
+- `biquad~`
+- `slop~, f 7`
+- `cpole~, f 7`
+- `fexpr~`
+- `hsl 169 18 200 2000 0 0 empty empty empty -2 -10 0 12 #dfdfdf #000000 #000000 0 1`
+- `hsl 169 18 1 20 0 0 empty empty empty -2 -10 0 12 #dfdfdf #000000 #000000 0 1`
 

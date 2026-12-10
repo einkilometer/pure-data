@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/cnv-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/cnv-help.pd.txt#L1>
 
-_336 Objekte · 192 Verbindungen · Tiefe 4 · 22 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 336 |
+| Verbindungen | 192 |
+| Verschachtelungstiefe | 4 |
+| Canvas-Ebenen | 22 |
 
 ## Beschreibung
 
@@ -124,9 +131,104 @@ The canvas object is a simple GUI (Graphical User Interface) used as a backgroun
 
 ## Ablauf
 
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
+
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
 ```text
 (keine Quellen mit ausgehenden Kanten gefunden)
 ```
+
+## Objekte
+
+- `cnv 40 150 102 empty empty Canvas 20 50 0 30 #a06888 #fcfcfc 0`
+- `cnv 15 100 60 empty empty empty 20 12 0 14 #e0e0e0 #404040 0` ×2
+- `3 0 29 0 - - - 0` ×6
+- `t b f` ×16
+- `color \$1 \$2 \$3` ×4
+- `9 0 0 0 - - - 0` ×2
+- `vsl 15 128 0 255 0 0 empty empty empty 0 -9 0 10 #0800fc #fcfcfc #000000 0 1` ×4
+- `vsl 15 128 0 255 0 0 empty empty empty 0 -9 0 10 #00fc00 #000000 #000000 0 1` ×4
+- `pack s s s`
+- `vsl 15 128 0 255 0 0 empty empty empty 0 -9 0 10 #fc0000 #000000 #000000 0 1` ×4
+- `makefilename %02x` ×6
+- `outlet` ×7
+- `symbol #\$1\$2\$3` ×2
+- `loadbang` ×5
+- `0`
+- `route set`
+- `pack symbol symbol symbol` ×2
+- `set 225` ×2
+- `t b s`
+- `cnv 15 200 60 empty \$0-colors Label 35 30 0 40 #e1e1e1 #000000 0`
+- `send \$0-colors`
+- `list #e1e1e1 #000000 #000000, f 7`
+- `pack 1 22 22, f 20`
+- `cnv 15 200 60 empty \$0-old-behavior Label 35 30 0 40 #e0e0e0 #000000 0`
+- `send \$0-old-behavior` ×2
+- `pack 1 22, f 20`
+- `color \$1 \$2`
+- `\; pd compatibility 0.46`
+- `\; pd compatibility 0.47`
+- `pack 10 0 22, f 20`
+- `expr -($f1 * 65536 + $f2 * 256 + $f3 + 1)` ×2
+- `225 225 225`
+- `color -1.48034e+07 -1 -1`
+- `inlet` ×2
+- `pack float -1 -1, f 24`
+- `list prepend set`
+- `list trim`
+- `t b a`
+- `cnv 15 200 60 empty \$0-colors-old-way Label 35 30 0 40 #e1e1e1 #000000 0`
+- `send \$0-colors-old-way`
+- `3 18 100 0 - - - 0`
+- `size \$1`
+- `cnv 18 18 18 empty \$0-size empty 20 12 0 14 #fc0400 #404040 0`
+- `send \$0-size`
+- `label \$1` ×2
+- `4 0 3 0 - - - 0`
+- `5 5 50 0 - - - 0`
+- `label_font \$1 \$2`
+- `vradio 15 1 0 3 empty empty empty 0 -8 0 10 #fcfcfc #000000 #000000 0`
+- `symbol empty`
+- `4 -100 250 0 - - - 0`
+- `5 -150 150 0 - - - 0`
+- `label_pos \$1 \$2`
+- `symbol label`
+- `symbol my\ label`
+- `cnv 15 300 100 empty \$0-label label 17 20 2 25 #e0e0e0 #404040 0`
+- `send \$0-label`
+- `pack 17 20, f 11`
+- `pack 0 25, f 11`
+- `receive empty` ×4
+- `cnv 15 100 60 empty \$0-cnv_rcv1 empty 20 12 0 14 #e0e0e0 #404040 0`
+- `receive \\\$0-cnv_rcv2`
+- `receive \\\$0-cnv_rcv1`
+- `s \$0-cnv_rcv1`
+- `send \$0-cnv_rcv1`
+- `send \$0-cnv_rcv2`
+- `send \\\$0-cnv_snd2` ×2
+- `send \\\$0-cnv_snd1` ×2
+- `s \$0-cnv_rcv2`
+- `cnv 15 150 60 empty empty \$0-label 20 18 0 14 #e0e0e0 #404040 0`
+- `cnv 15 100 60 empty \$0-vis_size empty 20 12 0 14 #b8b8b8 #404040 0`
+- `pack 100 60`
+- `4 18 100 0 - - - 0` ×2
+- `send \$0-vis_size`
+- `vis_size \$1 \$2`
+- `tgl 19 0 empty empty empty 20 8 0 10 #dfdfdf #000000 #000000 0 1`
+- `cnv 40 376 376 empty empty empty 150 140 2 17 #606060 #14e814 0`
+- `cnv 378 1 1 empty empty empty 115 160 2 17 #fc0400 #14e814 0`
+- `cnv 25 25 25 \$0-from_K1 \$0-to_K K1 4 13 0 14 #e8b484 #900000 0`
+- `cnv 25 25 25 \$0-from_K2 \$0-to_K K2 4 13 2 14 #94dcd4 #004450 0`
+
+_… 44 weitere Objekt-Typen (siehe .pd.txt)_
 

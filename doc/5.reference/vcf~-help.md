@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/vcf~-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/vcf~-help.pd.txt#L1>
 
-_66 Objekte · 9 Verbindungen · Tiefe 1 · 3 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 66 |
+| Verbindungen | 9 |
+| Verschachtelungstiefe | 1 |
+| Canvas-Ebenen | 3 |
 
 ## Beschreibung
 
@@ -43,6 +50,16 @@ reinitialize internal state, f 15
 
 ## Ablauf
 
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
+
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
 ```text
@@ -64,4 +81,36 @@ hsl #28
 msg „clear“
 └─▶ vcf~ 1, f 20  (inlet 0: Signal)
 ```
+
+## Objekte
+
+- `8 0 0 0 - - - 0`
+- `5 0 0 0 - - - 0`
+- `vcf~` ×2
+- `bp~`
+- `vcf~ 1, f 20`
+- `bob~`
+- `noise~`
+- `output~` ×2
+- `lop~`
+- `hip~`
+- `declare -stdpath ./`
+- `biquad~`
+- `slop~, f 7`
+- `cpole~, f 7`
+- `fexpr~`
+- `cnv 1 640 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
+- `cnv 5 490 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
+- `cnv 2 490 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0`
+- `cnv 2 490 2 empty empty ARGUMENT: 8 12 0 13 #202020 #000000 0`
+- `cnv 5 490 5 empty empty empty 8 18 0 13 #202020 #000000 0`
+- `cnv 1 490 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0` ×2
+- `cnv 1 490 1 empty empty 3rd: 8 12 0 13 #7c7c7c #000000 0`
+- `cnv 1 490 1 empty empty 1st: 8 12 0 13 #7c7c7c #000000 0` ×2
+- `hsl 169 18 200 2000 0 0 empty empty empty -2 -10 0 12 #dfdfdf #000000 #000000 0 1`
+- `hsl 169 18 1 20 0 0 empty empty empty -2 -10 0 12 #dfdfdf #000000 #000000 0 1`
+- `sig~ 200`
+- `\; pd compatibility 0.54`
+- `\; pd compatibility 0.55`
+- `clear`
 

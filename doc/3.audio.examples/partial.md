@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 3.audio.examples · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/3.audio.examples/partial.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/3.audio.examples/partial.pd.txt#L1>
 
-_48 Objekte · 35 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 48 |
+| Verbindungen | 35 |
+| Verschachtelungstiefe | 0 |
+| Canvas-Ebenen | 1 |
 
 ## Beschreibung
 
@@ -26,6 +33,16 @@ partial -- sinusoidal partial for additive synthesis used as an abstraction in t
 raise to fourth power for natural-sounding decay shape, f 29
 
 ## Ablauf
+
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
 
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
@@ -65,7 +82,37 @@ inlet #40
 └─▶ s \$0-duration  (inlet 0: Nachricht)
 
 r \$0-frequency
+└─▶ * #20  (inlet 1: Faktor (kalt))
+
+r \$0-duration
+└─▶ * #18  (inlet 1: Faktor (kalt))
 ```
 
-_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
+## Objekte
+
+- `sqrt` ×2
+- `*~` ×3
+- `line~`
+- `0 \$1`
+- `bng 19 250 50 0 empty empty empty 0 -6 0 8 #dfdfdf #000000 #000000`
+- `\$1 5`
+- `del 5`
+- `* 0.1`
+- `*` ×2
+- `osc~`
+- `trigger bang bang`
+- `inlet` ×3
+- `unpack f f f f`
+- `outlet~`
+- `v detune_\$0`
+- `expr $f1 + detune_\$0`
+- `v rdur_\$0` ×2
+- `v rfreq_\$0` ×2
+- `v amp_\$0` ×2
+- `route bang`
+- `mtof`
+- `r \$0-frequency`
+- `s \$0-frequency`
+- `r \$0-duration`
+- `s \$0-duration`
 

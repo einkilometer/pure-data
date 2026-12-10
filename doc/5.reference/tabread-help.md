@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/tabread-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/tabread-help.pd.txt#L1>
 
-_71 Objekte · 19 Verbindungen · Tiefe 2 · 7 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 71 |
+| Verbindungen | 19 |
+| Verschachtelungstiefe | 2 |
+| Canvas-Ebenen | 7 |
 
 ## Beschreibung
 
@@ -39,6 +46,16 @@ The [tabread] object reads values from an array ("table") according to an index.
 
 ## Ablauf
 
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
+
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
 ```text
@@ -50,4 +67,38 @@ floatatom [0–9]
 msg „set table-ex“
 └─▶ tabread table-ex  (inlet 0: Index)
 ```
+
+## Objekte
+
+- `tabread` ×3
+- `4 0 9 0 - - - 0` ×2
+- `5 0 0 0 - - - 0` ×2
+- `tabwrite`
+- `tabread4`
+- `tabread table-ex`
+- `set table-ex`
+- `loadbang` ×3
+- `\; table-ex resize 10 \; table-ex bounds 0 10 10 0 \; table-ex xlabel -0.2 0 1 2 3 4 5 6 7 8 9 \; table-ex ylabel -0.3 0 1 2 3 4 5 6 7 8 9 10 \; table-ex 0 1 4 2 8 5 6 1 4 2 8`
+- `f \$0`
+- `set \$1`
+- `symbol \$0-x`
+- `bng 15 250 50 0 empty empty empty 17 7 0 10 #fcfcfc #000000 #000000`
+- `array define \$0-x 10`
+- `\; \$1-x 0 1 0 -1 0 1 0 -1 0 1 0`
+- `cnv 5 550 5 empty empty INLET: 8 18 0 13 #202020 #000000 0`
+- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
+- `cnv 2 550 2 empty empty ARGUMENT: 8 12 0 13 #202020 #000000 0`
+- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
+- `cnv 1 700 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
+- `inlet`
+- `pdcontrol`
+- `dir`
+- `pack s s`
+- `\; pd open \$1 \$2`
+- `makefilename %s/../2.control.examples`
+- `15.array.pd`
+- `16.more.arrays.pd`
+- `tabread~`
+- `array`
+- `cnv 19 248 198 empty empty empty 20 12 0 12 #e0e0e0 #404040 0`
 

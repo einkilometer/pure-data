@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 3.audio.examples · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/3.audio.examples/buttercoef3.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/3.audio.examples/buttercoef3.pd.txt#L1>
 
-_43 Objekte · 33 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 43 |
+| Verbindungen | 33 |
+| Verschachtelungstiefe | 0 |
+| Canvas-Ebenen | 1 |
 
 ## Beschreibung
 
@@ -27,6 +34,16 @@ imaginary part: 2rsin(th)/(...)
 real-valued one , theta=0
 
 ## Ablauf
+
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
 
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
@@ -66,7 +83,31 @@ inlet #0
 loadbang
 └─▶ f #7  (inlet 0: setzen und ausgeben (heiß))
     └─▶ expr 1 - 2*$f1  (inlet 0: variabler Eingang 1)
+        └─▶ f #12  (inlet 1: nur setzen, ohne Ausgabe (kalt))
+
+inlet #6
+└─▶ f #7  (inlet 0: setzen und ausgeben (heiß))
 ```
 
-_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
+## Objekte
+
+- `inlet` ×2
+- `5 0 0 0 - - - 0`
+- `t f f, f 7`
+- `0.667`
+- `0`
+- `loadbang`
+- `f` ×2
+- `expr 1 - 2*$f1`
+- `t b b b f`
+- `* -1`
+- `t f f` ×2
+- `outlet` ×6
+- `expr (($f2-$f1)*($f2-$f1)+$f3*$f3)`
+- `expr (1 - $f2*$f2) / (1 + $f2*$f2 + 2*$f2*cos($f1))` ×2
+- `expr 2*$f2*sin($f1) / (1 + $f2*$f2 + 2*$f2*cos($f1))`
+- `clip 0 1`
+- `expr tan($f1*1.57)`
+- `expr $f1*1.5708`
+- `expr abs($f1-$f2)`
 

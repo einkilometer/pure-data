@@ -6,7 +6,14 @@ Live Coding Toolkit for Pure Data (lct) · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/externals/lct/synth~-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/externals/lct/synth~-help.pd.txt#L1>
 
-_11 Objekte · 8 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 11 |
+| Verbindungen | 8 |
+| Verschachtelungstiefe | 0 |
+| Canvas-Ebenen | 1 |
 
 ## Beschreibung
 
@@ -15,6 +22,16 @@ args = filter cutoff , attack , release , glide
 outlets - audio out , amp env level
 
 ## Ablauf
+
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
 
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
@@ -40,4 +57,24 @@ floatatom „Release_(ms)“ [0–2000]
 floatatom „Glide“ [0–10000]
 └─▶ synth~ 500  (inlet 5)
 ```
+
+## Klassen in diesem Patch
+
+Kurzrolle der beteiligten Klassen; die vollständige Referenz mit
+allen Inlets und Outlets steht in `doc/pd-klassen.md`.
+
+- `floatatom` — Zahlenfeld (Eingabe/Anzeige) · Inlets: 0: Wert
+- `out~` — Audioausgang des Toolkits (Argument = Volume, intern auf dac~) · Inlets: 0: Audiosignal · 1: Volume
+- `synth~` — monophoner subtraktiver Synth (Cutoff, Attack, Release, Glide) · Inlets: 0: Frequenz · 1: Trigger · 2: Velocity
+
+## Objekte
+
+- `5 0 127 2 MIDI_pitch - - 0`
+- `5 0 127 2 MIDI_Velocity - - 0`
+- `5 0 10000 2 Filter_cutoff_(Hz) - - 0`
+- `5 0 1000 2 Attack_(ms) - - 0`
+- `5 0 2000 2 Release_(ms) - - 0`
+- `out~ 0.1`
+- `synth~ 500`
+- `5 0 10000 2 Glide\ (ms) - - 0`
 

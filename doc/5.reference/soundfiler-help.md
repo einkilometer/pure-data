@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/soundfiler-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/soundfiler-help.pd.txt#L1>
 
-_132 Objekte · 32 Verbindungen · Tiefe 2 · 10 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 132 |
+| Verbindungen | 32 |
+| Verschachtelungstiefe | 2 |
+| Canvas-Ebenen | 10 |
 
 ## Beschreibung
 
@@ -75,6 +82,16 @@ A 'read' message takes a filename and zero or any nymber of arrays to load it in
 
 ## Ablauf
 
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
+
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
 ```text
@@ -93,4 +110,49 @@ msg „write ~/test.wav sample“
 msg „read ../sound/voice.wav“
 └─▶ soundfiler #0  (inlet 0: Dateiname (read))
 ```
+
+## Objekte
+
+- `soundfiler` ×5
+- `7 0 0 0 - - - 12`
+- `tabwrite~`
+- `tabread4~`
+- `tabplay~`
+- `writesf~`
+- `readsf~`
+- `array`
+- `16 0 0 0 - - - 0`
+- `cnv 1 975 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
+- `cnv 5 610 5 empty empty INLET: 8 18 0 13 #202020 #000000 0`
+- `cnv 2 610 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0`
+- `cnv 2 610 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
+- `cnv 5 610 5 empty empty empty 8 18 0 13 #202020 #000000 0`
+- `cnv 1 610 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0`
+- `cnv 1 610 1 empty empty 1st: 8 12 0 13 #7c7c7c #000000 0`
+- `read ../sound/bell.aiff sample`
+- `read -resize ../sound/bell.aiff sample`
+- `array define \$0-x`
+- `f \$0`
+- `7 0 0 0 - - - 0`
+- `read -resize ../sound/bell.aiff \$1-x`
+- `loadbang`
+- `openpanel` ×2
+- `savepanel` ×5
+- `cnv 19 248 98 empty empty empty 20 12 0 12 #e0e0e0 #404040 0`
+- `write ~/test.wav sample`
+- `17 0 0 0 - - - 0`
+- `read -resize -raw 128 2 2 b ../sound/bell.aiff array1 array2`
+- `read -ascii -resize table.txt array1 array2`
+- `6 0 0 0 - - - 0`
+- `bng 23 250 50 0 empty empty empty 0 -10 0 12 #dfdfdf #000000 #000000` ×5
+- `read -resize \$1 array1 array2`
+- `read -ascii -resize table.txt array1`
+- `cnv 19 323 118 empty empty empty 20 12 0 12 #e0e0e0 #404040 0` ×2
+- `outlet`
+- `write -next -bytes 2 \$1 array1 array2`
+- `write -nframes 3 -skip 2 -ascii \$1 array1`
+- `write -skip 22050 -nframes 48000 \$1 array1`
+- `write \$1 array1 array2`
+- `read -resize ../sound/stereo.wav array1 array2`
+- `read ../sound/voice.wav`
 

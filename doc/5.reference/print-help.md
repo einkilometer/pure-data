@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/print-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/print-help.pd.txt#L1>
 
-_45 Objekte · 10 Verbindungen · Tiefe 1 · 2 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 45 |
+| Verbindungen | 10 |
+| Verschachtelungstiefe | 1 |
+| Canvas-Ebenen | 2 |
 
 ## Beschreibung
 
@@ -31,6 +38,16 @@ same as a float
 In Pd , a list with no elements is the same as a 'bang' , whereas a list with a single symbol is the same as a symbol message and lists with single numbers are the same as float. This is clear in [print]. The "list" and "float" selector is implicit when such messages start with a float , so [print] ignores them., f 69
 
 ## Ablauf
+
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
 
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
@@ -66,4 +83,28 @@ floatatom #27
 msg „list 4“
 └─▶ print user prefix  (inlet 0: beliebige Nachricht)
 ```
+
+## Objekte
+
+- `walk the dog`
+- `print` ×3
+- `print -n`
+- `5 0 0 0 - - - 0` ×2
+- `print~`
+- `cnv 5 550 5 empty empty INLET: 8 18 0 13 #202020 #000000 0`
+- `cnv 2 550 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0`
+- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
+- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
+- `cnv 1 550 1 empty empty flags: 8 12 0 13 #9f9f9f #000000 0`
+- `cnv 1 550 1 empty empty args: 8 12 0 13 #7c7c7c #000000 0`
+- `cnv 1 520 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
+- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000`
+- `print user prefix`
+- `list`
+- `list x`
+- `list a b c`
+- `float 5`
+- `list 3 5`
+- `list 4`
+- `message`
 

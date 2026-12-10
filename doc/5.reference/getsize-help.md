@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/getsize-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/getsize-help.pd.txt#L1>
 
-_53 Objekte · 10 Verbindungen · Tiefe 1 · 5 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 53 |
+| Verbindungen | 10 |
+| Verschachtelungstiefe | 1 |
+| Canvas-Ebenen | 5 |
 
 ## Beschreibung
 
@@ -33,6 +40,16 @@ When sent a pointer to a scalar , [getsize] looks up a given array field and out
 
 ## Ablauf
 
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
+
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
 ```text
@@ -55,4 +72,27 @@ msg „set - array5“
 msg „set getsize-template array5“
 └─▶ getsize #20  (inlet 0: Zeiger)
 ```
+
+## Objekte
+
+- `struct getsize-template float x float y array array5 array5-template, f 39`
+- `plot array5 500 1 10 15 20`
+- `pointer` ×3
+- `setsize`
+- `traverse pd-getsize-data \, next` ×2
+- `5 0 0 0 - - - 0` ×3
+- `getsize` ×3
+- `element`
+- `cnv 1 600 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
+- `cnv 5 500 5 empty empty INLET: 8 18 0 13 #202020 #000000 0`
+- `cnv 2 500 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
+- `cnv 2 500 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
+- `cnv 5 500 5 empty empty empty 8 18 0 13 #202020 #000000 0`
+- `array size`
+- `getsize - array5`
+- `set - array5`
+- `set getsize-template array5`
+- `getsize getsize-template array5`
+- `filledpolygon 0 0 0 -5 0 0 5 5 0 0 -5`
+- `struct array5-template float y`
 

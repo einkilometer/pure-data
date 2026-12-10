@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/message-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/message-help.pd.txt#L1>
 
-_206 Objekte · 69 Verbindungen · Tiefe 1 · 7 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 206 |
+| Verbindungen | 69 |
+| Verschachtelungstiefe | 1 |
+| Canvas-Ebenen | 7 |
 
 ## Beschreibung
 
@@ -96,6 +103,16 @@ Details on selectors and numeric precision:, f 23
 
 ## Ablauf
 
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
+
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
 ```text
@@ -135,7 +152,96 @@ msg „doesn't work“
 └─▶ float  (inlet 0: setzen und ausgeben (heiß))
 
 floatatom [0–127]
+└─▶ msg „pitch \$1“  (inlet 0: Bang löst Ausgabe aus)
+    └─▶ print #34  (inlet 0: beliebige Nachricht)
+
+msg „1 two 3“
+└─▶ msg „1st: \$1 2nd: \$2 3rd: \$3“  (inlet 0: Bang löst Ausgabe aus)
+    └─▶ print #37  (inlet 0: beliebige Nachricht)
 ```
 
-_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
+## Objekte
+
+- `walk the dog`
+- `print` ×12
+- `receive my-receiver-name`
+- `6 0 0 0 - - - 0` ×2
+- `receive another-receiver`
+- `set dog`
+- `add monkey`
+- `add2 bird`
+- `set`
+- `set 1 2 3 skidoo`
+- `addcomma`
+- `addsemi`
+- `adddollsym 4-foo`
+- `adddollar 3`
+- `1 \, 2 \, 3 \, 4`
+- `print my-receiver-name`
+- `print another-receiver`
+- `print message`
+- `1 \, 2 \, 3 \; my-receiver-name 100 \, 200 \, 300 \; another-receiver -45 \, -12.5`
+- `20 0 0 0 - - - 0`
+- `text fromlist example`
+- `text define example`
+- `list \\\$1 is literal and \$1 is not`
+- `symbol one\ symbol`
+- `symbol one\\\,\\\ symbol`
+- `list one\ item two 3`
+- `10 0 0 0 - - - 0` ×6
+- `5 0 0 0 - - - 0` ×5
+- `unpack symbol symbol float`
+- `list Hi \\\, how are you? \\\; Fine \\\, thanks! \\\;`
+- `receive \\\$0-x`
+- `send \$0-x`
+- `receive \\\$0-y`
+- `5 0 127 0 - - - 0` ×3
+- `send \$0-y`
+- `\\\\-x`
+- `hsl 162 19 0 127 0 0 empty empty empty -2 -10 0 12 #dfdfdf #000000 #000000 0 1`
+- `\; \$1-x 15`
+- `f \$0`
+- `r \$0-x`
+- `symbol \$0-x`
+- `\; \$1 20`
+- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000` ×2
+- `bang` ×2
+- `symbol hi` ×2
+- `float`
+- `3`
+- `\; my-receiver-name 858 \; another-receiver -45`
+- `print nothing`
+- `doesn't work`
+- `pitch \$1`
+- `1 two 3`
+- `1st: \$1 2nd: \$2 3rd: \$3`
+- `8 0 0 0 - - - 0`
+- `symbol nice`
+- `symbol \$1!!!`
+- `13 0 0 0 - - - 0` ×2
+- `13 12 11`
+- `\$3 \$2 \$1`
+- `\$1 \$1`
+- `13`
+- `\$2 \$2`
+- `13 21`
+- `\$1`
+- `stop` ×2
+- `symbol`
+- `Note 69`
+- `list`
+- `list one two`
+- `list \$1 2`
+- `pd-messages`
+- `cnv 1 1025 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
+- `cnv 5 550 5 empty empty INLET: 8 18 0 13 #202020 #000000 0`
+- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
+- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
+- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
+- `send`
+- `all_guis`
+- `makefilename`
+- `4`
+
+_… 5 weitere Objekt-Typen (siehe .pd.txt)_
 

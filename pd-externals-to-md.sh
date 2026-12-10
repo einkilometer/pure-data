@@ -33,8 +33,9 @@ OUT_DIR="${OUT_DIR:-}"          # leer = direkt neben die .pd
 PDTK="${PDTK:-$HOME/.cargo/bin/pdtk}"
 MAX_OBJECTS="${MAX_OBJECTS:-80}"
 TRACE="${TRACE:-$SCRIPT_DIR/pd-trace.py}"
-SLIM="${SLIM:-1}"                  # 1 = schlanke Fassung für RAG-Indizes (Default)
-MAX_TRACE_LINES="${MAX_TRACE_LINES:-40}"
+SLIM="${SLIM:-0}"                  # 0 = volle Fassung für Menschen, 1 = schlank (nur für Indizes)
+MAX_TRACE_LINES="${MAX_TRACE_LINES:-40}"          # schlanker Modus
+MAX_TRACE_LINES_FULL="${MAX_TRACE_LINES_FULL:-120}"  # Lesefassung
 # With_CLASSES: nur auf Wunsch je Patch; im schlanken Modus nie
 WITH_CLASSES="${WITH_CLASSES:-}"
 if [ -z "$WITH_CLASSES" ]; then
@@ -168,8 +169,11 @@ while IFS= read -r -d '' file; do
         if [ -f "$TRACE" ]; then
             trace_args=""
             [ "$WITH_CLASSES" = "1" ] || trace_args="--no-classes"
+            trace_args="$trace_args --no-repeats"
             if [ "$SLIM" = "1" ]; then
-                trace_args="$trace_args --no-repeats --max-lines $MAX_TRACE_LINES"
+                trace_args="$trace_args --max-lines $MAX_TRACE_LINES"
+            else
+                trace_args="$trace_args --max-lines $MAX_TRACE_LINES_FULL"
             fi
             # shellcheck disable=SC2086
             python3 "$TRACE" "$file" $trace_args || printf '## Ablauf\n\n_(nicht erzeugt)_\n'
@@ -178,18 +182,21 @@ while IFS= read -r -d '' file; do
         fi
         printf '\n'
 
-        if [ "$SLIM" = "1" ]; then
-            : # Objektliste entfällt: sie steht bereits in der .pd.txt
-        elif [ -n "$obj_lines" ]; then
-            if [ "$obj_n" -gt "$MAX_OBJECTS" ]; then
-                printf '%s\n' "$obj_lines" | head -n "$MAX_OBJECTS"
-                printf '\n_… %s weitere Objekt-Typen (siehe Rohtext/txt)_\n' "$((obj_n - MAX_OBJECTS))"
+        # Objektliste: nur in der Lesefassung (im Index wäre sie ein Duplikat
+        # der .pd.txt und würde viele kleine Chunks erzeugen)
+        if [ "$SLIM" != "1" ]; then
+            printf '## Objekte\n\n'
+            if [ -n "$obj_lines" ]; then
+                if [ "$obj_n" -gt "$MAX_OBJECTS" ]; then
+                    printf '%s\n' "$obj_lines" | head -n "$MAX_OBJECTS"
+                    printf '\n_… %s weitere Objekt-Typen (siehe .pd.txt)_\n' "$((obj_n - MAX_OBJECTS))"
+                else
+                    printf '%s\n' "$obj_lines"
+                fi
+                printf '\n'
             else
-                printf '%s\n' "$obj_lines"
+                printf '_(keine Objekte gefunden)_\n\n'
             fi
-            printf '\n'
-        else
-            printf '## Objekte\n\n_(keine Objekte gefunden)_\n\n'
         fi
 
         if [ "${warn_n:-0}" -gt 0 ] 2>/dev/null; then

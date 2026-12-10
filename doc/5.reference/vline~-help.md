@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/vline~-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/vline~-help.pd.txt#L1>
 
-_135 Objekte · 74 Verbindungen · Tiefe 2 · 6 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 135 |
+| Verbindungen | 74 |
+| Verschachtelungstiefe | 2 |
+| Canvas-Ebenen | 6 |
 
 ## Beschreibung
 
@@ -55,6 +62,16 @@ updated for Pd version 0.56-3
 
 ## Ablauf
 
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
+
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
 ```text
@@ -90,4 +107,58 @@ loadbang
 msg „1 1000“
 └─▶ vline~ #9  (inlet 0: Zielwert, Dauer, Verzögerung als Liste)
 ```
+
+## Objekte
+
+- `snapshot~`
+- `8 0 0 0 - - - 0`
+- `stop`
+- `0` ×4
+- `line`
+- `line~`
+- `vline~` ×11
+- `0 1000`
+- `5 0 0 0 - - - 0` ×4
+- `cnv 1 600 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
+- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
+- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
+- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
+- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
+- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #9f9f9f #000000 0`
+- `cnv 1 550 1 empty empty 2nd: 8 12 0 13 #9f9f9f #000000 0`
+- `cnv 1 550 1 empty empty 3rd: 8 12 0 13 #9f9f9f #000000 0`
+- `\; pd dsp \$1`
+- `set-dsp-tgl`
+- `sig~` ×2
+- `bng 20 250 50 0 empty empty empty 17 7 0 10 #dcdcdc #000000 #000000`
+- `random 100`
+- `print~ SIG`
+- `print~ VLINE`
+- `metro 1 1 samps`
+- `tgl 19 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000 0 1`
+- `1` ×2
+- `delay 1 1 samp` ×4
+- `print~` ×6
+- `bng 19 250 50 0 empty empty empty 0 -10 0 12 #dfdfdf #000000 #000000` ×5
+- `t b b`
+- `samplerate~` ×2
+- `12 0 0 0 - - - 0` ×2
+- `expr 1000/$f1` ×2
+- `f`
+- `1 \, 0 0 \$1`
+- `loadbang` ×3
+- `1 0.5 0 \, 0 0.5 0.5`
+- `0 \, 1 0.5 0`
+- `tgl 19 0 empty empty empty 0 -10 0 12 #dfdfdf #000000 #000000 0 1` ×2
+- `b`
+- `pack f 10 f`
+- `pack f 10`
+- `list`
+- `trigger bang float`
+- `0.5`
+- `0 \, 64 1.33333 \, 0 0 1.33333`
+- `1 1000 \, 0 0 2000 \, 1 1000 3000 \, 0 0 4000`
+- `hsl 162 19 0 1 0 0 empty empty empty -2 -10 0 12 #dfdfdf #000000 #000000 0 1`
+- `1 1000`
+- `metro 25`
 

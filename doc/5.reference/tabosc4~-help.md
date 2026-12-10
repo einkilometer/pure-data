@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/tabosc4~-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/tabosc4~-help.pd.txt#L1>
 
-_80 Objekte · 23 Verbindungen · Tiefe 2 · 5 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 80 |
+| Verbindungen | 23 |
+| Verschachtelungstiefe | 2 |
+| Canvas-Ebenen | 5 |
 
 ## Beschreibung
 
@@ -41,6 +48,16 @@ See also and the "array" examples from the section 2 of Pd's tutorial:, f 39
 
 ## Ablauf
 
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
+
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
 ```text
@@ -65,4 +82,49 @@ msg „set wave1“
 msg „set wave2“
 └─▶ tabosc4~ wave1  (inlet 0: Frequenz)
 ```
+
+## Objekte
+
+- `5 0 0 0 - - - 0`
+- `sig~ 100`
+- `tabosc4~` ×3
+- `loadbang` ×3
+- `output~` ×2
+- `osc~`
+- `0`
+- `0.5`
+- `phasor~`
+- `tabread4~`
+- `\; wave1 sinesum 512 1 1 1 1 \, normalize \; wave2 cosinesum 512 0 1`
+- `tabosc4~ wave1`
+- `set wave1`
+- `set wave2`
+- `declare -stdpath ./`
+- `array define \$0-x`
+- `f \$0`
+- `\; \$1-x sinesum 512 1 1 1 1 \, normalize`
+- `set \$1`
+- `symbol \$0-x`
+- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000`
+- `sig~ 440`
+- `array define wave1`
+- `array define wave2`
+- `array`
+- `tabwrite~`
+- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
+- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
+- `cnv 2 550 2 empty empty ARGUMENT: 8 12 0 13 #202020 #000000 0`
+- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
+- `cnv 1 550 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0`
+- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #7c7c7c #000000 0`
+- `cnv 1 650 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
+- `inlet`
+- `pdcontrol`
+- `dir`
+- `pack s s`
+- `\; pd open \$1 \$2`
+- `makefilename %s/../2.control.examples`
+- `15.array.pd`
+- `16.more.arrays.pd`
+- `soundfiler`
 

@@ -6,7 +6,14 @@ Live Coding Toolkit for Pure Data (lct) · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/externals/lct/direct-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/externals/lct/direct-help.pd.txt#L1>
 
-_36 Objekte · 33 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 36 |
+| Verbindungen | 33 |
+| Verschachtelungstiefe | 0 |
+| Canvas-Ebenen | 1 |
 
 ## Beschreibung
 
@@ -18,6 +25,16 @@ Pass on values to a selected outlet
 Similified Example
 
 ## Ablauf
+
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
 
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
@@ -57,7 +74,57 @@ floatatom #27
 └─▶ direct #21  (inlet 1)
 
 floatatom „Data“
+└─▶ direct #28  (inlet 0: Puls)
+    ├─▶ floatatom #31  (inlet 0: Wert)
+    ├─▶ floatatom #32  (inlet 0: Wert)
+    ├─▶ floatatom #33  (inlet 0: Wert)
+    └─▶ floatatom #34  (inlet 0: Wert)
+
+floatatom „Outlet“ [0–3]
+└─▶ direct #28  (inlet 1)
 ```
 
-_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
+## Klassen in diesem Patch
+
+Kurzrolle der beteiligten Klassen; die vollständige Referenz mit
+allen Inlets und Outlets steht in `doc/pd-klassen.md`.
+
+- `+` — Addition · Inlets: 0: Wert (heiß) · 1: Summand (kalt)
+- `bng` — Bang-Button (UI-Auslöser) · Inlets: 0: beliebige Nachricht → Bang
+- `cycle` — Noten-Zyklus: spielt Pitch/Velocity als Schleife · Inlets: 0: Pitch · 1: Velocity
+- `direct` — leitete Pulse nach Knotenregeln weiter (Transitionsnetz) · Inlets: 0: Puls
+- `f` — speichert einen Wert · Inlets: 0: setzen und ausgeben (heiß) · 1: nur setzen, ohne Ausgabe (kalt)
+- `floatatom` — Zahlenfeld (Eingabe/Anzeige) · Inlets: 0: Wert
+- `metro` — sendet regelmäßig Bangs · Inlets: 0: Start/Stopp (ungleich 0 startet) · 1: Intervall in ms (kalt)
+- `mod` — Modulo (Rest) · Inlets: 0: Wert (heiß) · 1: Teiler (kalt)
+- `msg` — Message-Box: sendet ihren Text als Nachricht bei Bang · Inlets: 0: Bang löst Ausgabe aus
+- `r` — Empfänger eines globalen Namens · Inlets: —
+- `random` — Zufallszahl 0..N-1 · Inlets: 0: Bang (heiß) · 1: Bereich N (kalt)
+- `s` — Sender an globalen Namen · Inlets: 0: Nachricht
+- `sel` — vergleicht die Eingabe, feuert den passenden Outlet · Inlets: 0: Wert
+- `tgl` — Toggle-Schalter (UI, 0/1) · Inlets: 0: 0/1
+
+## Objekte
+
+- `tgl 15 0 empty empty empty 17 7 0 10 #fcfcfc #000000 #000000`
+- `metro 0.25 120 permin`
+- `cycle, f 10`
+- `mod 4`
+- `sel 3`
+- `bng 15 250 50 0 empty empty empty 17 7 0 10 #fcfcfc #000000`
+- `random 10`
+- `bng 15 250 50 0 empty empty empty 17 7 0 10 #fcfcfc` ×2
+- `0` ×2
+- `sel 0 2`
+- `1` ×2
+- `2`
+- `s next`
+- `f`
+- `+ 1`
+- `sel 7`
+- `5 0 0 0 - - - 0` ×6
+- `direct` ×2
+- `r next`
+- `5 0 0 2 Data - - 0`
+- `5 0 3 2 Outlet - - 0`
 

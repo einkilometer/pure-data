@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/setsize-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/setsize-help.pd.txt#L1>
 
-_63 Objekte · 12 Verbindungen · Tiefe 1 · 6 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 63 |
+| Verbindungen | 12 |
+| Verschachtelungstiefe | 1 |
+| Canvas-Ebenen | 6 |
 
 ## Beschreibung
 
@@ -36,6 +43,16 @@ reload from file -->
 - change the size of a Data Structure's array
 
 ## Ablauf
+
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
 
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
@@ -68,4 +85,34 @@ floatatom [1–20] #32
 bng
 └─▶ Unterpatch #33  (inlet 0: je nach Inhalt)
 ```
+
+## Objekte
+
+- `plot array4 500 1 10 15 10`
+- `struct setsize-template float x float y array array4 array4-template, f 39`
+- `filledpolygon 0 0 0 -5 0 0 5 5 0 0 -5`
+- `struct array4-template float y`
+- `pointer` ×2
+- `traverse pd-setsize-data \, next`
+- `5 1 20 0 - - - 0` ×3
+- `setsize setsize-template array4`
+- `setsize` ×3
+- `element`
+- `cnv 1 600 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
+- `cnv 5 450 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
+- `cnv 2 450 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0`
+- `cnv 2 450 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0`
+- `cnv 5 450 5 empty empty empty 8 18 0 13 #202020 #000000 0`
+- `cnv 1 450 1 empty empty 1st: 8 12 0 13 #7c7c7c #000000 0`
+- `cnv 1 450 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0`
+- `getsize`
+- `array size`
+- `set - array4`
+- `set setsize-template array4`
+- `setsize - array4`
+- `s \$0-pointer`
+- `r \$0-pointer`
+- `inlet`
+- `\; pd-setsize-data read setsize.txt`
+- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000`
 

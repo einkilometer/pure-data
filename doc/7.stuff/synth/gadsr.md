@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 7.stuff/synth · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/7.stuff/synth/gadsr.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/7.stuff/synth/gadsr.pd.txt#L1>
 
-_74 Objekte · 65 Verbindungen · Tiefe 1 · 2 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 74 |
+| Verbindungen | 65 |
+| Verschachtelungstiefe | 1 |
+| Canvas-Ebenen | 2 |
 
 ## Beschreibung
 
@@ -31,6 +38,16 @@ DECAY
 [gadsr] - arguments: level , attack time , decay time
 
 ## Ablauf
+
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
 
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
@@ -70,7 +87,64 @@ inlet #7
     └─▶ Unterpatch  (inlet 5)
 
 loadbang #19
+└─▶ metro 200  (inlet 0: Start/Stopp (ungleich 0 startet))
+    └─▶ snapshot~  (inlet 0: Signal)
+
+loadbang #20
+├─▶ f \$1  (inlet 0: setzen und ausgeben (heiß))
+│   └─▶ floatatom #38  (inlet 0: Wert)
+├─▶ f \$2 #27  (inlet 0: setzen und ausgeben (heiß))
+│   └─▶ floatatom #28  (inlet 0: Wert)
+├─▶ f \$2 #30  (inlet 0: setzen und ausgeben (heiß))
+│   └─▶ floatatom #33  (inlet 0: Wert)
+├─▶ f \$2 #31  (inlet 0: setzen und ausgeben (heiß))
+│   └─▶ floatatom #34  (inlet 0: Wert)
+└─▶ f \$2 #32  (inlet 0: setzen und ausgeben (heiß))
+    └─▶ floatatom #35  (inlet 0: Wert)
+
+bng #21
+└─▶ msg „-1“  (inlet 0: Bang löst Ausgabe aus)
+    └─▶ Unterpatch  (inlet 0: je nach Inhalt)
+
+bng #22
+└─▶ msg „0“ #23  (inlet 0: Bang löst Ausgabe aus)
+    └─▶ Unterpatch  (inlet 0: je nach Inhalt)
+
+bng #24
+└─▶ msg „1“  (inlet 0: Bang löst Ausgabe aus)
+    └─▶ Unterpatch  (inlet 0: je nach Inhalt)
 ```
 
-_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
+## Objekte
+
+- `inlet` ×12
+- `line~`
+- `outlet~`
+- `snapshot~`
+- `metro 200`
+- `set \$1`
+- `5 0 0 0 - - - 0`
+- `f \$1`
+- `loadbang` ×2
+- `bng 15 250 50 0 empty empty empty 0 -6 0 8 #dfdfdf #000000` ×3
+- `0` ×3
+- `1`
+- `-1`
+- `f \$2` ×4
+- `4 0 0 0 - - - 0` ×5
+- `outlet`
+- `moses`
+- `t b b`
+- `* 0.01`
+- `del`
+- `*`
+- `pack`
+- `sel 0`
+- `stop`
+- `b`
+- `pack float float`
+- `float` ×2
+- `pack f f`
+- `t f b`
+- `pack f 20`
 

@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/adc~_dac~-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/adc~_dac~-help.pd.txt#L1>
 
-_87 Objekte · 20 Verbindungen · Tiefe 1 · 3 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 87 |
+| Verbindungen | 20 |
+| Verschachtelungstiefe | 1 |
+| Canvas-Ebenen | 3 |
 
 ## Beschreibung
 
@@ -51,6 +58,16 @@ The "set" message to either [dac~] or [adc~] resets the independent channel(s).,
 
 ## Ablauf
 
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
+
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
 ```text
@@ -59,4 +76,43 @@ msg „set 5“
 ├─▶ dac~ 1  (inlet 0: linkes Signal)
 └─▶ adc~ 1  (inlet 0)
 ```
+
+## Objekte
+
+- `adc~ 5`
+- `dac~ 1 2 5 23`
+- `dac~ 1` ×2
+- `set 5`
+- `adc~ 1`
+- `adc~` ×2
+- `dac~` ×2
+- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0` ×2
+- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0` ×2
+- `cnv 5 550 5 empty empty INLET: 8 18 0 13 #202020 #000000 0`
+- `cnv 2 550 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0` ×2
+- `cnv 1 550 1 empty empty 'n': 8 12 0 13 #9f9f9f #000000 0` ×2
+- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
+- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #9f9f9f #000000 0` ×2
+- `cnv 1 550 1 empty empty flags: 8 12 0 13 #9f9f9f #000000 0`
+- `cnv 1 550 1 empty empty arguments: 8 12 0 13 #9f9f9f #000000 0`
+- `cnv 1 515 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
+- `osc~ 440`
+- `osc~ 660`
+- `*~`
+- `hsl 162 19 0 1 0 0 empty empty empty -2 -10 0 12 #dfdfdf #000000 #000000 0 1`
+- `pow 4`
+- `\$1 10`
+- `line~`
+- `\; pd dsp \$1`
+- `set-dsp-tgl`
+- `snake~ out`
+- `env~` ×2
+- `5 0 0 0 - - - 0` ×2
+- `adc~ -m 3 5`
+- `set 2 1`
+- `set 3 5`
+- `adc~ -m`
+- `set 2`
+- `snake~ in 2`
+- `set 1`
 

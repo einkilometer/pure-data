@@ -6,7 +6,14 @@ Live Coding Toolkit for Pure Data (lct) · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/externals/lct/cycle-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/externals/lct/cycle-help.pd.txt#L1>
 
-_25 Objekte · 13 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 25 |
+| Verbindungen | 13 |
+| Verschachtelungstiefe | 0 |
+| Canvas-Ebenen | 1 |
 
 ## Beschreibung
 
@@ -22,6 +29,16 @@ Send reset to align
 all cycle objects
 
 ## Ablauf
+
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
 
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
@@ -52,4 +69,31 @@ msg „8 2“
 bng #22
 └─▶ s lct-cycle-reset  (inlet 0: Nachricht)
 ```
+
+## Klassen in diesem Patch
+
+Kurzrolle der beteiligten Klassen; die vollständige Referenz mit
+allen Inlets und Outlets steht in `doc/pd-klassen.md`.
+
+- `bng` — Bang-Button (UI-Auslöser) · Inlets: 0: beliebige Nachricht → Bang
+- `cycle` — Noten-Zyklus: spielt Pitch/Velocity als Schleife · Inlets: 0: Pitch · 1: Velocity
+- `floatatom` — Zahlenfeld (Eingabe/Anzeige) · Inlets: 0: Wert
+- `msg` — Message-Box: sendet ihren Text als Nachricht bei Bang · Inlets: 0: Bang löst Ausgabe aus
+- `s` — Sender an globalen Namen · Inlets: 0: Nachricht
+- `tempo` — Taktgeber: gibt einen gleichmäßigen Bang-Strom aus (BPM, Taktart) · Inlets: 0: Start/Stopp · 1: BPM (kalt) · 2: Taktart (kalt)
+- `tgl` — Toggle-Schalter (UI, 0/1) · Inlets: 0: 0/1
+
+## Objekte
+
+- `tgl 15 0 empty empty Start 17 7 0 12 #fcfcfc #000000 #000000`
+- `5 0 0 0 - - - 0` ×5
+- `bng 15 250 50 0 empty empty empty 17 7 0 10 #fcfcfc #000000`
+- `cycle 60 100 4, f 16`
+- `bng 15 250 50 0 empty empty Reset 17 7 0 12 #fcfcfc`
+- `60 64`
+- `100 80 40`
+- `8 2`
+- `tempo 120 0.25`
+- `s lct-cycle-reset`
+- `bng 15 250 50 0 empty empty empty 17 7 0 10 #fcfcfc`
 

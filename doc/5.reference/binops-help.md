@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/binops-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/binops-help.pd.txt#L1>
 
-_101 Objekte · 51 Verbindungen · Tiefe 1 · 2 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 101 |
+| Verbindungen | 51 |
+| Verschachtelungstiefe | 1 |
+| Canvas-Ebenen | 2 |
 
 ## Beschreibung
 
@@ -40,6 +47,16 @@ Initializing right input with an -----> argument, f 14
 As usual in Pd , you can send a list so that values get spread into the inlets., f 35
 
 ## Ablauf
+
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
 
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
@@ -79,7 +96,71 @@ floatatom #23
 ├─▶ / #20  (inlet 0: Wert (heiß))
 ├─▶ max #21  (inlet 0: Wert (heiß))
 ├─▶ min #22  (inlet 0: Wert (heiß))
+├─▶ log #43  (inlet 0: Wert (heiß))
+└─▶ pow #44  (inlet 0: Basis (heiß))
+
+floatatom #33
+└─▶ min 20  (inlet 0: Wert (heiß))
+    └─▶ floatatom #30  (inlet 0: Wert)
+
+floatatom #34
+└─▶ * 3  (inlet 0: Wert (heiß))
+    └─▶ floatatom #32  (inlet 0: Wert)
+
+floatatom #35
+└─▶ + 3  (inlet 0: Wert (heiß))
+    └─▶ floatatom #31  (inlet 0: Wert)
+
+floatatom #50
+└─▶ log 2  (inlet 0: Wert (heiß))
+    └─▶ floatatom #46  (inlet 0: Wert)
+
+floatatom #51
+└─▶ pow 3  (inlet 0: Basis (heiß))
+    └─▶ floatatom #47  (inlet 0: Wert)
+
+floatatom [1–100]
+└─▶ msg „1 \$1“  (inlet 0: Bang löst Ausgabe aus)
+    └─▶ listbox  (inlet 0: Liste)
+        ├─▶ / #65  (inlet 0: Wert (heiß))
+        │   └─▶ floatatom #66  (inlet 0: Wert)
+        ├─▶ + #69  (inlet 0: Wert (heiß))
+        │   └─▶ floatatom #68  (inlet 0: Wert)
+        └─▶ - #71  (inlet 0: Wert (heiß))
+            └─▶ floatatom #70  (inlet 0: Wert)
 ```
 
-_(Darstellung gekürzt — der Patch hat mehr als 40 Kanten)_
+## Objekte
+
+- `+` ×4
+- `+~`
+- `min 20`
+- `-` ×4
+- `*` ×3
+- `/` ×4
+- `max` ×3
+- `min` ×3
+- `>`
+- `5 0 0 0 - - - 0` ×15
+- `8 0 0 0 - - - 0` ×8
+- `t b f`
+- `expr`
+- `sin`
+- `+ 3`
+- `* 3`
+- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0`
+- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #9f9f9f #000000 0`
+- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0`
+- `cnv 2 550 2 empty empty ARGUMENT: 8 12 0 13 #202020 #000000 0`
+- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0`
+- `cnv 1 550 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0`
+- `log` ×3
+- `pow` ×3
+- `cnv 1 800 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
+- `log 2`
+- `pow 3`
+- `abs`
+- `1 \$1`
+- `5 1 100 0 - - - 0`
+- `6 0 0 0 - - - 0`
 

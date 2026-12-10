@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/sliders-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/sliders-help.pd.txt#L1>
 
-_366 Objekte · 223 Verbindungen · Tiefe 4 · 24 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 366 |
+| Verbindungen | 223 |
+| Verschachtelungstiefe | 4 |
+| Canvas-Ebenen | 24 |
 
 ## Beschreibung
 
@@ -130,6 +137,16 @@ DSP on/off
 
 ## Ablauf
 
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
+
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
 ```text
@@ -150,4 +167,89 @@ vsl 18 140 0 127 0 0 empty empty empty 0 -9 0 12 #dfdfdf #000000 #000000 0 1
 └─▶ floatatom #26  (inlet 0: Wert)
     └─▶ print vsl  (inlet 0: beliebige Nachricht)
 ```
+
+## Objekte
+
+- `7 0 0 0 - - - 0` ×2
+- `set \$1`
+- `bng 18 250 50 0 empty empty empty 8 -8 0 10 #dfdfdf #000000 #000000`
+- `5 0 0 0 - - - 0` ×12
+- `\; pd compatibility 0.45`
+- `\; pd compatibility 0.46`
+- `hsl 128 18 0 127 0 0 empty empty empty 0 -9 0 10 #dfdfdf #000000 #000000 0 1` ×4
+- `100` ×2
+- `-100` ×2
+- `clip 0 127`
+- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000`
+- `set -13.7`
+- `print hsl`
+- `hsl 128 18 0 127 0 0 empty empty Slider 73 -11 0 14 #dcdcdc #000000 #ff0400 0 1`
+- `hsl 128 18 0 127 0 0 empty empty empty -2 -8 0 10 #fcfcfc #000000 #000000 0 1` ×2
+- `4 0 1000 0 - - - 0`
+- `t b f` ×22
+- `5 0 500 0 - - - 0`
+- `pos \$1 \$2`
+- `delta 1 0`
+- `delta -1 0`
+- `delta 0 1`
+- `delta 0 -1`
+- `delta 1 1`
+- `delta -1 -1`
+- `pack 265 350`
+- `hsl 128 18 0 127 0 0 empty empty empty -2 -8 0 10 #dfdfdf #000000 #000000 0 1`
+- `3 0 29 0 - - - 0` ×3
+- `color \$1 \$2 \$3` ×3
+- `pack 0 22 22, f 20`
+- `9 0 0 0 - - - 0` ×5
+- `t b s` ×2
+- `loadbang` ×6
+- `pack symbol symbol symbol` ×2
+- `list #ffffff #000000 #000000, f 7`
+- `hsl 128 18 0 127 0 0 empty empty Label 33 -13 0 20 #ffffff #000000 #000000 0 1` ×2
+- `vsl 15 128 0 255 0 0 empty empty empty 0 -9 0 10 #0800fc #fcfcfc #000000 0 1` ×6
+- `vsl 15 128 0 255 0 0 empty empty empty 0 -9 0 10 #00fc00 #000000 #000000 0 1` ×6
+- `pack s s s` ×2
+- `vsl 15 128 0 255 0 0 empty empty empty 0 -9 0 10 #fc0000 #000000 #000000 0 1` ×6
+- `makefilename %02x` ×9
+- `outlet` ×7
+- `symbol #\$1\$2\$3` ×3
+- `0` ×2
+- `set 255` ×2
+- `route set`
+- `expr -($f1 * 65536 + $f2 * 256 + $f3 + 1)` ×3
+- `255 255 255`
+- `color -1.67772e+07 -1 -1`
+- `inlet` ×3
+- `pack float -1 -1, f 24`
+- `list prepend set`
+- `list trim`
+- `t b a`
+- `4 50 300 0 - - - 0`
+- `5 10 100 0 - - - 0`
+- `size \$1 \$2` ×2
+- `pack 128 18` ×2
+- `4 25 100 0 - - - 0`
+- `5 10 400 0 - - - 0`
+- `vsl 19 162 0 127 0 0 empty empty empty 0 -9 0 12 #dfdfdf #000000 #000000 0 1`
+- `hsl 162 19 0 127 0 0 empty empty empty -2 -10 0 12 #dfdfdf #000000 #000000 0 1`
+- `label \$1`
+- `4 0 3 0 - - - 0`
+- `5 5 50 0 - - - 0`
+- `label_font \$1 \$2`
+- `vradio 19 1 0 3 empty empty empty 0 -8 0 10 #dfdfdf #000000 #000000 0`
+- `symbol empty`
+- `4 -150 200 0 - - - 0`
+- `5 -150 150 0 - - - 0`
+- `label_pos \$1 \$2`
+- `symbol label`
+- `hsl 128 18 0 127 0 1 empty empty label 135 10 0 20 #dfdfdf #000000 #000000 1700 1`
+- `symbol my\ label`
+- `pack 0 20, f 11`
+- `pack 135 10`
+- `init \$1`
+- `tgl 19 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000 0 1` ×2
+- `hsl 128 18 0 127 0 1 empty empty empty 0 -9 0 10 #dfdfdf #000000 #000000 1700 1` ×2
+- `print hsl-init`
+
+_… 48 weitere Objekt-Typen (siehe .pd.txt)_
 

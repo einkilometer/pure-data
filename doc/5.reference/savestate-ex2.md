@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 5.reference · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/savestate-ex2.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/savestate-ex2.pd.txt#L1>
 
-_31 Objekte · 24 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 31 |
+| Verbindungen | 24 |
+| Verschachtelungstiefe | 0 |
+| Canvas-Ebenen | 1 |
 
 ## Beschreibung
 
@@ -19,6 +26,16 @@ This abstraction is merely for didactical purposes and doesn't do anything. This
 Another thing we have in this example is that this abstraction communicates with the parent patch by sending values to it. But since [savestate] outputs saved data before any outside connections are made we use [loadbang] objects to send messages to objects elsewhere in the owning patch at load time once the entire owning patch is loaded.
 
 ## Ablauf
+
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
 
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
@@ -47,4 +64,27 @@ r \$0-set-freq
         └─▶ list prepend freq  (inlet 0: beliebige Nachricht)
             └─▶ Kommentar „text set \$0-data 1“  (inlet 0)
 ```
+
+## Objekte
+
+- `savestate`
+- `12 0 0 0 - - - 0` ×2
+- `list` ×2
+- `loadbang`
+- `t b b`
+- `t b l` ×2
+- `outlet` ×2
+- `text define \$0-data`
+- `text set \$0-data 0`
+- `list prepend amp`
+- `text set \$0-data 1`
+- `list prepend freq`
+- `list trim`
+- `route amp freq`
+- `s \$0-set-freq`
+- `s \$0-set-amp`
+- `r \$0-set-amp`
+- `r \$0-set-freq`
+- `text sequence \$0-data`
+- `line 0 \, bang`
 

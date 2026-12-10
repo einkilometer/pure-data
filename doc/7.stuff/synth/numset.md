@@ -6,13 +6,30 @@ Pure Data documentation (doc) / 7.stuff/synth · `External / Abstraktion`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/7.stuff/synth/numset.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/7.stuff/synth/numset.pd.txt#L1>
 
-_17 Objekte · 16 Verbindungen · Tiefe 0 · 1 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 17 |
+| Verbindungen | 16 |
+| Verschachtelungstiefe | 0 |
+| Canvas-Ebenen | 1 |
 
 ## Beschreibung
 
 _(keine Kommentare im Patch)_
 
 ## Ablauf
+
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
 
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
@@ -42,4 +59,21 @@ r \$1-out #14
 loadbang
 └─▶ f #16  (inlet 0: setzen und ausgeben (heiß))
 ```
+
+## Objekte
+
+- `outlet`
+- `r \$2-in`
+- `route \$1 -record-`
+- `b`
+- `s \$2-out`
+- `add list \$1 \$2`
+- `symbol \$1-in`
+- `pack s f`
+- `7 0 0 0 - \$1-in \$1-out 16`
+- `s \$1-in` ×2
+- `r \$1-out` ×2
+- `savestate`
+- `f` ×2
+- `loadbang`
 

@@ -6,7 +6,14 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/text-object-help.pd#L1>
 **Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/text-object-help.pd.txt#L1>
 
-_696 Objekte · 182 Verbindungen · Tiefe 2 · 31 Canvas-Ebene(n)_
+## Kennzahlen
+
+| Kennzahl | Wert |
+|---|---|
+| Objekte | 696 |
+| Verbindungen | 182 |
+| Verschachtelungstiefe | 2 |
+| Canvas-Ebenen | 31 |
 
 ## Beschreibung
 
@@ -311,9 +318,104 @@ create , set , store , sort and edit, f 19
 
 ## Ablauf
 
+> **Wie das zu lesen ist:** jede Zeile ist eine Verbindung im Patch —
+> links das sendende Objekt, rechts das empfangende. `(inlet N: …)` nennt den
+> Eingang, an dem die Verbindung landet, und was er bedeutet. Die Einrückung
+> zeigt, was das angesprochene Objekt daraufhin weiterreicht; ein Objekt kann
+> mehrere Ausgänge haben, deshalb entstehen Bäume.
+>
+> Pd setzt bei mehreren Eingängen zuerst den **rechten** und löst mit dem
+> **linken** die Ausgabe aus („heiß“/„kalt“) — diese Reihenfolge ist Teil der
+> Funktion eines Patches, nicht bloß eine Zeichenreihenfolge.
+
 Ketten in Flussrichtung, ausgehend von den Quellen (Bedienelemente, `loadbang`, Zahlenfelder):
 
 ```text
 (keine Quellen mit ausgehenden Kanten gefunden)
 ```
+
+## Objekte
+
+- `list` ×2
+- `text` ×3
+- `text define` ×3
+- `clear`
+- `read text-object-help.txt`
+- `bng 19 250 50 0 empty empty empty 17 7 0 10 #dfdfdf #000000 #000000` ×8
+- `t b p`
+- `text get -s text t`
+- `0` ×7
+- `print` ×5
+- `list trim`
+- `text define -k text-1`
+- `write -c /tmp/test-cr.txt`
+- `print notify-outlet`
+- `click`
+- `close`
+- `send text-send`
+- `r text-send`
+- `sort` ×2
+- `text define text-sorting`
+- `set zz \\\; yy \\\; 1 2 \\\; 1 2 3 \\\; 1 \\\; 2 \\\;`
+- `cnv 5 550 5 empty empty INLET: 8 18 0 13 #202020 #000000 0`
+- `cnv 2 550 2 empty empty OUTLETS: 8 12 0 13 #202020 #000000 0` ×7
+- `cnv 5 550 5 empty empty empty 8 18 0 13 #202020 #000000 0` ×12
+- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #000000 #000000 0` ×4
+- `cnv 1 550 1 empty empty 2nd: 8 12 0 13 #7c7c7c #000000 0` ×12
+- `cnv 2 550 2 empty empty ARGUMENTS: 8 12 0 13 #202020 #000000 0` ×10
+- `cnv 1 550 1 empty empty flags: 8 12 0 13 #9f9f9f #000000 0` ×10
+- `cnv 1 550 1 empty empty args: 8 12 0 13 #7c7c7c #000000 0` ×10
+- `cnv 1 725 1 empty empty empty 8 12 0 13 #000000 #000000 0`
+- `write ~/test.txt`
+- `savepanel`
+- `openpanel`
+- `set 1 2 \\\, 3 \\\; 4 5\\\, 6 \\\;`
+- `\; text-1 clear`
+- `loadbang` ×3
+- `text get` ×3
+- `5 0 5 0 - - - 0` ×3
+- `2` ×10
+- `1` ×7
+- `print type` ×2
+- `3` ×3
+- `4` ×3
+- `text define -k text-get`
+- `text get text-get`
+- `5 0 0 0 - - - 0` ×15
+- `text get text-get 1`
+- `symbol text-get` ×2
+- `15 0 0 0 - - - 0`
+- `text get text-get 1 3`
+- `11 0 0 0 - - - 0` ×4
+- `cnv 5 550 5 empty empty INLETS: 8 18 0 13 #202020 #000000 0` ×9
+- `cnv 1 550 1 empty empty 3rd: 8 12 0 13 #7c7c7c #000000 0` ×3
+- `cnv 1 550 1 empty empty 1st: 8 12 0 13 #7c7c7c #000000 0` ×8
+- `cnv 1 550 1 empty empty 4th: 8 12 0 13 #7c7c7c #000000 0` ×2
+- `cnv 1 800 1 empty empty empty 8 12 0 13 #000000 #000000 0`
+- `scalar`
+- `text size` ×3
+- `text define -k text-size`
+- `text size text-size`
+- `5 0 10 0 - - - 0`
+- `symbol text-size` ×2
+- `cnv 1 575 1 empty empty empty 8 12 0 13 #000000 #000000 0`
+- `cnv 2 550 2 empty empty OUTLET: 8 12 0 13 #202020 #000000 0` ×3
+- `text set` ×3
+- `6 0 0 0 - - - 0`
+- `list x y z w` ×2
+- `1 2 3` ×2
+- `12 23 34 45 56 56` ×2
+- `text define -k text-3`
+- `text set text-3, f 22`
+- `1e+15`
+- `cnv 1 675 1 empty empty empty 8 12 0 13 #000000 #000000 0`
+- `text tolist` ×3
+- `text tolist text-1`
+- `61 0 0 0 - - - 0`
+- `cnv 1 512 1 empty empty empty 8 12 0 13 #000000 #000000 0` ×2
+- `savestate` ×2
+- `text fromlist` ×3
+- `text fromlist text-fromlist`
+
+_… 91 weitere Objekt-Typen (siehe .pd.txt)_
 
