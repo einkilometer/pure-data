@@ -6,7 +6,6 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 
 **PDF:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/tabwrite~-help.pdf#L1>
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/tabwrite~-help.pd#L1>
-**Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/tabwrite~-help.pd.txt#L1>
 
 ## Kennzahlen
 

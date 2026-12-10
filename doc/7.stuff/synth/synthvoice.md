@@ -6,7 +6,6 @@ Pure Data documentation (doc) / 7.stuff/synth · `External / Abstraktion`
 
 **PDF:** <https://github.com/einkilometer/pure-data/tree/main/doc/7.stuff/synth/synthvoice.pdf#L1>
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/7.stuff/synth/synthvoice.pd#L1>
-**Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/7.stuff/synth/synthvoice.pd.txt#L1>
 
 ## Kennzahlen
 

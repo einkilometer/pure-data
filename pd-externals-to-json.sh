@@ -5,7 +5,7 @@
 #
 # Vorbild: pure-data/pd2json.sh (die AKTUELLE Generation, byte-identisch
 # reproduziert), d. h.:
-#   - Schlüsselreihenfolge: online_pdf, online_patch, source_file
+#   - Schlüsselreihenfolge: online_pdf, online_patch
 #     → "online_pdf" steht VORNE, damit das Arcana-Webinterface den ERSTEN
 #       Link der Darstellung als PDF-Link augmentiert
 #   - alle drei URLs mit "#L1"
@@ -92,10 +92,9 @@ while IFS= read -r -d '' file; do
     # JSON: erstes Element = Metadaten (online_pdf ZUERST), dann pro Objekt
     # ein Eintrag aus "pdtk connections --index N --json".
     {
-        printf '{"online_pdf":%s,"online_patch":%s,"source_file":%s,"objects":[' \
+        printf '{"online_pdf":%s,"online_patch":%s,"objects":[' \
             "$(jq -Rn --arg u "$BASE_URL${url_prefix:+/$url_prefix}/$rel_base.pdf#L1" '$u')" \
-            "$(jq -Rn --arg u "$BASE_URL${url_prefix:+/$url_prefix}/$rel#L1"      '$u')" \
-            "$(jq -Rn --arg f "$BASE_URL${url_prefix:+/$url_prefix}/$rel_base$TXT_EXT#L1" '$f')"
+            "$(jq -Rn --arg u "$BASE_URL${url_prefix:+/$url_prefix}/$rel#L1"      '$u')"
 
         first=1
         for i in $(seq 0 $((objects - 1))); do

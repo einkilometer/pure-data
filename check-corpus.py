@@ -4,11 +4,11 @@ check-corpus.py — prüft den erzeugten Doku-Bestand auf Vollständigkeit und
 Integrität. Gedacht für den lokalen Lauf nach jedem Durchgang und für CI.
 
 Geprüft wird pro Patch in jedem External (externals/<slug>/) und in doc/:
-  * <patch>.pd.txt existiert und ist byte-identisch zur <patch>.pd
+  * es liegt keine veraltete <patch>.pd.txt mehr daneben (Arcana nimmt .pd)
   * <patch>.json ist gültig, hat "online_pdf" als ersten Schlüssel und "objects"
   * <patch>.md enthält "## Ablauf", hat ausgeglichene Code-Fences und keinen
     "_(nicht erzeugt)_"-Platzhalter
-  * die drei Links im JSON zeigen auf vorhandene Dateien
+  * die zwei Links im JSON zeigen auf vorhandene Dateien
     (fehlende PDFs sind Warnungen, keine Fehler)
 
 Zusätzlich: keine alten <patch>.txt-Duplikate mehr, keine unerwarteten Reste.
@@ -40,14 +40,9 @@ def pruefe_patch(pd):
     stamm = pd[:-3]
     ort = os.path.relpath(pd)
 
-    # 1) Patch-Text
-    txt = stamm + ".pd.txt"
-    if not os.path.exists(txt):
-        fehler(ort, "kein .pd.txt")
-    else:
-        with open(pd, "rb") as a, open(txt, "rb") as b:
-            if a.read() != b.read():
-                fehler(ort, ".pd.txt ist nicht byte-identisch zur .pd")
+    # 1) keine veraltete .pd.txt-Kopie mehr (Arcana nimmt .pd direkt)
+    if os.path.exists(stamm + ".pd.txt"):
+        fehler(ort, "veraltete .pd.txt-Kopie (nicht mehr nötig)")
 
     # 2) JSON
     js = stamm + ".json"
@@ -66,8 +61,7 @@ def pruefe_patch(pd):
             if "objects" not in daten:
                 fehler(ort, ".json ohne objects")
             for feld, endung in (("online_pdf", ".pdf"),
-                                 ("online_patch", ".pd"),
-                                 ("source_file", ".pd.txt")):
+                                 ("online_patch", ".pd")):
                 ziel = daten.get(feld, "").split("#")[0].split("/")
                 # Lokal prüfen: der Pfad endet auf <patch><endung>
                 if not ziel or not ziel[-1].endswith(endung):
@@ -109,12 +103,9 @@ def main():
     for pd in patches:
         pruefe_patch(pd)
 
-    # alte <patch>.txt-Duplikate (Schema vor der Umbenennung)
-    for txt in glob.glob("externals/*/**/*.txt", recursive=True) + glob.glob("doc/**/*.txt", recursive=True):
-        if txt.endswith(".pd.txt"):
-            continue
-        if os.path.exists(txt[:-4] + ".pd"):
-            fehler(os.path.relpath(txt), "alte .txt-Kopie neben der .pd (Schema: .pd.txt)")
+    # veraltete Patch-Textkopien (Schema bis 12/2026)
+    for txt in glob.glob("externals/*/**/*.pd.txt", recursive=True) + glob.glob("doc/**/*.pd.txt", recursive=True):
+        fehler(os.path.relpath(txt), "veraltete .pd.txt-Kopie (nicht mehr nötig)")
 
     if not still:
         print(f"Patches geprüft: {len(patches)}")

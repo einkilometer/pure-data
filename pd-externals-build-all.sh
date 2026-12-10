@@ -2,7 +2,7 @@
 #
 # pd-externals-build-all.sh
 # Erzeugt für JEDES External unter $EXTERNALS_ROOT die Doku-Artefakte:
-#   txt (Patch 1:1) · pdf (aus den im Pd-GUI gedruckten .ps) · json · md (mit Ablauf)
+#   pdf (aus den im Pd-GUI gedruckten .ps) · json · md (mit Ablauf)
 #
 # Ein External ist ein Unterordner von pure-data/externals/ mit .pd-Dateien.
 # Der Ordnername ist der Slug und erscheint in den URLs:
@@ -11,7 +11,7 @@
 # Aufruf:
 #   ./pd-externals-build-all.sh                     # alle Externals
 #   EXTERNAL=lct ./pd-externals-build-all.sh      # nur eines
-#   OUT_DIR=staging ./pd-externals-build-all.sh     # nach staging/<slug>/{txt,pdf,json,md}
+#   OUT_DIR=staging ./pd-externals-build-all.sh     # nach staging/<slug>/{pdf,json,md}
 #   PDF_FALLBACK=1 ./pd-externals-build-all.sh      # ohne .ps den Renderer nutzen
 
 set -uo pipefail
@@ -47,7 +47,7 @@ else
 fi
 
 status=0
-ges_pd=0; ges_txt=0; ges_pdf=0; ges_json=0; ges_md=0
+ges_pd=0; ges_pdf=0; ges_json=0; ges_md=0
 verarbeitet=0
 
 for dir in "${targets[@]}"; do
@@ -77,8 +77,6 @@ for dir in "${targets[@]}"; do
         export OUT_DIR=""
     fi
 
-    run_step txt "$SCRIPT_DIR/pd-externals-to-txt.sh" || status=1
-
     # PDF: exakt aus den im Pd-GUI gedruckten .ps; ohne .ps nur mit PDF_FALLBACK=1
     if [ -n "$(find "$dir" -name '*.ps' -type f -print -quit)" ]; then
         echo
@@ -105,24 +103,23 @@ for dir in "${targets[@]}"; do
     run_step md   "$SCRIPT_DIR/pd-externals-to-md.sh"   || status=1
 
     n_pd=$(find   "$dir" -name '*.pd' -type f   | wc -l | tr -d ' ')
-    n_txt=$(find  "$dir" -name "*$TXT_EXT" -type f  | wc -l | tr -d ' ')
     n_pdf=$(find  "$dir" -name '*.pdf' -type f  | wc -l | tr -d ' ')
     n_json=$(find "$dir" -name '*.json' -type f | wc -l | tr -d ' ')
     n_md=$(find   "$dir" -name '*.md' -type f   | wc -l | tr -d ' ')
 
     echo
-    echo "  ${slug}: $n_pd Patches · TXT $n_txt · PDF $n_pdf · JSON $n_json · MD $n_md"
+    echo "  ${slug}: $n_pd Patches · PDF $n_pdf · JSON $n_json · MD $n_md"
 
     [ "$n_pdf" -lt "$n_pd" ] && echo "  ${YELLOW}⚠️  $((n_pd - n_pdf)) Patch(es) ohne PDF${NC}"
 
-    ges_pd=$((ges_pd + n_pd)); ges_txt=$((ges_txt + n_txt))
+    ges_pd=$((ges_pd + n_pd))
     ges_pdf=$((ges_pdf + n_pdf)); ges_json=$((ges_json + n_json)); ges_md=$((ges_md + n_md))
 done
 
 echo
 echo "${BLUE}================================================================${NC}"
 echo "  Externals verarbeitet: $verarbeitet"
-echo "  Patches: $ges_pd   TXT: $ges_txt   PDF: $ges_pdf   JSON: $ges_json   MD: $ges_md"
+echo "  Patches: $ges_pd   PDF: $ges_pdf   JSON: $ges_json   MD: $ges_md"
 if [ -n "$OUT_DIR" ]; then
     echo "  Staging: $OUT_DIR/<slug>/"
 fi

@@ -6,7 +6,6 @@ Pure Data documentation (doc) / 5.reference · `Help-Patch`
 
 **PDF:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/acoustics-tilde-help.pdf#L1>
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/acoustics-tilde-help.pd#L1>
-**Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/acoustics-tilde-help.pd.txt#L1>
 
 ## Kennzahlen
 

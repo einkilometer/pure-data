@@ -6,7 +6,6 @@ Pure Data documentation (doc) / 7.stuff/synth · `External / Abstraktion`
 
 **PDF:** <https://github.com/einkilometer/pure-data/tree/main/doc/7.stuff/synth/gadsr.pdf#L1>
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/7.stuff/synth/gadsr.pd#L1>
-**Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/7.stuff/synth/gadsr.pd.txt#L1>
 
 ## Kennzahlen
 

@@ -8,7 +8,7 @@
 #          Aufbau pro Datei:
 #            - Titel + Einordnung (Help-Patch / Beispiel / External)
 #            - Metadaten-Block: PDF-Link ZUERST (Arcana augmentiert den ersten
-#              Link), dann Patch-Quelle, dann Rohtext
+#              Link), dann Patch-Quelle
 #            - Kennzahlen aus `pdtk parse --json`
 #            - Beschreibung: die "#X text"-Kommentare des Patches
 #            - Objekt-Inventar: die "#X obj/msg/…"-Zeilen (ohne Koordinaten)
@@ -168,8 +168,7 @@ while IFS= read -r -d '' file; do
 
         # ERSTER Link = PDF (Arcana-Augmentierung)
         printf '**PDF:** <%s>\n' "$BASE_URL${url_prefix:+/$url_prefix}/$rel_base.pdf#L1"
-        printf '**Patch:** <%s>\n' "$BASE_URL${url_prefix:+/$url_prefix}/$rel#L1"
-        printf '**Rohtext (txt):** <%s>\n\n' "$BASE_URL${url_prefix:+/$url_prefix}/$rel_base$TXT_EXT#L1"
+        printf '**Patch:** <%s>\n\n' "$BASE_URL${url_prefix:+/$url_prefix}/$rel#L1"
 
         if [ "$SLIM" = "1" ]; then
             printf '_%s Objekte · %s Verbindungen · Tiefe %s · %s Canvas-Ebene(n)_\n\n' \

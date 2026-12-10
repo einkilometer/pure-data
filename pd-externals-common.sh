@@ -16,12 +16,8 @@ BLUE=$'\033[0;34m'; NC=$'\033[0m'
 fail() { echo "${RED}Fehler: $*${NC}" >&2; exit 1; }
 
 EXTERNALS_ROOT="${EXTERNALS_ROOT:-externals}"
-
-# Endung der Patch-Textdatei. Die .pd selbst kann nicht in die RAG-Datenbank
-# hochgeladen werden, deshalb liegt der Patch 1:1 als Text daneben. ".pd.txt"
-# macht die Herkunft im Namen sichtbar; mit TXT_EXT=.txt lässt sich das
-# umstellen (dann müssen JSON/MD neu erzeugt werden, weil die URLs folgen).
-TXT_EXT="${TXT_EXT:-.pd.txt}"
+# Hinweis: bis 12/2026 lag neben jedem Patch eine byte-identische Kopie als
+# .pd.txt, weil Arcana .pd nicht annahm. Das ist entfallen — .pd geht direkt.
 REPO_DIR="${REPO_DIR:-pure-data}"
 BASE_URL="${BASE_URL:-https://github.com/einkilometer/pure-data/tree/main}"
 

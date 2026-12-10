@@ -18,11 +18,10 @@ the full text of the Standard Improved BSD License follows below.
    subfolder takes precedence over this overview.
 
 3. Files added by the maintainer of this repository
-   The generated documentation next to the patches (.pd.txt, .json, .md and
-   the PDFs rendered from Pure Data print output), the shell and Python
-   scripts in the root folder, and the per-patch markdown documentation are
-   provided under the Standard Improved BSD License below unless noted
-   otherwise.
+   The generated documentation next to the patches (.json, .md and the PDFs
+   rendered from Pure Data print output), the shell and Python scripts in the
+   root folder, and the per-patch markdown documentation are provided under
+   the Standard Improved BSD License below unless noted otherwise.
 
 ------------------------------------------------------------------------------
 

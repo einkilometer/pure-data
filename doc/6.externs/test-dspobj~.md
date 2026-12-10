@@ -6,7 +6,6 @@ Pure Data documentation (doc) / 6.externs · `External / Abstraktion`
 
 **PDF:** <https://github.com/einkilometer/pure-data/tree/main/doc/6.externs/test-dspobj~.pdf#L1>
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/6.externs/test-dspobj~.pd#L1>
-**Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/6.externs/test-dspobj~.pd.txt#L1>
 
 ## Kennzahlen
 

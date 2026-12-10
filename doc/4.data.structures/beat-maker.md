@@ -6,7 +6,6 @@ Pure Data documentation (doc) / 4.data.structures · `External / Abstraktion`
 
 **PDF:** <https://github.com/einkilometer/pure-data/tree/main/doc/4.data.structures/beat-maker.pdf#L1>
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/4.data.structures/beat-maker.pd#L1>
-**Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/4.data.structures/beat-maker.pd.txt#L1>
 
 ## Kennzahlen
 

@@ -6,7 +6,6 @@ Pure Data documentation (doc) / 5.reference · `External / Abstraktion`
 
 **PDF:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/savestate-ex3.pdf#L1>
 **Patch:** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/savestate-ex3.pd#L1>
-**Rohtext (txt):** <https://github.com/einkilometer/pure-data/tree/main/doc/5.reference/savestate-ex3.pd.txt#L1>
 
 ## Kennzahlen
 

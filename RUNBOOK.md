@@ -36,7 +36,7 @@ rsync -a ~/pd-inventory/externals/<Projekt>-main/ externals/<slug>/
 ## 2. Erzeugen
 
 ```bash
-./pd-externals-build-all.sh                 # txt, pdf, json, md für alle Externals
+./pd-externals-build-all.sh                 # pdf, json, md für alle Externals
 EXTERNAL=lct ./pd-externals-build-all.sh    # nur eines
 OUT_DIR=staging ./pd-externals-build-all.sh # in einen Staging-Ordner statt daneben
 
@@ -46,7 +46,6 @@ OUT_DIR=staging ./pd-externals-build-all.sh # in einen Staging-Ordner statt dane
 ./externals-index.sh        # externals/README.md mit Autor und Upstream-Repo
 
 # Einzelne Schritte, wenn nur eines nötig ist:
-EXTERNAL=lct ./pd-externals-to-txt.sh
 EXTERNAL=lct ./pd-externals-to-json.sh
 EXTERNAL=lct ./pd-externals-to-md.sh
 EXTERNAL=lct ./pd-externals-ps2pdf.sh
@@ -61,7 +60,6 @@ Optionen, die man beim Erzeugen braucht:
 | `SLIM=1 EXTERNAL=lct ./pd-externals-to-md.sh` | schlanke MD für Indizes (ohne Objekt-/Klassenliste, kurze Kette) |
 | `WITH_CLASSES=0 EXTERNAL=lct ./pd-externals-to-md.sh` | volle MD, aber ohne Klassenliste |
 | `MAX_TRACE_LINES_FULL=200 ./doc-to-md.sh` | längere Ablauf-Ketten in der Lesefassung |
-| `TXT_EXT=.txt …` | anderes Suffix für die Patch-Textdatei (Standard `.pd.txt`) |
 
 ## 3. Prüfen
 
@@ -70,10 +68,9 @@ Optionen, die man beim Erzeugen braucht:
 ./check-corpus.py --quiet  # nur Fehler
 ```
 
-Meldet als Fehler: fehlende `.pd.txt`/`.json`/`.md`, abweichende `.pd.txt`,
-ungültiges JSON, falsche Schlüsselreihenfolge, fehlende `## Ablauf`-Sektion,
-unausgeglichene Code-Fences, alte `.txt`-Duplikate. Fehlende PDFs sind
-Warnungen.
+Meldet als Fehler: fehlende `.json`/`.md`, veraltete `.pd.txt`-Kopien,
+ungültiges JSON, falsche Schlüsselreihenfolge, fehlende `## Ablauf`-Sektion und
+unausgeglichene Code-Fences. Fehlende PDFs sind Warnungen.
 
 ```bash
 # Zusätzlich: erzeugt ein zweiter Lauf wirklich dasselbe?
@@ -96,7 +93,7 @@ GitHub Pages baut automatisch; das dauert etwa eine Minute. Danach prüfen:
 curl -s -o /dev/null -w '%{http_code}\n' \
   https://einkilometer.github.io/pure-data/externals/lct/ramp-help.pdf
 curl -s -o /dev/null -w '%{http_code}\n' \
-  https://einkilometer.github.io/pure-data/doc/5.reference/metro-help.pd.txt
+  https://einkilometer.github.io/pure-data/doc/5.reference/metro-help.pd
 ```
 
 Die Links in den JSON zeigen auf `github.com/…/tree/main/…` und leiten auf die
@@ -111,6 +108,8 @@ Blob-Ansicht um; ein `curl -L` braucht es nur, wenn man den Endstatus sehen will
 
 ## 7. Bekannte Eigenheiten
 
+* Seit 12/2026 gibt es keine `.pd.txt`-Kopien mehr — Arcana nimmt `.pd` direkt.
+  Die Skripte `pd-externals-to-txt.sh` und `doc-to-pdtxt.sh` sind entfallen.
 * Die `.ps`-Dateien sind nicht im Repo. Ein frischer Clone hat also keine
   Druckvorlagen; die PDFs selbst liegen aber bei, und `build-all` überspringt
   die PDF-Stufe, wenn keine `.ps` da sind.

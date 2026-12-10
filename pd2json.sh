@@ -15,10 +15,9 @@ find ./doc -name "*.pd" -print0 | while IFS= read -r -d '' file; do
 
     # JSON-Array aufbauen: erstes Element = Metadaten, dann pro Objekt ein Eintrag
     {
-        printf '{"online_pdf":%s,"online_patch":%s,"source_file":%s,"objects":[' \
+        printf '{"online_pdf":%s,"online_patch":%s,"objects":[' \
             "$(jq -Rn --arg u "$base_url/$rel_base.pdf#L1" '$u')" \
-            "$(jq -Rn --arg u "$base_url/$rel_path#L1" '$u')" \
-            "$(jq -Rn --arg f "$base_url/$rel_base.pd.txt#L1" '$f')"
+            "$(jq -Rn --arg u "$base_url/$rel_path#L1" '$u')"
 
         first=1
         for i in $(seq 0 $((objects - 1))); do
