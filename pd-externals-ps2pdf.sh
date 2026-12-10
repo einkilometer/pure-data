@@ -16,12 +16,12 @@
 #   $GS                          explizit gesetzt
 #   ps2pdf                       (Ghostscript-Wrapper im PATH)
 #   gs                           (Ghostscript im PATH)
-#   ../tools/gs-env/bin/gs       (mitgelieferte Ghostscript-Installation)
+#   ../../tools/gs-env/bin/gs    (mitgelieferte Installation außerhalb des Repos)
 #
 # Hinweis: macOS 26 bringt keinen PS-Konverter mehr mit (kein ps2pdf/gs,
 # pstopdf entfernt, cupsfilter ohne PS-Filter, CGPSConverter liefert 0 Seiten).
 # Wenn kein Ghostscript vorhanden ist, legt das Skript die mitgelieferte
-# Variante unter ../tools/gs-env nicht selbst an — siehe Fehlermeldung.
+# Variante unter ../../tools/gs-env nicht selbst an — siehe Fehlermeldung.
 #
 # Aufruf:
 #   EXTERNAL=lct ./pd-externals-ps2pdf.sh
@@ -75,10 +75,10 @@ ${RED}Kein PostScript-Konverter gefunden.${NC}
 Weder "ps2pdf" noch "gs" sind im PATH. Auf macOS ist ab Werk keiner dabei
 (cupsfilter kann PS nicht mehr nach PDF wandeln, pstopdf gibt es nicht mehr).
 
-Eine mitgelieferte Installation liegt unter ../tools/gs-env/bin/gs — fehlt sie,
+Eine mitgelieferte Installation liegt unter ../../tools/gs-env/bin/gs — fehlt sie,
 kann sie ohne Systemeingriff so angelegt werden (micromamba, ca. 62 MB):
 
-    cd ../tools
+    cd ../../tools
     HOME=$PWD/home MAMBA_ROOT_PREFIX=$PWD/mamba-root \
       XDG_CACHE_HOME=$PWD/cache XDG_DATA_HOME=$PWD/data \
       ./bin/micromamba create -y -p $PWD/gs-env -c conda-forge ghostscript

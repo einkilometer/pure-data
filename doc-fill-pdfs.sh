@@ -24,7 +24,7 @@ DRY_RUN=0
 [ "${1:-}" = "--dry-run" ] && DRY_RUN=1
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-BUNDLED_GS="$SCRIPT_DIR/../tools/gs-env/bin/gs"
+BUNDLED_GS="$SCRIPT_DIR/../../tools/gs-env/bin/gs"
 
 RED=$'\033[0;31m'; GREEN=$'\033[0;32m'; YELLOW=$'\033[1;33m'
 BLUE=$'\033[0;34m'; NC=$'\033[0m'

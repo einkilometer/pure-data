@@ -16,7 +16,7 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 DOC_DIR="${DOC_DIR:-doc}"
 ZIEL="$DOC_DIR/pd-klassen.md"
 
-python3 - "$SCRIPT_DIR/../pd_class_semantics.py" "$ZIEL" <<'PY'
+python3 - "$SCRIPT_DIR/pd_class_semantics.py" "$ZIEL" <<'PY'
 import importlib.util, sys
 
 quelldatei, ziel = sys.argv[1], sys.argv[2]
