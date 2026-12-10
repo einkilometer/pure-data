@@ -1,0 +1,31 @@
+name: validate
+
+# Prüft bei jedem Push und Pull Request, dass der Bestand in sich stimmig ist.
+# Braucht kein pdtk und kein Ghostscript — nur python3 und jq-freie Prüfungen.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  corpus:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Shell-Skripte syntaktisch prüfen
+        run: |
+          for f in *.sh; do
+            echo "bash -n $f"
+            bash -n "$f"
+          done
+
+      - name: Python-Dateien kompilieren
+        run: |
+          python3 -m py_compile *.py
+          rm -rf __pycache__
+
+      - name: Bestand prüfen (pdtk, JSON, Markdown, Build-Texte)
+        run: ./check-corpus.py

@@ -58,6 +58,10 @@ ________________________________________________________________________________
 
 ## Using the scripts
 
+A step-by-step command list is in [RUNBOOK.md](RUNBOOK.md); after every run
+`./check-corpus.py` verifies the whole corpus (missing files, changed
+`.pd.txt`, broken JSON, empty flow sections).
+
 The scripts build the machine-readable side of this repository: for every
 patch a `.pd.txt` (the patch as text), a `.json` (object interconnections), a
 `.pdf` (the patch as printed image) and a `.md` (description plus flow trace).
@@ -121,6 +125,7 @@ A new external is just a folder:
 | `doc-classes-md.sh` | writes `doc/pd-klassen.md`, the class reference used by the markdown files |
 | `doc-fill-pdfs.sh` | fills missing doc PDFs from a `ps/` folder (not part of the repository at the moment) |
 | `pd2json.sh`, `html2md.sh` | older generators used for the first version of the doc folder |
+| `check-corpus.py` | verifies the whole corpus (missing or changed files, JSON, markdown sections); exit code 1 on errors |
 
 ### What the markdown is for
 

@@ -1,0 +1,45 @@
+name: regenerate
+
+# Erzeugt den Bestand neu und schlägt fehl, wenn dabei etwas anderes herauskommt
+# als committet ist. Damit fällt auf, wenn eine Datei veraltet oder durch einen
+# abgebrochenen Lauf unvollständig ist.
+#
+# Manuell startbar; zusätzlich monatlich, damit veraltete Artefakte auffallen.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 4 1 * *"
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: pdtk installieren
+        run: cargo install pdtk --version 0.6.5
+
+      - name: Ghostscript installieren
+        run: sudo apt-get update && sudo apt-get install -y ghostscript
+
+      - name: Erzeugen
+        env:
+          PATH: /home/runner/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+        run: |
+          pdtk --version
+          gs --version
+          ./pd-externals-build-all.sh
+          ./doc-to-md.sh
+          ./doc-classes-md.sh
+
+      - name: Bestand prüfen
+        run: ./check-corpus.py
+
+      - name: Fehlschlagen, wenn der committete Stand abweicht
+        run: |
+          if ! git diff --quiet; then
+            echo "::error::Die committeten Dateien sind nicht aktuell — bitte lokal neu erzeugen und committen."
+            git diff --stat
+            exit 1
+          fi
