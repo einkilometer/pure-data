@@ -33,6 +33,7 @@ How to create your own postscript from a pure-data patch.
 "paste the subpatch to print as ps.pd" I used to create postscript files. The pd to ps conversion process is inited by inserting the subpatch, that is contained in the file "paste the subpatch to print as ps.pd". After pressing CMD+V the postscript file is written and a message to the patch is send, that closes the patch. The patch is tested with pd-0.56.2 and the ceammc library from deken. You can install "ceammc" by "Find Externals online" from the repository. Explenation why: 'Sometime I need a reference url for a display of a pd patch in pdf-format form a database, but databases results are mostly text.' The Pd -> PS -> PDF pipeline results, allow to reference pd files as pdf-view. 
 
 _______________________________________________________________________________________________________________
+How to paste pure-data patch source code inside pure-data vanilla. 
 
 <img src="paste_SourceCode.png" />
 
